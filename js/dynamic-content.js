@@ -1,11 +1,13 @@
 (function () {
-  // Keep all original static content from mattioli1885journals.com intact.
-  // Only prepend newly added articles from the Admin Panel (beyond the 4 initial seed items).
+  // Only fetch dynamic articles if an API backend URL is explicitly configured
+  // (prevents 404 errors on static-only hosting).
+  if (!window.ABM_API_BASE) return;
+
   const SEED_IDS = new Set(['20131', '20080', '20009', '20000']);
 
   async function syncDynamicContent() {
     try {
-      const articlesRes = await fetch('api/articles');
+      const articlesRes = await fetch(window.ABM_API_BASE + '/api/articles');
       if (articlesRes.ok) {
         const articles = await articlesRes.json();
         const customArticles = Array.isArray(articles)
@@ -34,7 +36,7 @@
         }
       }
     } catch {
-      // Static content from mattioli1885journals.com remains intact
+      // Static content remains intact
     }
   }
 
