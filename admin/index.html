@@ -312,6 +312,7 @@
   </main>
 
   <script>
+    const API_BASE = (location.hostname === 'localhost' || location.hostname === '127.0.0.1') ? '' : 'https://actabiomedica.onrender.com';
     const token = localStorage.getItem('acta_admin_token');
     if (!token) window.location.href = 'login.html';
 
@@ -345,7 +346,7 @@
 
     async function checkHealth() {
       try {
-        const res = await fetch('../api/health');
+        const res = await fetch(API_BASE + '/api/health');
         const data = await res.json();
         const badge = document.getElementById('dbBadge');
         if (data.dbConnected) {
@@ -361,7 +362,7 @@
     let articlesCache = [];
 
     async function loadArticles() {
-      const res = await fetch('../api/articles');
+      const res = await fetch(API_BASE + '/api/articles');
       articlesCache = await res.json();
       const list = document.getElementById('articlesList');
       if (!articlesCache.length) {
@@ -414,7 +415,7 @@
 
     window.deleteArticle = async (id) => {
       if (!confirm('Delete this article?')) return;
-      const res = await fetch('../api/articles/' + id, { method: 'DELETE', headers });
+      const res = await fetch(API_BASE + '/api/articles/' + id, { method: 'DELETE', headers });
       if (res.status === 401) return window.location.href = 'login.html';
       if (res.ok) {
         showToast('Article deleted');
@@ -436,7 +437,7 @@
         abstract: document.getElementById('artAbstract').value.trim()
       };
 
-      const res = await fetch(id ? '../api/articles/' + id : '../api/articles', {
+      const res = await fetch(id ? API_BASE + '/api/articles/' + id : API_BASE + '/api/articles', {
         method: id ? 'PUT' : 'POST',
         headers,
         body: JSON.stringify(payload)
@@ -453,7 +454,7 @@
     });
 
     async function loadJournalInfo() {
-      const res = await fetch('../api/journal-info');
+      const res = await fetch(API_BASE + '/api/journal-info');
       const info = await res.json();
       document.getElementById('infoEditor').value = info.editorInChief || '';
       document.getElementById('infoLanguage').value = info.language || '';
@@ -491,7 +492,7 @@
         rejectionRate: document.getElementById('infoRejectionRate').value.trim(),
         acceptanceRate: document.getElementById('infoAcceptanceRate').value.trim()
       };
-      const res = await fetch('../api/journal-info', { method: 'PUT', headers, body: JSON.stringify(payload) });
+      const res = await fetch(API_BASE + '/api/journal-info', { method: 'PUT', headers, body: JSON.stringify(payload) });
       if (res.status === 401) return window.location.href = 'login.html';
       if (res.ok) showToast('Journal Information saved');
     });
@@ -502,7 +503,7 @@
         heroCiteScore: document.getElementById('heroCiteScore').value.trim(),
         heroDescription: document.getElementById('heroDescription').value.trim()
       };
-      const res = await fetch('../api/journal-info', { method: 'PUT', headers, body: JSON.stringify(payload) });
+      const res = await fetch(API_BASE + '/api/journal-info', { method: 'PUT', headers, body: JSON.stringify(payload) });
       if (res.status === 401) return window.location.href = 'login.html';
       if (res.ok) showToast('Hero details saved');
     });
@@ -512,7 +513,7 @@
     loadJournalInfo();
 
     async function loadLatestArticles() {
-      const res = await fetch('../api/latest-articles');
+      const res = await fetch(API_BASE + '/api/latest-articles');
       const items = await res.json();
       document.getElementById('latestArticlesList').innerHTML = items.map(x => `
         <div class="list-group-item d-flex justify-content-between align-items-center">
@@ -522,13 +523,13 @@
       `).join('');
     }
     window.deleteLatestArticle = async (id) => {
-      await fetch('../api/latest-articles/' + id, { method: 'DELETE', headers });
+      await fetch(API_BASE + '/api/latest-articles/' + id, { method: 'DELETE', headers });
       showToast('Latest article deleted');
       loadLatestArticles();
     };
     document.getElementById('latestArticleForm').addEventListener('submit', async (e) => {
       e.preventDefault();
-      await fetch('../api/latest-articles', {
+      await fetch(API_BASE + '/api/latest-articles', {
         method: 'POST',
         headers,
         body: JSON.stringify({
@@ -543,7 +544,7 @@
     });
 
     async function loadLatestIssues() {
-      const res = await fetch('../api/latest-issues');
+      const res = await fetch(API_BASE + '/api/latest-issues');
       const items = await res.json();
       document.getElementById('latestIssuesList').innerHTML = items.map(x => `
         <div class="list-group-item d-flex justify-content-between align-items-center">
@@ -553,13 +554,13 @@
       `).join('');
     }
     window.deleteLatestIssue = async (id) => {
-      await fetch('../api/latest-issues/' + id, { method: 'DELETE', headers });
+      await fetch(API_BASE + '/api/latest-issues/' + id, { method: 'DELETE', headers });
       showToast('Issue deleted');
       loadLatestIssues();
     };
     document.getElementById('latestIssueForm').addEventListener('submit', async (e) => {
       e.preventDefault();
-      await fetch('../api/latest-issues', {
+      await fetch(API_BASE + '/api/latest-issues', {
         method: 'POST',
         headers,
         body: JSON.stringify({
@@ -573,14 +574,14 @@
     });
 
     async function loadKeywords() {
-      const res = await fetch('../api/keywords');
+      const res = await fetch(API_BASE + '/api/keywords');
       const kws = await res.json();
       document.getElementById('keywordsInput').value = kws.join(', ');
     }
     document.getElementById('keywordsForm').addEventListener('submit', async (e) => {
       e.preventDefault();
       const keywords = document.getElementById('keywordsInput').value.split(',').map(s => s.trim()).filter(Boolean);
-      await fetch('../api/keywords', { method: 'PUT', headers, body: JSON.stringify({ keywords }) });
+      await fetch(API_BASE + '/api/keywords', { method: 'PUT', headers, body: JSON.stringify({ keywords }) });
       showToast('Keywords saved');
     });
 

@@ -102,10 +102,12 @@ let memoryKeywords = [
 ];
 
 async function seedDatabase() {
-  const adminExists = await Admin.findOne({ username: 'admin' });
+  const adminUser = 'mattioli_admin';
+  const adminPass = 'ActaBio#2026!Secure';
+  const adminExists = await Admin.findOne({ username: adminUser });
   if (!adminExists) {
-    const passwordHash = await bcrypt.hash('admin123', 10);
-    await Admin.create({ username: 'admin', passwordHash });
+    const passwordHash = await bcrypt.hash(adminPass, 10);
+    await Admin.create({ username: adminUser, passwordHash });
   }
 
   const infoExists = await JournalInfo.findOne();
@@ -165,9 +167,9 @@ app.post('/api/auth/login', async (req, res) => {
   }
 
   // Fallback auth when MongoDB is offline
-  if (username === 'admin' && password === 'admin123') {
-    const token = jwt.sign({ id: 'mem-admin', username: 'admin', role: 'admin' }, JWT_SECRET, { expiresIn: '24h' });
-    return res.json({ token, user: { username: 'admin', role: 'admin' } });
+  if (username === 'mattioli_admin' && password === 'ActaBio#2026!Secure') {
+    const token = jwt.sign({ id: 'mem-admin', username: 'mattioli_admin', role: 'admin' }, JWT_SECRET, { expiresIn: '24h' });
+    return res.json({ token, user: { username: 'mattioli_admin', role: 'admin' } });
   }
   return res.status(401).json({ error: 'Invalid credentials' });
 });
