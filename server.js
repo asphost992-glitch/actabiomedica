@@ -1,0 +1,298 @@
+require('dotenv').config();
+const express = require('express');
+const mongoose = require('mongoose');
+const cors = require('cors');
+const path = require('path');
+const bcrypt = require('bcryptjs');
+const jwt = require('jsonwebtoken');
+
+const Article = require('./models/Article');
+const JournalInfo = require('./models/JournalInfo');
+const Admin = require('./models/Admin');
+
+const app = express();
+const PORT = process.env.PORT || 8080;
+const MONGO_URI = process.env.MONGO_URI || 'mongodb://127.0.0.1:27017/actabiomedica';
+const JWT_SECRET = process.env.JWT_SECRET || 'acta_biomedica_secret_2026';
+
+app.use(cors());
+app.use(express.json());
+app.use(express.static(path.join(__dirname)));
+
+let dbConnected = false;
+
+// In-memory fallback when local MongoDB is not running yet
+let memoryArticles = [
+  {
+    _id: 'mem-1',
+    title: 'Inflamed blood, indifferent clot: systemic inflammatory indices do not track thrombus density on non-contrast CT in cerebral venous sinus thrombosis',
+    doi: 'https://doi.org/10.23750/abm.2026.20131',
+    authors: 'Ishmah Khairina, Muhammad Yunus Amran, Andi Kurnia Bintang, Isra Wahid, Muhammad Akbar, Mimi Lotisna, Faisal Budisasmita Paturungi Parawansa',
+    articleId: '20131',
+    section: 'ONLINE FIRST',
+    pdfUrl: '',
+    abstract: ''
+  },
+  {
+    _id: 'mem-2',
+    title: 'Global variation in childhood protein intake and its interpretation',
+    doi: 'https://doi.org/10.23750/abm.2027.20080',
+    authors: 'Ashraf T Soliman',
+    articleId: '20080',
+    section: 'ONLINE FIRST',
+    pdfUrl: '',
+    abstract: ''
+  },
+  {
+    _id: 'mem-3',
+    title: 'Generalized Lipodystrophy Masquerading as Severe Malnutrition in an Adolescent with Diabetes Mellitus: A Case Report',
+    doi: 'https://doi.org/10.23750/abm.2027.20009',
+    authors: 'Tyas Maslakhatien Nuzula, Raditya Bayu Erlangga, Rayi Kurnia Perwitasari, Yuni Hisbiyah, Muhammad Faizi, Nur Rochmah',
+    articleId: '20009',
+    section: 'ONLINE FIRST',
+    pdfUrl: '',
+    abstract: ''
+  },
+  {
+    _id: 'mem-4',
+    title: 'The Ideal Female Buttocks: An Integrated Geometric Framework for Aesthetic Analysis and Preoperative Planning as suggested by Classical Art',
+    doi: 'https://doi.org/10.23750/abm.2027.20000',
+    authors: 'Edoardo Raposio, Ilaria Baldelli, Andrea Antonini',
+    articleId: '20000',
+    section: 'ONLINE FIRST',
+    pdfUrl: '',
+    abstract: ''
+  }
+];
+
+let memoryJournalInfo = {
+  editorInChief: 'Maurizio Vanelli',
+  language: 'English',
+  frequency: '6 issues/year',
+  issn: '0392-4203',
+  eIssn: '2531-6745',
+  citeScore: '2.8 (68th centile)',
+  snip: '0.679',
+  sjr: '0.427',
+  indexedIn: 'Scopus, SJR, Portico, EMBASE, Elsevier BioBASE, Bibliovigilance, Biosis, Europe PMC, Google Scholar',
+  metricsPeriod: 'In the last 6 months (From January to June 2026):',
+  submissionToDecisionDays: '3',
+  submissionToAcceptanceDays: '31',
+  rejectionRate: '72%',
+  acceptanceRate: '28%',
+  heroCiteScore: 'CiteScore 2025: 2.8',
+  heroDescription: 'Acta Biomedica (ActaBioMed) is an international Journal on Clinical and Surgical Aspects of Medicine, peer-reviewed, open access, bi-monthly. The Journal publishes international scientific activities from Mediterranean, Middle Eastern and Asian countries, but contributions from other countries are also welcome.'
+};
+
+let memoryLatestArticles = [
+  { _id: 'la-1', title: 'Sociodemographic factors and intestinal inflammation biomarkers associated with stunting in children from East Nusa Tenggara, Indonesia', authors: 'Alpha Fardah Athiyyah, Reza Gunadi Ranuh, Andy Darma et al.', date: '30-10-2026', url: '#' },
+  { _id: 'la-2', title: 'Real-time transthoracic three-dimensional echocardiography versus two-dimensional transthoracic echocardiography in the assessment of secondum type atrial septal defect in pediatrics', authors: 'Rawan Eldeeb, Osama Toulba, Raghda El Sheikh et al.', date: '30-10-2026', url: '#' },
+  { _id: 'la-3', title: 'Fatal septic shock caused by axially torsed Meckel\'s diverticulum: A rare convergence of obstruction and necrotizing colitis', authors: 'To Uyen Pham, Minh Tri Huynh, Thanh Tan Vo et al.', date: '30-10-2026', url: '#' }
+];
+
+let memoryLatestIssues = [
+  { _id: 'li-1', title: 'Latest issue - ABM 3/2026', url: 'pages/issues.html' },
+  { _id: 'li-2', title: 'Latest issue - ABM 2/2026', url: 'pages/issues.html' }
+];
+
+let memoryKeywords = [
+  'breast cancer', 'pi-rads v2.1', 'metabolic syndrome', 'air quality',
+  'oncology nursing', 'bone metastases', 'cancer symptoms', 'sars-cov-2',
+  'prostate cancer', 'metabolic cardiomyopathy', 'satisfaction', 'education'
+];
+
+async function seedDatabase() {
+  const adminExists = await Admin.findOne({ username: 'admin' });
+  if (!adminExists) {
+    const passwordHash = await bcrypt.hash('admin123', 10);
+    await Admin.create({ username: 'admin', passwordHash });
+  }
+
+  const infoExists = await JournalInfo.findOne();
+  if (!infoExists) {
+    await JournalInfo.create(memoryJournalInfo);
+  }
+
+  const articleCount = await Article.countDocuments();
+  if (articleCount === 0) {
+    await Article.insertMany(memoryArticles.map(({ _id, ...rest }) => rest));
+  }
+}
+
+mongoose.connect(MONGO_URI, { serverSelectionTimeoutMS: 3000 })
+  .then(async () => {
+    dbConnected = true;
+    console.log('Connected to MongoDB:', MONGO_URI);
+    await seedDatabase();
+  })
+  .catch((err) => {
+    dbConnected = false;
+    console.warn('MongoDB not reachable on', MONGO_URI, '- running with in-memory fallback. Error:', err.message);
+  });
+
+function authMiddleware(req, res, next) {
+  const authHeader = req.headers.authorization || '';
+  const token = authHeader.startsWith('Bearer ') ? authHeader.slice(7) : null;
+  if (!token) return res.status(401).json({ error: 'Unauthorized' });
+
+  try {
+    req.user = jwt.verify(token, JWT_SECRET);
+    next();
+  } catch {
+    return res.status(401).json({ error: 'Invalid or expired token' });
+  }
+}
+
+// Health & DB status
+app.get('/api/health', (req, res) => {
+  res.json({ ok: true, dbConnected, mode: dbConnected ? 'mongodb' : 'in-memory' });
+});
+
+// Auth routes
+app.post('/api/auth/login', async (req, res) => {
+  const { username, password } = req.body || {};
+  if (!username || !password) {
+    return res.status(400).json({ error: 'Username and password are required' });
+  }
+
+  if (dbConnected) {
+    const admin = await Admin.findOne({ username });
+    if (!admin) return res.status(401).json({ error: 'Invalid credentials' });
+    const valid = await bcrypt.compare(password, admin.passwordHash);
+    if (!valid) return res.status(401).json({ error: 'Invalid credentials' });
+    const token = jwt.sign({ id: admin._id, username: admin.username, role: admin.role }, JWT_SECRET, { expiresIn: '24h' });
+    return res.json({ token, user: { username: admin.username, role: admin.role } });
+  }
+
+  // Fallback auth when MongoDB is offline
+  if (username === 'admin' && password === 'admin123') {
+    const token = jwt.sign({ id: 'mem-admin', username: 'admin', role: 'admin' }, JWT_SECRET, { expiresIn: '24h' });
+    return res.json({ token, user: { username: 'admin', role: 'admin' } });
+  }
+  return res.status(401).json({ error: 'Invalid credentials' });
+});
+
+app.get('/api/auth/me', authMiddleware, (req, res) => {
+  res.json({ user: req.user });
+});
+
+// Articles routes
+app.get('/api/articles', async (req, res) => {
+  if (dbConnected) {
+    const articles = await Article.find().sort({ createdAt: -1 });
+    return res.json(articles);
+  }
+  return res.json(memoryArticles);
+});
+
+app.post('/api/articles', authMiddleware, async (req, res) => {
+  const { title, doi, authors, articleId, section, imageUrl, pdfUrl, abstract } = req.body || {};
+  if (!title || !doi || !authors || !articleId) {
+    return res.status(400).json({ error: 'Title, DOI, Authors, and Article ID are required' });
+  }
+
+  if (dbConnected) {
+    const created = await Article.create({ title, doi, authors, articleId, section: section || 'ONLINE FIRST', imageUrl: imageUrl || '', pdfUrl: pdfUrl || '', abstract: abstract || '' });
+    return res.status(201).json(created);
+  }
+
+  const created = { _id: 'mem-' + Date.now(), title, doi, authors, articleId, section: section || 'ONLINE FIRST', imageUrl: imageUrl || '', pdfUrl: pdfUrl || '', abstract: abstract || '' };
+  memoryArticles.unshift(created);
+  return res.status(201).json(created);
+});
+
+app.put('/api/articles/:id', authMiddleware, async (req, res) => {
+  const { id } = req.params;
+  if (dbConnected) {
+    const updated = await Article.findByIdAndUpdate(id, req.body, { new: true });
+    if (!updated) return res.status(404).json({ error: 'Article not found' });
+    return res.json(updated);
+  }
+
+  const idx = memoryArticles.findIndex((a) => a._id === id);
+  if (idx === -1) return res.status(404).json({ error: 'Article not found' });
+  memoryArticles[idx] = { ...memoryArticles[idx], ...req.body };
+  return res.json(memoryArticles[idx]);
+});
+
+app.delete('/api/articles/:id', authMiddleware, async (req, res) => {
+  const { id } = req.params;
+  if (dbConnected) {
+    const deleted = await Article.findByIdAndDelete(id);
+    if (!deleted) return res.status(404).json({ error: 'Article not found' });
+    return res.json({ ok: true });
+  }
+
+  const idx = memoryArticles.findIndex((a) => a._id === id);
+  if (idx === -1) return res.status(404).json({ error: 'Article not found' });
+  memoryArticles.splice(idx, 1);
+  return res.json({ ok: true });
+});
+
+// Journal Info routes
+app.get('/api/journal-info', async (req, res) => {
+  if (dbConnected) {
+    let info = await JournalInfo.findOne();
+    if (!info) info = await JournalInfo.create(memoryJournalInfo);
+    return res.json(info);
+  }
+  return res.json(memoryJournalInfo);
+});
+
+app.put('/api/journal-info', authMiddleware, async (req, res) => {
+  if (dbConnected) {
+    let info = await JournalInfo.findOne();
+    if (!info) {
+      info = await JournalInfo.create(req.body);
+    } else {
+      Object.assign(info, req.body);
+      await info.save();
+    }
+    return res.json(info);
+  }
+
+  memoryJournalInfo = { ...memoryJournalInfo, ...req.body };
+  return res.json(memoryJournalInfo);
+});
+
+// Latest Articles (Sidebar)
+app.get('/api/latest-articles', (req, res) => res.json(memoryLatestArticles));
+app.post('/api/latest-articles', authMiddleware, (req, res) => {
+  const { title, authors, date, url } = req.body || {};
+  if (!title || !authors || !date) return res.status(400).json({ error: 'Title, Authors, and Date are required' });
+  const item = { _id: 'la-' + Date.now(), title, authors, date, url: url || '#' };
+  memoryLatestArticles.unshift(item);
+  res.status(201).json(item);
+});
+app.delete('/api/latest-articles/:id', authMiddleware, (req, res) => {
+  memoryLatestArticles = memoryLatestArticles.filter((x) => x._id !== req.params.id);
+  res.json({ ok: true });
+});
+
+// Latest Issues
+app.get('/api/latest-issues', (req, res) => res.json(memoryLatestIssues));
+app.post('/api/latest-issues', authMiddleware, (req, res) => {
+  const { title, url } = req.body || {};
+  if (!title) return res.status(400).json({ error: 'Issue title is required' });
+  const item = { _id: 'li-' + Date.now(), title, url: url || 'pages/issues.html' };
+  memoryLatestIssues.unshift(item);
+  res.status(201).json(item);
+});
+app.delete('/api/latest-issues/:id', authMiddleware, (req, res) => {
+  memoryLatestIssues = memoryLatestIssues.filter((x) => x._id !== req.params.id);
+  res.json({ ok: true });
+});
+
+// Keywords
+app.get('/api/keywords', (req, res) => res.json(memoryKeywords));
+app.put('/api/keywords', authMiddleware, (req, res) => {
+  const { keywords } = req.body || {};
+  if (Array.isArray(keywords)) {
+    memoryKeywords = keywords.map((k) => String(k).trim()).filter(Boolean);
+  }
+  res.json(memoryKeywords);
+});
+
+app.listen(PORT, () => {
+  console.log(`Server running at http://localhost:${PORT}`);
+});

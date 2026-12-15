@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard - Acta Biomedica</title>
+  <link rel="stylesheet" href="../css/mdb.min.css" />
+  <link rel="stylesheet" href="../css/all.min.css" />
+  <style>
+    body {
+      background-color: #f4f6f9;
+      font-family: "Roboto", sans-serif;
+    }
+    .sidebar {
+      width: 260px;
+      min-height: 100vh;
+      background: #1f2937;
+      color: #fff;
+      position: fixed;
+      top: 0;
+      left: 0;
+      padding: 1.5rem 1rem;
+    }
+    .sidebar .brand {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #fff;
+      letter-spacing: 0.5px;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid rgba(255,255,255,0.12);
+      margin-bottom: 1rem;
+    }
+    .sidebar .nav-btn {
+      display: block;
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: 0;
+      color: #d1d5db;
+      padding: 0.7rem 1rem;
+      border-radius: 8px;
+      margin-bottom: 0.35rem;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .sidebar .nav-btn:hover,
+    .sidebar .nav-btn.active {
+      background: #b1401a;
+      color: #fff;
+    }
+    .main-content {
+      margin-left: 260px;
+      padding: 2rem;
+    }
+    .card {
+      border: 0;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+    }
+    .btn-brand {
+      background-color: #b1401a;
+      color: #fff;
+    }
+    .btn-brand:hover {
+      background-color: #933212;
+      color: #fff;
+    }
+    .article-doi {
+      color: #b1401a;
+      font-size: 0.875rem;
+      word-break: break-all;
+    }
+    @media (max-width: 768px) {
+      .sidebar {
+        position: static;
+        width: 100%;
+        min-height: auto;
+      }
+      .main-content {
+        margin-left: 0;
+        padding: 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand">ACTA BIOMEDICA ADMIN</div>
+    <div class="mb-3">
+      <span id="dbBadge" class="badge bg-secondary">Checking DB...</span>
+    </div>
+    <button class="nav-btn active" data-tab="articlesTab">Articles (All Sections)</button>
+    <button class="nav-btn" data-tab="latestArticlesTab">Latest Articles (Sidebar)</button>
+    <button class="nav-btn" data-tab="latestIssuesTab">Latest Issues</button>
+    <button class="nav-btn" data-tab="keywordsTab">Keywords</button>
+    <button class="nav-btn" data-tab="journalInfoTab">Journal Information</button>
+    <button class="nav-btn" data-tab="heroTab">Hero &amp; CiteScore</button>
+    <hr class="border-secondary my-3" />
+    <a href="../index.html" target="_blank" class="nav-btn text-decoration-none">View Live Site &nearr;</a>
+    <button id="logoutBtn" class="nav-btn text-danger mt-2">Logout</button>
+  </aside>
+
+  <main class="main-content">
+    <div id="toastBox" class="alert d-none mb-3" role="alert"></div>
+
+    <!-- ARTICLES TAB -->
+    <section id="articlesTab" class="tab-panel">
+      <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+        <h4 class="mb-0 fw-bold">Manage Online First Articles</h4>
+        <button class="btn btn-brand" id="newArticleBtn">+ Add New Article</button>
+      </div>
+
+      <div class="card p-4 mb-4 d-none" id="articleFormCard">
+        <h5 class="fw-bold mb-3" id="articleFormTitle">Add New Article</h5>
+        <form id="articleForm">
+          <input type="hidden" id="editArticleId" />
+          <div class="row g-3">
+            <div class="col-md-8">
+              <label class="form-label fw-semibold">Article Title *</label>
+              <input type="text" id="artTitle" class="form-control" required placeholder="e.g. Inflamed blood, indifferent clot..." />
+            </div>
+            <div class="col-md-4">
+              <label class="form-label fw-semibold">Article ID / Number *</label>
+              <input type="text" id="artId" class="form-control" required placeholder="e.g. 20131" />
+            </div>
+            <div class="col-md-6">
+              <label class="form-label fw-semibold">DOI URL *</label>
+              <input type="text" id="artDoi" class="form-control" required placeholder="https://doi.org/10.23750/abm.2026.20131" />
+            </div>
+            <div class="col-md-6">
+              <label class="form-label fw-semibold">Section</label>
+              <select id="artSection" class="form-select">
+                <option value="ONLINE FIRST">ONLINE FIRST</option>
+                <option value="ORIGINAL RESEARCH ARTICLE">ORIGINAL RESEARCH ARTICLE</option>
+                <option value="CLINICAL IMAGES">CLINICAL IMAGES</option>
+                <option value="CASE REPORTS">CASE REPORTS</option>
+                <option value="LETTERS TO THE EDITOR AND CORRESPONDENCE">LETTERS TO THE EDITOR AND CORRESPONDENCE</option>
+              </select>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label fw-semibold">Thumbnail Image URL (for Clinical Images)</label>
+              <input type="text" id="artImage" class="form-control" placeholder="https://..." />
+            </div>
+            <div class="col-12">
+              <label class="form-label fw-semibold">Authors *</label>
+              <input type="text" id="artAuthors" class="form-control" required placeholder="Comma-separated author names" />
+            </div>
+            <div class="col-md-6">
+              <label class="form-label fw-semibold">PDF / Article Link (optional)</label>
+              <input type="text" id="artPdf" class="form-control" placeholder="https://..." />
+            </div>
+            <div class="col-md-6">
+              <label class="form-label fw-semibold">Abstract (optional)</label>
+              <input type="text" id="artAbstract" class="form-control" placeholder="Short summary" />
+            </div>
+          </div>
+          <div class="mt-3 d-flex gap-2">
+            <button type="submit" class="btn btn-brand">Save Article</button>
+            <button type="button" class="btn btn-light" id="cancelArticleBtn">Cancel</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="card p-3">
+        <div id="articlesList" class="list-group list-group-flush"></div>
+      </div>
+    </section>
+
+    <!-- LATEST ARTICLES TAB -->
+    <section id="latestArticlesTab" class="tab-panel d-none">
+      <h4 class="mb-3 fw-bold">Latest Articles (Right Sidebar)</h4>
+      <div class="card p-4 mb-4">
+        <form id="latestArticleForm" class="row g-3">
+          <div class="col-md-6">
+            <label class="form-label fw-semibold">Title *</label>
+            <input type="text" id="laTitle" class="form-control" required />
+          </div>
+          <div class="col-md-4">
+            <label class="form-label fw-semibold">Authors *</label>
+            <input type="text" id="laAuthors" class="form-control" required />
+          </div>
+          <div class="col-md-2">
+            <label class="form-label fw-semibold">Date *</label>
+            <input type="text" id="laDate" class="form-control" value="30-10-2026" required />
+          </div>
+          <div class="col-12">
+            <button type="submit" class="btn btn-brand">+ Add Latest Article</button>
+          </div>
+        </form>
+      </div>
+      <div class="card p-3"><div id="latestArticlesList" class="list-group list-group-flush"></div></div>
+    </section>
+
+    <!-- LATEST ISSUES TAB -->
+    <section id="latestIssuesTab" class="tab-panel d-none">
+      <h4 class="mb-3 fw-bold">Latest Issues</h4>
+      <div class="card p-4 mb-4">
+        <form id="latestIssueForm" class="row g-3">
+          <div class="col-md-6">
+            <label class="form-label fw-semibold">Issue Title *</label>
+            <input type="text" id="liTitle" class="form-control" placeholder="e.g. Latest issue - ABM 4/2026" required />
+          </div>
+          <div class="col-md-6">
+            <label class="form-label fw-semibold">Link URL</label>
+            <input type="text" id="liUrl" class="form-control" value="pages/issues.html" />
+          </div>
+          <div class="col-12">
+            <button type="submit" class="btn btn-brand">+ Add Latest Issue</button>
+          </div>
+        </form>
+      </div>
+      <div class="card p-3"><div id="latestIssuesList" class="list-group list-group-flush"></div></div>
+    </section>
+
+    <!-- KEYWORDS TAB -->
+    <section id="keywordsTab" class="tab-panel d-none">
+      <h4 class="mb-3 fw-bold">Keywords (Word Cloud)</h4>
+      <div class="card p-4">
+        <form id="keywordsForm">
+          <label class="form-label fw-semibold">Comma-separated Keywords</label>
+          <textarea id="keywordsInput" class="form-control" rows="4"></textarea>
+          <button type="submit" class="btn btn-brand mt-3">Save Keywords</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- JOURNAL INFO TAB -->
+    <section id="journalInfoTab" class="tab-panel d-none">
+      <h4 class="mb-3 fw-bold">Journal Information &amp; Metrics</h4>
+      <div class="card p-4">
+        <form id="journalInfoForm">
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label class="form-label fw-semibold">Editor-in-Chief</label>
+              <input type="text" id="infoEditor" class="form-control" />
+            </div>
+            <div class="col-md-3">
+              <label class="form-label fw-semibold">Language</label>
+              <input type="text" id="infoLanguage" class="form-control" />
+            </div>
+            <div class="col-md-3">
+              <label class="form-label fw-semibold">Frequency</label>
+              <input type="text" id="infoFrequency" class="form-control" />
+            </div>
+            <div class="col-md-4">
+              <label class="form-label fw-semibold">ISSN</label>
+              <input type="text" id="infoIssn" class="form-control" />
+            </div>
+            <div class="col-md-4">
+              <label class="form-label fw-semibold">eISSN</label>
+              <input type="text" id="infoEissn" class="form-control" />
+            </div>
+            <div class="col-md-4">
+              <label class="form-label fw-semibold">CiteScore (Scopus) 2025</label>
+              <input type="text" id="infoCiteScore" class="form-control" />
+            </div>
+            <div class="col-md-6">
+              <label class="form-label fw-semibold">SNIP 2025</label>
+              <input type="text" id="infoSnip" class="form-control" />
+            </div>
+            <div class="col-md-6">
+              <label class="form-label fw-semibold">SJR 2025</label>
+              <input type="text" id="infoSjr" class="form-control" />
+            </div>
+            <div class="col-12">
+              <label class="form-label fw-semibold">Indexed in</label>
+              <input type="text" id="infoIndexedIn" class="form-control" />
+            </div>
+            <div class="col-12">
+              <label class="form-label fw-semibold">Metrics Period Heading</label>
+              <input type="text" id="infoMetricsPeriod" class="form-control" />
+            </div>
+            <div class="col-md-3">
+              <label class="form-label fw-semibold">Submission to 1st Decision (days)</label>
+              <input type="text" id="infoDecisionDays" class="form-control" />
+            </div>
+            <div class="col-md-3">
+              <label class="form-label fw-semibold">Submission to Acceptance (days)</label>
+              <input type="text" id="infoAcceptanceDays" class="form-control" />
+            </div>
+            <div class="col-md-3">
+              <label class="form-label fw-semibold">Rejection Rate</label>
+              <input type="text" id="infoRejectionRate" class="form-control" />
+            </div>
+            <div class="col-md-3">
+              <label class="form-label fw-semibold">Acceptance Rate</label>
+              <input type="text" id="infoAcceptanceRate" class="form-control" />
+            </div>
+          </div>
+          <button type="submit" class="btn btn-brand mt-4">Save Journal Information</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- HERO TAB -->
+    <section id="heroTab" class="tab-panel d-none">
+      <h4 class="mb-3 fw-bold">Hero Section &amp; CiteScore Banner</h4>
+      <div class="card p-4">
+        <form id="heroForm">
+          <div class="mb-3">
+            <label class="form-label fw-semibold">Hero CiteScore Text</label>
+            <input type="text" id="heroCiteScore" class="form-control" />
+          </div>
+          <div class="mb-3">
+            <label class="form-label fw-semibold">Hero Description</label>
+            <textarea id="heroDescription" class="form-control" rows="4"></textarea>
+          </div>
+          <button type="submit" class="btn btn-brand">Save Hero Details</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const token = localStorage.getItem('acta_admin_token');
+    if (!token) window.location.href = 'login.html';
+
+    const headers = {
+      'Content-Type': 'application/json',
+      'Authorization': 'Bearer ' + token
+    };
+
+    function showToast(msg, type = 'success') {
+      const box = document.getElementById('toastBox');
+      box.className = `alert alert-${type} mb-3`;
+      box.textContent = msg;
+      setTimeout(() => box.classList.add('d-none'), 3500);
+    }
+
+    // Tab switching
+    document.querySelectorAll('.nav-btn[data-tab]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.nav-btn[data-tab]').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('d-none'));
+        btn.classList.add('active');
+        document.getElementById(btn.dataset.tab).classList.remove('d-none');
+      });
+    });
+
+    document.getElementById('logoutBtn').addEventListener('click', () => {
+      localStorage.removeItem('acta_admin_token');
+      localStorage.removeItem('acta_admin_user');
+      window.location.href = 'login.html';
+    });
+
+    async function checkHealth() {
+      try {
+        const res = await fetch('/api/health');
+        const data = await res.json();
+        const badge = document.getElementById('dbBadge');
+        if (data.dbConnected) {
+          badge.className = 'badge bg-success';
+          badge.textContent = 'MongoDB Connected';
+        } else {
+          badge.className = 'badge bg-warning text-dark';
+          badge.textContent = 'In-Memory Mode (Local DB Offline)';
+        }
+      } catch {}
+    }
+
+    let articlesCache = [];
+
+    async function loadArticles() {
+      const res = await fetch('/api/articles');
+      articlesCache = await res.json();
+      const list = document.getElementById('articlesList');
+      if (!articlesCache.length) {
+        list.innerHTML = '<div class="p-3 text-muted">No articles yet. Click "+ Add New Article" to add one.</div>';
+        return;
+      }
+      list.innerHTML = articlesCache.map(a => `
+        <div class="list-group-item py-3 d-flex justify-content-between align-items-start gap-3">
+          <div>
+            <div class="fw-bold">${a.title}</div>
+            <div class="article-doi">DOI: ${a.doi}</div>
+            <div class="small text-muted mt-1">${a.authors} &bull; ID: <strong>${a.articleId}</strong></div>
+          </div>
+          <div class="d-flex gap-2 flex-shrink-0">
+            <button class="btn btn-sm btn-outline-primary" onclick="editArticle('${a._id}')">Edit</button>
+            <button class="btn btn-sm btn-outline-danger" onclick="deleteArticle('${a._id}')">Delete</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    document.getElementById('newArticleBtn').addEventListener('click', () => {
+      document.getElementById('articleFormTitle').textContent = 'Add New Article';
+      document.getElementById('editArticleId').value = '';
+      document.getElementById('articleForm').reset();
+      document.getElementById('artSection').value = 'ONLINE FIRST';
+      document.getElementById('articleFormCard').classList.remove('d-none');
+    });
+
+    document.getElementById('cancelArticleBtn').addEventListener('click', () => {
+      document.getElementById('articleFormCard').classList.add('d-none');
+    });
+
+    window.editArticle = (id) => {
+      const a = articlesCache.find(x => x._id === id);
+      if (!a) return;
+      document.getElementById('articleFormTitle').textContent = 'Edit Article';
+      document.getElementById('editArticleId').value = a._id;
+      document.getElementById('artTitle').value = a.title;
+      document.getElementById('artId').value = a.articleId;
+      document.getElementById('artDoi').value = a.doi;
+      document.getElementById('artSection').value = a.section || 'ONLINE FIRST';
+      document.getElementById('artAuthors').value = a.authors;
+      document.getElementById('artImage').value = a.imageUrl || '';
+      document.getElementById('artPdf').value = a.pdfUrl || '';
+      document.getElementById('artAbstract').value = a.abstract || '';
+      document.getElementById('articleFormCard').classList.remove('d-none');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+
+    window.deleteArticle = async (id) => {
+      if (!confirm('Delete this article?')) return;
+      const res = await fetch('/api/articles/' + id, { method: 'DELETE', headers });
+      if (res.status === 401) return window.location.href = 'login.html';
+      if (res.ok) {
+        showToast('Article deleted');
+        loadArticles();
+      }
+    };
+
+    document.getElementById('articleForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const id = document.getElementById('editArticleId').value;
+      const payload = {
+        title: document.getElementById('artTitle').value.trim(),
+        articleId: document.getElementById('artId').value.trim(),
+        doi: document.getElementById('artDoi').value.trim(),
+        section: document.getElementById('artSection').value.trim(),
+        authors: document.getElementById('artAuthors').value.trim(),
+        imageUrl: document.getElementById('artImage').value.trim(),
+        pdfUrl: document.getElementById('artPdf').value.trim(),
+        abstract: document.getElementById('artAbstract').value.trim()
+      };
+
+      const res = await fetch(id ? '/api/articles/' + id : '/api/articles', {
+        method: id ? 'PUT' : 'POST',
+        headers,
+        body: JSON.stringify(payload)
+      });
+      if (res.status === 401) return window.location.href = 'login.html';
+      if (res.ok) {
+        document.getElementById('articleFormCard').classList.add('d-none');
+        showToast(id ? 'Article updated' : 'Article added');
+        loadArticles();
+      } else {
+        const err = await res.json();
+        showToast(err.error || 'Failed to save', 'danger');
+      }
+    });
+
+    async function loadJournalInfo() {
+      const res = await fetch('/api/journal-info');
+      const info = await res.json();
+      document.getElementById('infoEditor').value = info.editorInChief || '';
+      document.getElementById('infoLanguage').value = info.language || '';
+      document.getElementById('infoFrequency').value = info.frequency || '';
+      document.getElementById('infoIssn').value = info.issn || '';
+      document.getElementById('infoEissn').value = info.eIssn || '';
+      document.getElementById('infoCiteScore').value = info.citeScore || '';
+      document.getElementById('infoSnip').value = info.snip || '';
+      document.getElementById('infoSjr').value = info.sjr || '';
+      document.getElementById('infoIndexedIn').value = info.indexedIn || '';
+      document.getElementById('infoMetricsPeriod').value = info.metricsPeriod || '';
+      document.getElementById('infoDecisionDays').value = info.submissionToDecisionDays || '';
+      document.getElementById('infoAcceptanceDays').value = info.submissionToAcceptanceDays || '';
+      document.getElementById('infoRejectionRate').value = info.rejectionRate || '';
+      document.getElementById('infoAcceptanceRate').value = info.acceptanceRate || '';
+      document.getElementById('heroCiteScore').value = info.heroCiteScore || '';
+      document.getElementById('heroDescription').value = info.heroDescription || '';
+    }
+
+    document.getElementById('journalInfoForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const payload = {
+        editorInChief: document.getElementById('infoEditor').value.trim(),
+        language: document.getElementById('infoLanguage').value.trim(),
+        frequency: document.getElementById('infoFrequency').value.trim(),
+        issn: document.getElementById('infoIssn').value.trim(),
+        eIssn: document.getElementById('infoEissn').value.trim(),
+        citeScore: document.getElementById('infoCiteScore').value.trim(),
+        snip: document.getElementById('infoSnip').value.trim(),
+        sjr: document.getElementById('infoSjr').value.trim(),
+        indexedIn: document.getElementById('infoIndexedIn').value.trim(),
+        metricsPeriod: document.getElementById('infoMetricsPeriod').value.trim(),
+        submissionToDecisionDays: document.getElementById('infoDecisionDays').value.trim(),
+        submissionToAcceptanceDays: document.getElementById('infoAcceptanceDays').value.trim(),
+        rejectionRate: document.getElementById('infoRejectionRate').value.trim(),
+        acceptanceRate: document.getElementById('infoAcceptanceRate').value.trim()
+      };
+      const res = await fetch('/api/journal-info', { method: 'PUT', headers, body: JSON.stringify(payload) });
+      if (res.status === 401) return window.location.href = 'login.html';
+      if (res.ok) showToast('Journal Information saved');
+    });
+
+    document.getElementById('heroForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const payload = {
+        heroCiteScore: document.getElementById('heroCiteScore').value.trim(),
+        heroDescription: document.getElementById('heroDescription').value.trim()
+      };
+      const res = await fetch('/api/journal-info', { method: 'PUT', headers, body: JSON.stringify(payload) });
+      if (res.status === 401) return window.location.href = 'login.html';
+      if (res.ok) showToast('Hero details saved');
+    });
+
+    checkHealth();
+    loadArticles();
+    loadJournalInfo();
+
+    async function loadLatestArticles() {
+      const res = await fetch('/api/latest-articles');
+      const items = await res.json();
+      document.getElementById('latestArticlesList').innerHTML = items.map(x => `
+        <div class="list-group-item d-flex justify-content-between align-items-center">
+          <div><div class="fw-bold">${x.title}</div><small class="text-muted">${x.authors} &bull; ${x.date}</small></div>
+          <button class="btn btn-sm btn-outline-danger" onclick="deleteLatestArticle('${x._id}')">Delete</button>
+        </div>
+      `).join('');
+    }
+    window.deleteLatestArticle = async (id) => {
+      await fetch('/api/latest-articles/' + id, { method: 'DELETE', headers });
+      showToast('Latest article deleted');
+      loadLatestArticles();
+    };
+    document.getElementById('latestArticleForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      await fetch('/api/latest-articles', {
+        method: 'POST',
+        headers,
+        body: JSON.stringify({
+          title: document.getElementById('laTitle').value.trim(),
+          authors: document.getElementById('laAuthors').value.trim(),
+          date: document.getElementById('laDate').value.trim()
+        })
+      });
+      e.target.reset();
+      showToast('Latest article added');
+      loadLatestArticles();
+    });
+
+    async function loadLatestIssues() {
+      const res = await fetch('/api/latest-issues');
+      const items = await res.json();
+      document.getElementById('latestIssuesList').innerHTML = items.map(x => `
+        <div class="list-group-item d-flex justify-content-between align-items-center">
+          <div><strong>${x.title}</strong> <small class="text-muted">(${x.url})</small></div>
+          <button class="btn btn-sm btn-outline-danger" onclick="deleteLatestIssue('${x._id}')">Delete</button>
+        </div>
+      `).join('');
+    }
+    window.deleteLatestIssue = async (id) => {
+      await fetch('/api/latest-issues/' + id, { method: 'DELETE', headers });
+      showToast('Issue deleted');
+      loadLatestIssues();
+    };
+    document.getElementById('latestIssueForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      await fetch('/api/latest-issues', {
+        method: 'POST',
+        headers,
+        body: JSON.stringify({
+          title: document.getElementById('liTitle').value.trim(),
+          url: document.getElementById('liUrl').value.trim()
+        })
+      });
+      e.target.reset();
+      showToast('Latest issue added');
+      loadLatestIssues();
+    });
+
+    async function loadKeywords() {
+      const res = await fetch('/api/keywords');
+      const kws = await res.json();
+      document.getElementById('keywordsInput').value = kws.join(', ');
+    }
+    document.getElementById('keywordsForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const keywords = document.getElementById('keywordsInput').value.split(',').map(s => s.trim()).filter(Boolean);
+      await fetch('/api/keywords', { method: 'PUT', headers, body: JSON.stringify({ keywords }) });
+      showToast('Keywords saved');
+    });
+
+    loadLatestArticles();
+    loadLatestIssues();
+    loadKeywords();
+  </script>
+</body>
+</html>

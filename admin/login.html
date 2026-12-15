@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Login - Acta Biomedica</title>
+  <link rel="stylesheet" href="../css/mdb.min.css" />
+  <link rel="stylesheet" href="../css/all.min.css" />
+  <style>
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #8e2f10 0%, #b1401a 60%, #d45d35 100%);
+      font-family: "Roboto", sans-serif;
+    }
+    .login-card {
+      width: 100%;
+      max-width: 420px;
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+      padding: 2.25rem;
+    }
+    .brand-title {
+      color: #b1401a;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+    .btn-brand {
+      background-color: #b1401a;
+      color: #fff;
+      font-weight: 600;
+    }
+    .btn-brand:hover {
+      background-color: #933212;
+      color: #fff;
+    }
+  </style>
+</head>
+<body>
+  <div class="login-card">
+    <div class="text-center mb-4">
+      <h4 class="brand-title mb-1">ACTA BIOMEDICA</h4>
+      <p class="text-muted mb-0">Journal Admin Panel Login</p>
+    </div>
+
+    <div id="errorBox" class="alert alert-danger d-none" role="alert"></div>
+
+    <form id="loginForm">
+      <div class="mb-3">
+        <label for="username" class="form-label fw-semibold">Username</label>
+        <input type="text" id="username" class="form-control" value="admin" required />
+      </div>
+      <div class="mb-4">
+        <label for="password" class="form-label fw-semibold">Password</label>
+        <input type="password" id="password" class="form-control" placeholder="Enter password" required />
+      </div>
+      <button type="submit" class="btn btn-brand w-100 py-2" id="loginBtn">
+        Sign In
+      </button>
+    </form>
+
+    <div class="mt-4 pt-3 border-top text-center">
+      <small class="text-muted d-block">Default credentials: <code>admin</code> / <code>admin123</code></small>
+      <a href="../index.html" class="small text-decoration-none mt-2 d-inline-block">&larr; Back to Journal Home</a>
+    </div>
+  </div>
+
+  <script>
+    if (localStorage.getItem('acta_admin_token')) {
+      window.location.href = 'index.html';
+    }
+
+    document.getElementById('loginForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const errorBox = document.getElementById('errorBox');
+      const btn = document.getElementById('loginBtn');
+      errorBox.classList.add('d-none');
+      btn.disabled = true;
+      btn.textContent = 'Signing in...';
+
+      try {
+        const res = await fetch('/api/auth/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            username: document.getElementById('username').value.trim(),
+            password: document.getElementById('password').value
+          })
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || 'Login failed');
+
+        localStorage.setItem('acta_admin_token', data.token);
+        localStorage.setItem('acta_admin_user', JSON.stringify(data.user));
+        window.location.href = 'index.html';
+      } catch (err) {
+        errorBox.textContent = err.message;
+        errorBox.classList.remove('d-none');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Sign In';
+      }
+    });
+  </script>
+</body>
+</html>
