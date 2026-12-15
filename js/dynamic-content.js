@@ -5,7 +5,7 @@
 
   async function syncDynamicContent() {
     try {
-      const articlesRes = await fetch('/api/articles');
+      const articlesRes = await fetch('api/articles');
       if (articlesRes.ok) {
         const articles = await articlesRes.json();
         const customArticles = Array.isArray(articles)
