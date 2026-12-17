@@ -1,53 +1,202 @@
 <!DOCTYPE html>
 <html lang="en" xml:lang="en">
 <head>
-	<meta charset="utf-8">
-	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-	<title>
-					Archives
-	
-							| Acta Biomedica Atenei Parmensis
-			</title>
-
-	
-<link rel="icon" href="../assets/images/favicon_en_US.png">
-<meta name="generator" content="Open Journal Systems 3.4.0.8">
-<meta name="keywords" content=" Medical, Medicine, Internet, Research, Journal, ehealth, Acta Biomedica, open access publishing, medical research, medical informatics.">
-<link rel="alternate" type="application/atom+xml" href="https://mattioli1885journals.com/index.php/actabiomedica/gateway/plugin/WebFeedGatewayPlugin/atom">
-<link rel="alternate" type="application/rdf+xml" href="https://mattioli1885journals.com/index.php/actabiomedica/gateway/plugin/WebFeedGatewayPlugin/rss">
-<link rel="alternate" type="application/rss+xml" href="https://mattioli1885journals.com/index.php/actabiomedica/gateway/plugin/WebFeedGatewayPlugin/rss2">
-	<link rel="stylesheet" href="../css/stylesheetless.css" type="text/css" /><style type="text/css">.hero-section { background: center / cover no-repeat url("../assets/images/homepageImage_en.jpg");}</style><link rel="stylesheet" href="../css/stylesheetless.css_new" type="text/css" /><link rel="stylesheet" href="../css/stylesheet.css" type="text/css" /><link rel="stylesheet" href="../css/fontawesome.css" type="text/css" /><link rel="stylesheet" href="../css/all.min.css" type="text/css" /><link rel="stylesheet" href="../css/mdb.min.css" type="text/css" /><link rel="stylesheet" href="../css/aos.css" type="text/css" /><link rel="stylesheet" href="../css/swiper-bundle.min.css" type="text/css" /><link rel="stylesheet" href="../css/my-custom-layout-new.css" type="text/css" /><link rel="stylesheet" href="../css/paginationStyle.css" type="text/css" /><link rel="stylesheet" href="../css/citations.css" type="text/css" /><link rel="stylesheet" href="../css/doi.css" type="text/css" /><link rel="stylesheet" href="../css/wos.css" type="text/css" />
-
-
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Archives | Acta Biomedica Atenei Parmensis</title>
+  <link rel="icon" href="../assets/images/favicon_en_US.png" />
+  <link rel="stylesheet" href="../css/stylesheetless.css" type="text/css" />
+  <link rel="stylesheet" href="../css/stylesheet.css" type="text/css" />
+  <link rel="stylesheet" href="../css/fontawesome.css" type="text/css" />
+  <link rel="stylesheet" href="../css/all.min.css" type="text/css" />
+  <link rel="stylesheet" href="../css/mdb.min.css" type="text/css" />
+  <link rel="stylesheet" href="../css/my-custom-layout-new.css?v=4" type="text/css" />
+  <style>
+    .archive-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.5rem;
+      margin-top: 1.5rem;
+    }
+    .issue-card {
+      background: #fff;
+      border: 1px solid #e5e7eb;
+      border-radius: 8px;
+      padding: 1.25rem;
+      display: flex;
+      gap: 1rem;
+      align-items: flex-start;
+      transition: box-shadow 0.2s;
+    }
+    .issue-card:hover {
+      box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+    }
+    .issue-card img {
+      width: 72px;
+      height: auto;
+      border-radius: 4px;
+      flex-shrink: 0;
+    }
+    .issue-card h3 {
+      font-size: 1rem;
+      font-weight: 700;
+      margin: 0 0 0.35rem 0;
+    }
+    .issue-card h3 a {
+      color: #b1401a;
+      text-decoration: none;
+    }
+    .issue-card h3 a:hover {
+      text-decoration: underline;
+    }
+    .issue-card .series {
+      font-size: 0.875rem;
+      color: #555;
+    }
+  </style>
 </head>
-
 <body class="pkp_page_issue pkp_op_archive has_site_logo" dir="ltr">
+  <header id="header" class="fixed-top d-flex align-items-center">
+    <div class="container d-flex justify-content-between align-items-center">
+      <div class="logo">
+        <a href="../index.html" class="navbar-brand _is_img">
+          <img src="../assets/images/pageHeaderLogoImage_en.png" width="2000" height="313" alt="Acta Biomedica" class="img-fluid" />
+        </a>
+      </div>
+      <nav id="navbar" class="navbar navbar-dark flex-row shadow-0">
+        <ul id="_navigationPrimary" class="_pkp_navigation_primary navbar-nav ml-auto">
+          <li class="nav-item"><a href="../index.html" class="nav-link">Home</a></li>
+          <li class="nav-item"><a href="about.html" class="nav-link">About</a></li>
+          <li class="nav-item"><a href="author-guidelines.html" class="nav-link">For Authors</a></li>
+          <li class="nav-item"><a href="current-issue.html" class="nav-link">Current Issue</a></li>
+          <li class="nav-item"><a href="archives.html" class="nav-link active">Archives</a></li>
+          <li class="nav-item"><a href="indexing.html" class="nav-link">Indexing</a></li>
+          <li class="nav-item"><a href="announcements.html" class="nav-link">Announcements</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
 
-	<!-- ======= Header ======= -->
-	<header id="header" class="fixed-top d-flex align-items-center">
-  		    <div class="container d-flex justify-content-between align-items-center">
-    	<div class="logo">
-    						<a href="../index.html" class="navbar-brand _is_img">
-					<img
-						src="../assets/images/pageHeaderLogoImage_en.png"
-						width="2000"
-						height="313"
-													alt="SS"
-												class="img-fluid"
-						>
-				</a>
-					</div>
+  <section class="hero-section inner-page">
+    <div class="container">
+      <div class="row align-items-center">
+        <div class="col-12 hero-text">
+          <h1 class="text-white fw-bold">Archives</h1>
+          <p class="text-white-50 mb-0">Browse all published volumes, issues, and supplements of Acta Biomedica Atenei Parmensis</p>
+        </div>
+      </div>
+    </div>
+  </section>
 
-		<nav id="navbar" class="navbar navbar-dark flex-row shadow-0">
-			
-											<ul id="_navigationPrimary" class="_pkp_navigation_primary navbar-nav ml-auto">
+  <main class="container py-5">
+    <nav aria-label="breadcrumb" class="mb-4">
+      <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="../index.html">Home</a></li>
+        <li class="breadcrumb-item active" aria-current="page">Archives</li>
+      </ol>
+    </nav>
 
-								<li class=" nav-item">
-														<a href="../index.html" class="nav-link">
-						Home
-					</a>
-							</li>
-								<li class=" nav-item">
-									<div class="dropdown">
-						<a
-							href="https://mattiol
+    <h2 class="h4 fw-bold mb-3">2026 — Volume 97</h2>
+    <div class="archive-grid mb-5">
+      <div class="issue-card">
+        <img src="../assets/images/cover_en.png" alt="ABM 3/2026" />
+        <div>
+          <h3><a href="current-issue.html">Vol. 97 No. 3 (2026)</a></h3>
+          <div class="series">Latest Issue &bull; June 2026</div>
+        </div>
+      </div>
+      <div class="issue-card">
+        <img src="../assets/images/cover_en.png" alt="ABM 2/2026" />
+        <div>
+          <h3><a href="issue-1031.html">Vol. 97 No. 2 (2026)</a></h3>
+          <div class="series">April 2026</div>
+        </div>
+      </div>
+      <div class="issue-card">
+        <img src="../assets/images/cover_en.png" alt="ABM 1/2026" />
+        <div>
+          <h3><a href="issue-1031.html">Vol. 97 No. 1 (2026)</a></h3>
+          <div class="series">February 2026</div>
+        </div>
+      </div>
+    </div>
+
+    <h2 class="h4 fw-bold mb-3">2025 — Volume 96</h2>
+    <div class="archive-grid mb-5">
+      <div class="issue-card">
+        <img src="../assets/images/cover_en.png" alt="ABM 6/2025" />
+        <div>
+          <h3><a href="issue-1031.html">Vol. 96 No. 6 (2025)</a></h3>
+          <div class="series">December 2025</div>
+        </div>
+      </div>
+      <div class="issue-card">
+        <img src="../assets/images/cover_en.png" alt="ABM 5/2025" />
+        <div>
+          <h3><a href="issue-1031.html">Vol. 96 No. 5 (2025)</a></h3>
+          <div class="series">October 2025</div>
+        </div>
+      </div>
+      <div class="issue-card">
+        <img src="../assets/images/cover_en.png" alt="ABM 4/2025" />
+        <div>
+          <h3><a href="issue-1031.html">Vol. 96 No. 4 (2025)</a></h3>
+          <div class="series">August 2025</div>
+        </div>
+      </div>
+      <div class="issue-card">
+        <img src="../assets/images/cover_en.png" alt="ABM 3/2025" />
+        <div>
+          <h3><a href="issue-1031.html">Vol. 96 No. 3 (2025)</a></h3>
+          <div class="series">June 2025</div>
+        </div>
+      </div>
+      <div class="issue-card">
+        <img src="../assets/images/cover_en.png" alt="ABM 2/2025" />
+        <div>
+          <h3><a href="issue-1031.html">Vol. 96 No. 2 (2025)</a></h3>
+          <div class="series">April 2025</div>
+        </div>
+      </div>
+      <div class="issue-card">
+        <img src="../assets/images/cover_en.png" alt="ABM 1/2025" />
+        <div>
+          <h3><a href="issue-1031.html">Vol. 96 No. 1 (2025)</a></h3>
+          <div class="series">February 2025</div>
+        </div>
+      </div>
+    </div>
+
+    <h2 class="h4 fw-bold mb-3">2024 — Volume 95</h2>
+    <div class="archive-grid">
+      <div class="issue-card">
+        <img src="../assets/images/cover_en.png" alt="ABM 6/2024" />
+        <div>
+          <h3><a href="issue-1031.html">Vol. 95 No. 6 (2024)</a></h3>
+          <div class="series">December 2024</div>
+        </div>
+      </div>
+      <div class="issue-card">
+        <img src="../assets/images/cover_en.png" alt="ABM 5/2024" />
+        <div>
+          <h3><a href="issue-1031.html">Vol. 95 No. 5 (2024)</a></h3>
+          <div class="series">October 2024</div>
+        </div>
+      </div>
+      <div class="issue-card">
+        <img src="../assets/images/cover_en.png" alt="ABM 4/2024" />
+        <div>
+          <h3><a href="issue-1031.html">Vol. 95 No. 4 (2024)</a></h3>
+          <div class="series">August 2024</div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer py-4">
+    <div class="container text-center">
+      <p class="copyright mb-0">&copy; 2026 Acta Biomedica Atenei Parmensis &bull; Mattioli 1885 srl</p>
+    </div>
+  </footer>
+</body>
+</html>
