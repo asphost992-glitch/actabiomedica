@@ -207,6 +207,19 @@
         $box.html('<p class="text-muted">Article not found in local index. <a href="../index.html">Return to Home</a>.</p>');
       }
     }
+
+    // Universal navbar dropdown toggle fallback for all pages
+    $(document).on('click', '.navbar .dropdown-toggle', function (e) {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      var $menu = $(this).siblings('.dropdown-menu');
+      var isOpen = $menu.hasClass('show');
+      $('.navbar .dropdown-menu').removeClass('show');
+      if (!isOpen) $menu.addClass('show');
+    });
+    $(document).on('click', function () {
+      $('.navbar .dropdown-menu').removeClass('show');
+    });
   });
 })(jQuery);
 

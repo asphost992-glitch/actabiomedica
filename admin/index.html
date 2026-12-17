@@ -86,15 +86,16 @@
 <body>
   <aside class="sidebar">
     <div class="brand">ACTA BIOMEDICA ADMIN</div>
-    <div class="mb-3">
+    <div class="mb-3 d-none">
       <span id="dbBadge" class="badge bg-secondary">Checking DB...</span>
     </div>
-    <button class="nav-btn active" data-tab="articlesTab">Articles (All Sections)</button>
-    <button class="nav-btn" data-tab="latestArticlesTab">Latest Articles (Sidebar)</button>
-    <button class="nav-btn" data-tab="latestIssuesTab">Latest Issues</button>
-    <button class="nav-btn" data-tab="keywordsTab">Keywords</button>
-    <button class="nav-btn" data-tab="journalInfoTab">Journal Information</button>
-    <button class="nav-btn" data-tab="heroTab">Hero &amp; CiteScore</button>
+    <button class="nav-btn d-none" data-tab="articlesTab">Articles (All Sections)</button>
+    <button class="nav-btn active" data-tab="archivesTab">Archives &amp; Issue PDFs</button>
+    <button class="nav-btn d-none" data-tab="latestArticlesTab">Latest Articles (Sidebar)</button>
+    <button class="nav-btn d-none" data-tab="latestIssuesTab">Latest Issues</button>
+    <button class="nav-btn d-none" data-tab="keywordsTab">Keywords</button>
+    <button class="nav-btn d-none" data-tab="journalInfoTab">Journal Information</button>
+    <button class="nav-btn d-none" data-tab="heroTab">Hero &amp; CiteScore</button>
     <hr class="border-secondary my-3" />
     <a href="../index.html" target="_blank" class="nav-btn text-decoration-none">View Live Site &nearr;</a>
     <button id="logoutBtn" class="nav-btn text-danger mt-2">Logout</button>
@@ -104,7 +105,7 @@
     <div id="toastBox" class="alert d-none mb-3" role="alert"></div>
 
     <!-- ARTICLES TAB -->
-    <section id="articlesTab" class="tab-panel">
+    <section id="articlesTab" class="tab-panel d-none">
       <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
         <h4 class="mb-0 fw-bold">Manage Online First Articles</h4>
         <button class="btn btn-brand" id="newArticleBtn">+ Add New Article</button>
@@ -163,6 +164,77 @@
 
       <div class="card p-3">
         <div id="articlesList" class="list-group list-group-flush"></div>
+      </div>
+    </section>
+
+    <!-- ARCHIVES & ISSUE PDFs TAB -->
+    <section id="archivesTab" class="tab-panel">
+      <h4 class="mb-3 fw-bold">Manage Archives &amp; Issue Articles (with PDF Upload)</h4>
+      <div class="card p-4 mb-4">
+        <h5 class="fw-bold mb-3"><span class="badge bg-dark me-2">Step 1</span> Create New Archive Issue</h5>
+        <form id="archiveIssueForm" class="row g-3">
+          <div class="col-md-5">
+            <label class="form-label fw-semibold">Issue Title *</label>
+            <input type="text" id="archTitle" class="form-control" placeholder="e.g. Vol. 97 No. 6 (2026)" required />
+          </div>
+          <div class="col-md-3">
+            <label class="form-label fw-semibold">Published Date</label>
+            <input type="text" id="archDate" class="form-control" value="15-12-2026" />
+          </div>
+          <div class="col-md-4">
+            <label class="form-label fw-semibold">Cover PDF URL (optional)</label>
+            <input type="text" id="archCoverPdf" class="form-control" placeholder="https://..." />
+          </div>
+          <div class="col-12">
+            <button type="submit" class="btn btn-brand">+ Add Archive Issue</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="card p-4 mb-4">
+        <h5 class="fw-bold mb-3"><span class="badge bg-dark me-2">Step 2</span> Add Article &amp; PDF to Selected Issue</h5>
+        <form id="archiveArticleForm" class="row g-3">
+          <div class="col-md-6">
+            <label class="form-label fw-semibold">Select Archive Issue *</label>
+            <select id="archSelectIssue" class="form-select" required></select>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label fw-semibold">Section</label>
+            <select id="archArtSection" class="form-select">
+              <option value="ORIGINAL RESEARCH ARTICLE">ORIGINAL RESEARCH ARTICLE</option>
+              <option value="CLINICAL IMAGES">CLINICAL IMAGES</option>
+              <option value="CASE REPORTS">CASE REPORTS</option>
+              <option value="LETTERS TO THE EDITOR AND CORRESPONDENCE">LETTERS TO THE EDITOR AND CORRESPONDENCE</option>
+            </select>
+          </div>
+          <div class="col-12">
+            <label class="form-label fw-semibold">Article Heading / Title *</label>
+            <input type="text" id="archArtTitle" class="form-control" required placeholder="e.g. Inflamed blood, indifferent clot..." />
+          </div>
+          <div class="col-md-6">
+            <label class="form-label fw-semibold">DOI URL *</label>
+            <input type="text" id="archArtDoi" class="form-control" required placeholder="https://doi.org/10.23750/abm.2026.20131" />
+          </div>
+          <div class="col-md-6">
+            <label class="form-label fw-semibold">Upload PDF File (or paste URL below)</label>
+            <input type="file" id="archArtPdfFile" accept="application/pdf" class="form-control" />
+          </div>
+          <div class="col-12">
+            <label class="form-label fw-semibold">Authors / Short Content *</label>
+            <input type="text" id="archArtAuthors" class="form-control" required placeholder="e.g. Ishmah Khairina, Muhammad Yunus Amran..." />
+          </div>
+          <div class="col-12">
+            <label class="form-label fw-semibold">PDF URL (auto-filled on upload, or paste external PDF link)</label>
+            <input type="text" id="archArtPdfUrl" class="form-control" placeholder="/uploads/... or https://..." />
+          </div>
+          <div class="col-12">
+            <button type="submit" class="btn btn-brand">+ Add Article to Issue</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="card p-3">
+        <div id="archivesList"></div>
       </div>
     </section>
 
@@ -588,6 +660,115 @@
     loadLatestArticles();
     loadLatestIssues();
     loadKeywords();
+    loadArchives();
+
+    async function loadArchives() {
+      const res = await fetch(API_BASE + '/api/archives');
+      const issues = await res.json();
+      const select = document.getElementById('archSelectIssue');
+      select.innerHTML = issues.map(i => `<option value="${i._id}">${i.title}</option>`).join('');
+
+      const list = document.getElementById('archivesList');
+      if (!issues.length) {
+        list.innerHTML = '<div class="p-3 text-muted">No archive issues yet.</div>';
+        return;
+      }
+      list.innerHTML = issues.map(issue => `
+        <div class="border rounded p-3 mb-3">
+          <div class="d-flex justify-content-between align-items-center mb-2">
+            <div>
+              <strong class="fs-6">${issue.title}</strong>
+              <span class="text-muted small ms-2">Published: ${issue.publishedDate || ''}</span>
+            </div>
+            <button class="btn btn-sm btn-outline-danger" onclick="deleteArchiveIssue('${issue._id}')">Delete Issue</button>
+          </div>
+          <div class="ps-3">
+            ${(issue.articles || []).map(a => `
+              <div class="d-flex justify-content-between align-items-start border-top py-2">
+                <div>
+                  <div class="fw-semibold">${a.title}</div>
+                  <div class="small text-muted">DOI: ${a.doi} &bull; ${a.authors}</div>
+                  ${a.pdfUrl ? `<a href="${a.pdfUrl}" target="_blank" class="small text-danger">View PDF</a>` : ''}
+                </div>
+                <button class="btn btn-sm btn-outline-danger ms-2" onclick="deleteArchiveArticle('${issue._id}','${a._id}')">&times;</button>
+              </div>
+            `).join('') || '<div class="small text-muted">No articles in this issue yet.</div>'}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    document.getElementById('archiveIssueForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const res = await fetch(API_BASE + '/api/archives', {
+        method: 'POST',
+        headers,
+        body: JSON.stringify({
+          title: document.getElementById('archTitle').value.trim(),
+          publishedDate: document.getElementById('archDate').value.trim(),
+          coverPdfUrl: document.getElementById('archCoverPdf').value.trim()
+        })
+      });
+      if (res.ok) {
+        e.target.reset();
+        showToast('Archive issue added');
+        loadArchives();
+      }
+    });
+
+    document.getElementById('archArtPdfFile').addEventListener('change', async (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const fd = new FormData();
+      fd.append('pdf', file);
+      const res = await fetch(API_BASE + '/api/upload-pdf', {
+        method: 'POST',
+        headers: { 'Authorization': 'Bearer ' + token },
+        body: fd
+      });
+      if (res.ok) {
+        const data = await res.json();
+        document.getElementById('archArtPdfUrl').value = data.url;
+        showToast('PDF uploaded: ' + data.url);
+      } else {
+        showToast('PDF upload failed', 'danger');
+      }
+    });
+
+    document.getElementById('archiveArticleForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const issueId = document.getElementById('archSelectIssue').value;
+      if (!issueId) return showToast('Please add/select an Archive Issue first', 'danger');
+      const res = await fetch(API_BASE + '/api/archives/' + issueId + '/articles', {
+        method: 'POST',
+        headers,
+        body: JSON.stringify({
+          section: document.getElementById('archArtSection').value,
+          title: document.getElementById('archArtTitle').value.trim(),
+          doi: document.getElementById('archArtDoi').value.trim(),
+          authors: document.getElementById('archArtAuthors').value.trim(),
+          pdfUrl: document.getElementById('archArtPdfUrl').value.trim()
+        })
+      });
+      if (res.ok) {
+        e.target.reset();
+        showToast('Article added to archive issue');
+        loadArchives();
+      }
+    });
+
+    window.deleteArchiveIssue = async (id) => {
+      if (!confirm('Delete this archive issue?')) return;
+      await fetch(API_BASE + '/api/archives/' + id, { method: 'DELETE', headers });
+      showToast('Archive issue deleted');
+      loadArchives();
+    };
+
+    window.deleteArchiveArticle = async (issueId, artId) => {
+      await fetch(API_BASE + '/api/archives/' + issueId + '/articles/' + artId, { method: 'DELETE', headers });
+      showToast('Article removed from issue');
+      loadArchives();
+    };
   </script>
 </body>
 </html>

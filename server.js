@@ -3,12 +3,15 @@ const express = require('express');
 const mongoose = require('mongoose');
 const cors = require('cors');
 const path = require('path');
+const fs = require('fs');
+const multer = require('multer');
 const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken');
 
 const Article = require('./models/Article');
 const JournalInfo = require('./models/JournalInfo');
 const Admin = require('./models/Admin');
+const ArchiveIssue = require('./models/ArchiveIssue');
 
 const app = express();
 const PORT = process.env.PORT || 8080;
@@ -17,7 +20,28 @@ const JWT_SECRET = process.env.JWT_SECRET || 'acta_biomedica_secret_2026';
 
 app.use(cors());
 app.use(express.json());
-app.use(express.static(path.join(__dirname)));
+app.use((req, res, next) => {
+  if (req.method === 'GET' && req.path.endsWith('.html')) {
+    const cleanPath = req.path === '/index.html' ? '/' : req.path.slice(0, -5);
+    const qs = req.originalUrl.includes('?') ? req.originalUrl.slice(req.originalUrl.indexOf('?')) : '';
+    return res.redirect(301, cleanPath + qs);
+  }
+  next();
+});
+app.use(express.static(path.join(__dirname), { extensions: ['html'] }));
+
+const uploadsDir = path.join(__dirname, 'uploads');
+if (!fs.existsSync(uploadsDir)) fs.mkdirSync(uploadsDir, { recursive: true });
+app.use('/uploads', express.static(uploadsDir));
+
+const storage = multer.diskStorage({
+  destination: (req, file, cb) => cb(null, uploadsDir),
+  filename: (req, file, cb) => {
+    const safeName = file.originalname.replace(/[^a-zA-Z0-9._-]/g, '_');
+    cb(null, Date.now() + '-' + safeName);
+  }
+});
+const upload = multer({ storage });
 
 let dbConnected = false;
 
@@ -101,6 +125,25 @@ let memoryKeywords = [
   'prostate cancer', 'metabolic cardiomyopathy', 'satisfaction', 'education'
 ];
 
+let memoryArchives = [
+  {
+    _id: 'arch-1',
+    title: 'Vol. 97 No. 6 (2026)',
+    publishedDate: '15-12-2026',
+    coverPdfUrl: '',
+    articles: [
+      {
+        _id: 'arch-art-1',
+        title: 'Inflamed blood, indifferent clot: systemic inflammatory indices do not track thrombus density on non-contrast CT in cerebral venous sinus thrombosis',
+        doi: 'https://doi.org/10.23750/abm.2026.20131',
+        authors: 'Ishmah Khairina, Muhammad Yunus Amran, Andi Kurnia Bintang, Isra Wahid, Muhammad Akbar, Mimi Lotisna',
+        section: 'ORIGINAL RESEARCH ARTICLE',
+        pdfUrl: ''
+      }
+    ]
+  }
+];
+
 async function seedDatabase() {
   const adminUser = 'mattioli_admin';
   const adminPass = 'ActaBio#2026!Secure';
@@ -118,6 +161,24 @@ async function seedDatabase() {
   const articleCount = await Article.countDocuments();
   if (articleCount === 0) {
     await Article.insertMany(memoryArticles.map(({ _id, ...rest }) => rest));
+  }
+
+  const archiveCount = await ArchiveIssue.countDocuments();
+  if (archiveCount === 0) {
+    await ArchiveIssue.create({
+      title: 'Vol. 97 No. 6 (2026)',
+      publishedDate: '15-12-2026',
+      coverPdfUrl: '',
+      articles: [
+        {
+          title: 'Inflamed blood, indifferent clot: systemic inflammatory indices do not track thrombus density on non-contrast CT in cerebral venous sinus thrombosis',
+          doi: 'https://doi.org/10.23750/abm.2026.20131',
+          authors: 'Ishmah Khairina, Muhammad Yunus Amran, Andi Kurnia Bintang, Isra Wahid, Muhammad Akbar, Mimi Lotisna',
+          section: 'ORIGINAL RESEARCH ARTICLE',
+          pdfUrl: ''
+        }
+      ]
+    });
   }
 }
 
@@ -293,6 +354,103 @@ app.put('/api/keywords', authMiddleware, (req, res) => {
     memoryKeywords = keywords.map((k) => String(k).trim()).filter(Boolean);
   }
   res.json(memoryKeywords);
+});
+
+// PDF Upload
+app.post('/api/upload-pdf', authMiddleware, upload.single('pdf'), (req, res) => {
+  if (!req.file) return res.status(400).json({ error: 'No PDF file uploaded' });
+  res.json({ url: '/uploads/' + req.file.filename });
+});
+
+// Archive Issues & Issue Articles
+app.get('/api/archives', async (req, res) => {
+  if (dbConnected) {
+    const issues = await ArchiveIssue.find().sort({ createdAt: -1 });
+    return res.json(issues);
+  }
+  res.json(memoryArchives);
+});
+
+app.get('/api/archives/:id', async (req, res) => {
+  if (dbConnected) {
+    const issue = await ArchiveIssue.findById(req.params.id);
+    if (!issue) return res.status(404).json({ error: 'Issue not found' });
+    return res.json(issue);
+  }
+  const issue = memoryArchives.find((i) => i._id === req.params.id);
+  if (!issue) return res.status(404).json({ error: 'Issue not found' });
+  res.json(issue);
+});
+
+app.post('/api/archives', authMiddleware, async (req, res) => {
+  const { title, publishedDate, coverPdfUrl } = req.body || {};
+  if (!title) return res.status(400).json({ error: 'Issue title is required' });
+  if (dbConnected) {
+    const created = await ArchiveIssue.create({
+      title,
+      publishedDate: publishedDate || '15-12-2026',
+      coverPdfUrl: coverPdfUrl || '',
+      articles: []
+    });
+    return res.status(201).json(created);
+  }
+  const created = { _id: 'arch-' + Date.now(), title, publishedDate: publishedDate || '15-12-2026', coverPdfUrl: coverPdfUrl || '', articles: [] };
+  memoryArchives.unshift(created);
+  res.status(201).json(created);
+});
+
+app.put('/api/archives/:id', authMiddleware, async (req, res) => {
+  if (dbConnected) {
+    const updated = await ArchiveIssue.findByIdAndUpdate(req.params.id, req.body, { new: true });
+    if (!updated) return res.status(404).json({ error: 'Issue not found' });
+    return res.json(updated);
+  }
+  const idx = memoryArchives.findIndex((i) => i._id === req.params.id);
+  if (idx === -1) return res.status(404).json({ error: 'Issue not found' });
+  memoryArchives[idx] = { ...memoryArchives[idx], ...req.body };
+  res.json(memoryArchives[idx]);
+});
+
+app.delete('/api/archives/:id', authMiddleware, async (req, res) => {
+  if (dbConnected) {
+    const deleted = await ArchiveIssue.findByIdAndDelete(req.params.id);
+    if (!deleted) return res.status(404).json({ error: 'Issue not found' });
+    return res.json({ ok: true });
+  }
+  memoryArchives = memoryArchives.filter((i) => i._id !== req.params.id);
+  res.json({ ok: true });
+});
+
+app.post('/api/archives/:id/articles', authMiddleware, async (req, res) => {
+  const { title, doi, authors, section, pdfUrl } = req.body || {};
+  if (!title || !doi || !authors) {
+    return res.status(400).json({ error: 'Title, DOI, and Authors are required' });
+  }
+  if (dbConnected) {
+    const issue = await ArchiveIssue.findById(req.params.id);
+    if (!issue) return res.status(404).json({ error: 'Issue not found' });
+    issue.articles.push({ title, doi, authors, section: section || 'ORIGINAL RESEARCH ARTICLE', pdfUrl: pdfUrl || '' });
+    await issue.save();
+    return res.status(201).json(issue);
+  }
+  const issue = memoryArchives.find((i) => i._id === req.params.id);
+  if (!issue) return res.status(404).json({ error: 'Issue not found' });
+  issue.articles.push({ _id: 'arch-art-' + Date.now(), title, doi, authors, section: section || 'ORIGINAL RESEARCH ARTICLE', pdfUrl: pdfUrl || '' });
+  res.status(201).json(issue);
+});
+
+app.delete('/api/archives/:id/articles/:articleId', authMiddleware, async (req, res) => {
+  if (dbConnected) {
+    const issue = await ArchiveIssue.findById(req.params.id);
+    if (!issue) return res.status(404).json({ error: 'Issue not found' });
+    issue.articles = issue.articles.filter((a) => String(a._id) !== req.params.articleId);
+    await issue.save();
+    return res.json(issue);
+  }
+  const issue = memoryArchives.find((i) => i._id === req.params.id);
+  if (!issue) return res.status(404).json({ error: 'Issue not found' });
+  issue.articles = issue.articles.filter((a) => String(a._id) !== req.params.articleId);
+  res.json(issue);
 });
 
 app.listen(PORT, () => {
