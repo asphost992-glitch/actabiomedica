@@ -552,6 +552,46 @@ app.post('/api/archives/:id/articles', authMiddleware, async (req, res) => {
   res.status(201).json(issue);
 });
 
+app.put('/api/archives/:id/articles/:articleId', authMiddleware, async (req, res) => {
+  const { title, slug, doi, authors, section, pdfUrl, abstract, seoTitle, seoDescription, seoKeywords, ogTitle, ogDescription, ogImage, canonicalUrl } = req.body || {};
+  if (dbConnected) {
+    const issue = await ArchiveIssue.findById(req.params.id);
+    if (!issue) return res.status(404).json({ error: 'Issue not found' });
+    const art = (issue.articles || []).find((a) => String(a._id) === req.params.articleId);
+    if (!art) return res.status(404).json({ error: 'Article not found' });
+
+    if (title !== undefined) art.title = title;
+    if (doi !== undefined) art.doi = doi;
+    if (authors !== undefined) art.authors = authors;
+    if (section !== undefined) art.section = section;
+    if (pdfUrl !== undefined) art.pdfUrl = pdfUrl;
+    if (abstract !== undefined) art.abstract = abstract;
+    if (seoTitle !== undefined) art.seoTitle = seoTitle;
+    if (seoDescription !== undefined) art.seoDescription = seoDescription;
+    if (seoKeywords !== undefined) art.seoKeywords = seoKeywords;
+    if (ogTitle !== undefined) art.ogTitle = ogTitle;
+    if (ogDescription !== undefined) art.ogDescription = ogDescription;
+    if (ogImage !== undefined) art.ogImage = ogImage;
+    if (canonicalUrl !== undefined) art.canonicalUrl = canonicalUrl;
+    if (slug && slug !== art.slug) {
+      const allIssues = await ArchiveIssue.find().select('articles.slug').lean();
+      const used = new Set();
+      allIssues.forEach((i) => (i.articles || []).forEach((a) => {
+        if (a.slug && String(a._id) !== req.params.articleId) used.add(a.slug);
+      }));
+      art.slug = makeUniqueSlug(slug, used);
+    }
+    await issue.save();
+    return res.json(issue);
+  }
+  const issue = memoryArchives.find((i) => i._id === req.params.id);
+  if (!issue) return res.status(404).json({ error: 'Issue not found' });
+  const art = (issue.articles || []).find((a) => String(a._id) === req.params.articleId);
+  if (!art) return res.status(404).json({ error: 'Article not found' });
+  Object.assign(art, req.body || {});
+  res.json(issue);
+});
+
 app.delete('/api/archives/:id/articles/:articleId', authMiddleware, async (req, res) => {
   if (dbConnected) {
     const issue = await ArchiveIssue.findById(req.params.id);

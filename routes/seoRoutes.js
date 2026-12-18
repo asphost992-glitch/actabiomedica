@@ -86,12 +86,14 @@ function createSeoRouter({ getDbConnected, getMemoryArchives, getMemoryArticles 
 
     const baseUrl = getBaseUrl(req);
     const canonical = issue.canonicalUrl || `${baseUrl}/issue/${encodeURIComponent(issue.slug)}`;
-    const firstArt = (issue.articles && issue.articles[0]) ? issue.articles[0] : null;
-    const seoTitle = issue.seoTitle || `${issue.title} | Acta Biomedica Atenei Parmensis`;
+    const articles = issue.articles || [];
+    const firstArt = articles[0] || null;
+    const defaultIssueTitle = articles.length === 1 && firstArt ? firstArt.title : issue.title;
+    const seoTitle = issue.seoTitle || defaultIssueTitle;
     const seoDesc = issue.seoDescription || (firstArt
-      ? `${issue.title} — ${firstArt.title}`
+      ? `${issue.title} — ${firstArt.authors || firstArt.title}`
       : `Published ${issue.publishedDate || ''} in Acta Biomedica Atenei Parmensis.`);
-    const ogImage = resolveImageUrl(issue.ogImage, baseUrl);
+    const ogImage = resolveImageUrl(issue.ogImage || (firstArt && firstArt.ogImage), baseUrl);
 
     const jsonLd = {
       '@context': 'https://schema.org',

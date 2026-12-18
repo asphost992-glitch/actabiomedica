@@ -194,6 +194,8 @@
       <div class="card p-4 mb-4">
         <h5 class="fw-bold mb-3"><span class="badge bg-dark me-2">Step 2</span> Add Article &amp; PDF to Selected Issue</h5>
         <form id="archiveArticleForm" class="row g-3">
+          <input type="hidden" id="editArchIssueId" />
+          <input type="hidden" id="editArchArtId" />
           <div class="col-md-6">
             <label class="form-label fw-semibold">Select Archive Issue *</label>
             <select id="archSelectIssue" class="form-select" required></select>
@@ -264,8 +266,10 @@
                   <input type="file" id="archArtOgImageFile" accept="image/jpeg,image/png,image/webp" class="form-control" />
                   <input type="hidden" id="archArtOgImage" />
                 </div>
-                <div class="col-md-6 d-flex align-items-center">
+                <div class="col-md-6 d-flex align-items-center gap-2">
                   <img id="archArtOgPreviewImg" src="../assets/images/og-banner.png" alt="OG Preview" style="max-height:70px;border-radius:6px;border:1px solid #ddd;" />
+                  <button type="button" class="btn btn-sm btn-outline-danger" id="removeOgImageBtn">Remove Image</button>
+                  <button type="button" class="btn btn-sm btn-outline-secondary" id="resetSeoDefaultsBtn">Reset to Default</button>
                 </div>
                 <div class="col-md-6">
                   <div class="p-2 bg-white border rounded">
@@ -281,13 +285,15 @@
                     <div id="waPrevTitle" class="fw-bold" style="font-size:0.9rem;">Article Title</div>
                     <div id="waPrevDesc" class="text-muted" style="font-size:0.78rem;">Short description...</div>
                     <div class="text-success" style="font-size:0.75rem;">mattiolihealths.com</div>
+                    <a id="testWaShareBtn" href="https://wa.me/" target="_blank" rel="noopener" class="btn btn-sm btn-success mt-2">Test WhatsApp Sharing</a>
                   </div>
                 </div>
               </div>
             </div>
           </div>
-          <div class="col-12">
-            <button type="submit" class="btn btn-brand">+ Add Article to Issue</button>
+          <div class="col-12 d-flex gap-2">
+            <button type="submit" id="archArtSubmitBtn" class="btn btn-brand">+ Add Article to Issue</button>
+            <button type="button" id="cancelEditArchArtBtn" class="btn btn-light d-none">Cancel Edit</button>
           </div>
         </form>
       </div>
@@ -721,18 +727,20 @@
     loadKeywords();
     loadArchives();
 
+    let archivesCache = [];
     async function loadArchives() {
       const res = await fetch(API_BASE + '/api/archives');
       const issues = await res.json();
+      archivesCache = Array.isArray(issues) ? issues : [];
       const select = document.getElementById('archSelectIssue');
-      select.innerHTML = issues.map(i => `<option value="${i._id}">${i.title}</option>`).join('');
+      select.innerHTML = archivesCache.map(i => `<option value="${i._id}">${i.title}</option>`).join('');
 
       const list = document.getElementById('archivesList');
-      if (!issues.length) {
+      if (!archivesCache.length) {
         list.innerHTML = '<div class="p-3 text-muted">No archive issues yet.</div>';
         return;
       }
-      list.innerHTML = issues.map(issue => `
+      list.innerHTML = archivesCache.map(issue => `
         <div class="border rounded p-3 mb-3">
           <div class="d-flex justify-content-between align-items-center mb-2">
             <div>
@@ -743,19 +751,66 @@
           </div>
           <div class="ps-3">
             ${(issue.articles || []).map(a => `
-              <div class="d-flex justify-content-between align-items-start border-top py-2">
+              <div class="d-flex justify-content-between align-items-start border-top py-2 gap-2">
                 <div>
                   <div class="fw-semibold">${a.title}</div>
                   <div class="small text-muted">DOI: ${a.doi} &bull; ${a.authors}</div>
-                  ${a.pdfUrl ? `<a href="${a.pdfUrl}" target="_blank" class="small text-danger">View PDF</a>` : ''}
+                  ${a.pdfUrl ? `<a href="${a.pdfUrl}" target="_blank" class="small text-danger me-2">View PDF</a>` : ''}
+                  ${a.slug ? `<a href="/article/${a.slug}" target="_blank" class="small text-primary">Preview Article</a>` : ''}
                 </div>
-                <button class="btn btn-sm btn-outline-danger ms-2" onclick="deleteArchiveArticle('${issue._id}','${a._id}')">&times;</button>
+                <div class="d-flex gap-1 flex-shrink-0">
+                  <button class="btn btn-sm btn-outline-primary" onclick="editArchiveArticle('${issue._id}','${a._id}')">Edit</button>
+                  ${a.slug ? `<button class="btn btn-sm btn-outline-secondary" onclick="copyArtUrl('${a.slug}')">Copy URL</button>` : ''}
+                  <button class="btn btn-sm btn-outline-danger" onclick="deleteArchiveArticle('${issue._id}','${a._id}')">&times;</button>
+                </div>
               </div>
             `).join('') || '<div class="small text-muted">No articles in this issue yet.</div>'}
           </div>
         </div>
       `).join('');
     }
+
+    window.copyArtUrl = (slug) => {
+      navigator.clipboard.writeText(`https://mattiolihealths.com/article/${slug}`);
+      showToast('Article URL copied!');
+    };
+
+    window.editArchiveArticle = (issueId, artId) => {
+      const issue = archivesCache.find(i => i._id === issueId);
+      const art = issue && (issue.articles || []).find(a => a._id === artId);
+      if (!art) return;
+      document.getElementById('editArchIssueId').value = issueId;
+      document.getElementById('editArchArtId').value = artId;
+      document.getElementById('archSelectIssue').value = issueId;
+      document.getElementById('archArtSection').value = art.section || 'ORIGINAL RESEARCH ARTICLE';
+      document.getElementById('archArtTitle').value = art.title || '';
+      document.getElementById('archArtSlug').value = art.slug || '';
+      document.getElementById('archArtSlug').dataset.manual = '1';
+      document.getElementById('archArtDoi').value = art.doi || '';
+      document.getElementById('archArtAuthors').value = art.authors || '';
+      document.getElementById('archArtPdfUrl').value = art.pdfUrl || '';
+      document.getElementById('archArtSeoTitle').value = art.seoTitle || '';
+      document.getElementById('archArtSeoDesc').value = art.seoDescription || '';
+      document.getElementById('archArtSeoKeywords').value = art.seoKeywords || '';
+      document.getElementById('archArtOgTitle').value = art.ogTitle || '';
+      document.getElementById('archArtOgDesc').value = art.ogDescription || '';
+      document.getElementById('archArtOgImage').value = art.ogImage || '';
+      document.getElementById('archArtOgPreviewImg').src = art.ogImage ? (art.ogImage.startsWith('/') ? API_BASE + art.ogImage : art.ogImage) : '../assets/images/og-banner.png';
+      document.getElementById('archArtSubmitBtn').textContent = 'Save Changes';
+      document.getElementById('cancelEditArchArtBtn').classList.remove('d-none');
+      updateSeoPreviews();
+      document.getElementById('archiveArticleForm').scrollIntoView({ behavior: 'smooth' });
+    };
+
+    document.getElementById('cancelEditArchArtBtn').addEventListener('click', () => {
+      document.getElementById('editArchIssueId').value = '';
+      document.getElementById('editArchArtId').value = '';
+      document.getElementById('archiveArticleForm').reset();
+      delete document.getElementById('archArtSlug').dataset.manual;
+      document.getElementById('archArtSubmitBtn').textContent = '+ Add Article to Issue';
+      document.getElementById('cancelEditArchArtBtn').classList.add('d-none');
+      updateSeoPreviews();
+    });
 
     document.getElementById('archiveIssueForm').addEventListener('submit', async (e) => {
       e.preventDefault();
@@ -812,7 +867,24 @@
       document.getElementById('googlePrevDesc').textContent = seoDesc.slice(0, 160);
       document.getElementById('waPrevTitle').textContent = ogTitle;
       document.getElementById('waPrevDesc').textContent = ogDesc.slice(0, 140);
+      const waBtn = document.getElementById('testWaShareBtn');
+      if (waBtn) waBtn.href = `https://wa.me/?text=${encodeURIComponent(ogTitle + ' https://mattiolihealths.com/article/' + slug)}`;
     }
+    document.getElementById('removeOgImageBtn').addEventListener('click', () => {
+      document.getElementById('archArtOgImage').value = '';
+      document.getElementById('archArtOgPreviewImg').src = '../assets/images/og-banner.png';
+      showToast('Custom image removed');
+    });
+    document.getElementById('resetSeoDefaultsBtn').addEventListener('click', () => {
+      document.getElementById('archArtSeoTitle').value = '';
+      document.getElementById('archArtSeoDesc').value = '';
+      document.getElementById('archArtOgTitle').value = '';
+      document.getElementById('archArtOgDesc').value = '';
+      delete document.getElementById('archArtSlug').dataset.manual;
+      document.getElementById('archArtSlug').value = toSlug(document.getElementById('archArtTitle').value);
+      updateSeoPreviews();
+      showToast('SEO fields reset to article title defaults');
+    });
     ['archArtTitle', 'archArtSlug', 'archArtSeoTitle', 'archArtSeoDesc', 'archArtOgTitle', 'archArtOgDesc', 'archArtAuthors'].forEach(id => {
       const el = document.getElementById(id);
       if (el) el.addEventListener('input', () => {
@@ -850,10 +922,15 @@
 
     document.getElementById('archiveArticleForm').addEventListener('submit', async (e) => {
       e.preventDefault();
-      const issueId = document.getElementById('archSelectIssue').value;
+      const editIssueId = document.getElementById('editArchIssueId').value;
+      const editArtId = document.getElementById('editArchArtId').value;
+      const issueId = editIssueId || document.getElementById('archSelectIssue').value;
       if (!issueId) return showToast('Please add/select an Archive Issue first', 'danger');
-      const res = await fetch(API_BASE + '/api/archives/' + issueId + '/articles', {
-        method: 'POST',
+      const endpoint = editArtId
+        ? `${API_BASE}/api/archives/${issueId}/articles/${editArtId}`
+        : `${API_BASE}/api/archives/${issueId}/articles`;
+      const res = await fetch(endpoint, {
+        method: editArtId ? 'PUT' : 'POST',
         headers,
         body: JSON.stringify({
           section: document.getElementById('archArtSection').value,

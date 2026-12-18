@@ -58,6 +58,7 @@ ${keywords ? `<meta name="keywords" content="${escapeHtml(keywords)}" />` : ''}
 <meta property="og:image:secure_url" content="${safeOgImage}" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
+<meta property="og:image:type" content="image/png" />
 <meta property="og:image:alt" content="${safeOgTitle}" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="${safeOgTitle}" />
