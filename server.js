@@ -20,6 +20,41 @@ const JWT_SECRET = process.env.JWT_SECRET || 'acta_biomedica_secret_2026';
 
 app.use(cors());
 app.use(express.json());
+// Dynamic Open Graph meta tags for WhatsApp / social link previews on issue-view
+app.get(['/pages/issue-view', '/pages/issue-view.html'], async (req, res, next) => {
+  try {
+    const id = req.query.id;
+    let html = fs.readFileSync(path.join(__dirname, 'pages', 'issue-view.html'), 'utf8');
+    if (id) {
+      let issue = null;
+      if (dbConnected) {
+        issue = await ArchiveIssue.findById(id).catch(() => null);
+      } else {
+        issue = memoryArchives.find((i) => i._id === id) || null;
+      }
+      if (issue) {
+        const firstArt = (issue.articles && issue.articles[0]) ? issue.articles[0] : null;
+        const ogTitle = firstArt ? firstArt.title : issue.title;
+        const ogDesc = firstArt
+          ? `${issue.title} — ${firstArt.authors}`
+          : `Published: ${issue.publishedDate || ''} | Acta Biomedica Atenei Parmensis`;
+        const esc = (s) => String(s || '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        const proto = req.headers['x-forwarded-proto'] || req.protocol || 'https';
+        const baseUrl = `${proto}://${req.get('host')}`;
+
+        html = html
+          .replace(/<title>[\s\S]*?<\/title>/i, `<title>${esc(ogTitle)} | Acta Biomedica Atenei Parmensis</title>`)
+          .replace(/<meta property="og:title" content="[^"]*"\s*\/?>/i, `<meta property="og:title" content="${esc(ogTitle)}" />`)
+          .replace(/<meta property="og:description" content="[^"]*"\s*\/?>/i, `<meta property="og:description" content="${esc(ogDesc)}" />`)
+          .replace(/<meta property="og:image" content="[^"]*"\s*\/?>/i, `<meta property="og:image" content="${baseUrl}/assets/images/cover_en.png" />`);
+      }
+    }
+    return res.send(html);
+  } catch {
+    next();
+  }
+});
+
 app.use((req, res, next) => {
   if (req.method === 'GET' && req.path.endsWith('.html')) {
     const cleanPath = req.path === '/index.html' ? '/' : req.path.slice(0, -5);
