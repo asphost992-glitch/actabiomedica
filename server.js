@@ -181,7 +181,9 @@ async function seedDatabase() {
     { title: 'Vol. 95 No. 4 (2024)', publishedDate: '30-08-2024', coverPdfUrl: 'https://mattiolihealth.com/wp-content/uploads/2024/08/cover-ABM-4-24.pdf' },
     { title: 'Vol. 95 No. 3 (2024)', publishedDate: '30-06-2024', coverPdfUrl: 'http://mattiolihealth.com/wp-content/uploads/2024/06/00-cover-ABM-3-24.pdf' },
     { title: 'Vol. 95 No. 2 (2024)', publishedDate: '30-04-2024', coverPdfUrl: 'https://mattiolihealth.com/wp-content/uploads/2024/04/00-cover-ABM-2-24.pdf' },
-    { title: 'Vol. 95 No. 1 (2024)', publishedDate: '28-02-2024', coverPdfUrl: '' }
+    { title: 'Vol. 95 No. 1 (2024)', publishedDate: '28-02-2024', coverPdfUrl: '' },
+    { title: 'Vol. 94 No. 6 (2023)', publishedDate: '15-12-2023', coverPdfUrl: 'https://mattiolihealth.com/wp-content/uploads/2023/12/cover-ABM-6-2023.pdf' },
+    { title: 'Vol. 94 No. 5 (2023)', publishedDate: '30-10-2023', coverPdfUrl: 'https://mattiolihealth.com/wp-content/uploads/2023/10/cover-ABM-5-2023.pdf' }
   ];
 
   for (const vol of defaultArchiveVolumes) {
