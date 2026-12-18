@@ -228,7 +228,7 @@ $(function (){
           : 'Click for printable Cover';
         return '<li><div class="obj_issue_summary"><h2><a class="title" href="issue-view.html?id=' + encodeURIComponent(issue._id) + '">' + issue.title + '</a></h2><div class="description"><p>' + cover + '</p></div></div></li>';
       }).join('');
-      $('.issues_archive').prepend(html);
+      $('.issues_archive').html(html);
     })
     .catch(function () {});
 });

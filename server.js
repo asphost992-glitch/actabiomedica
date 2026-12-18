@@ -186,9 +186,9 @@ async function seedDatabase() {
     { title: 'Vol. 94 No. 5 (2023)', publishedDate: '30-10-2023', coverPdfUrl: 'https://mattiolihealth.com/wp-content/uploads/2023/10/cover-ABM-5-2023.pdf' }
   ];
 
-  for (const vol of defaultArchiveVolumes) {
-    const exists = await ArchiveIssue.findOne({ title: vol.title });
-    if (!exists) {
+  const existingArchiveCount = await ArchiveIssue.countDocuments();
+  if (existingArchiveCount === 0) {
+    for (const vol of defaultArchiveVolumes) {
       await ArchiveIssue.create({ ...vol, articles: [] });
     }
   }
