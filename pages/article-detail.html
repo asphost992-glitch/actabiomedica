@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en" xml:lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Article | Acta Biomedica Atenei Parmensis</title>
+<link rel="icon" href="/assets/images/favicon_en_US.png">
+<link rel="stylesheet" href="/css/stylesheetless.css" type="text/css" />
+<link rel="stylesheet" href="/css/stylesheetless_new.css" type="text/css" />
+<link rel="stylesheet" href="/css/stylesheet.css" type="text/css" />
+<link rel="stylesheet" href="/css/fontawesome.css" type="text/css" />
+<link rel="stylesheet" href="/css/all.min.css" type="text/css" />
+<link rel="stylesheet" href="/css/mdb.min.css" type="text/css" />
+<link rel="stylesheet" href="/css/my-custom-layout-new.css?v=4" type="text/css" />
+<style>
+  .share-box { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1rem; }
+  .share-btn { display: inline-flex; align-items: center; gap: 6px; padding: 7px 14px; border-radius: 6px; font-size: 0.875rem; font-weight: 600; text-decoration: none; color: #fff; border: 0; cursor: pointer; }
+  .share-wa { background: #25D366; }
+  .share-fb { background: #1877F2; }
+  .share-li { background: #0A66C2; }
+  .share-tg { background: #229ED9; }
+  .share-cp { background: #374151; }
+  .share-btn:hover { opacity: 0.9; color: #fff; }
+</style>
+</head>
+<body class="pkp_page_article pkp_op_view has_site_logo" dir="ltr">
+<header id="header" class="fixed-top d-flex align-items-center">
+  <div class="container d-flex justify-content-between align-items-center">
+    <div class="logo">
+      <a href="/" class="navbar-brand _is_img">
+        <img src="/assets/images/pageHeaderLogoImage_en.png" width="2000" height="313" alt="Acta Biomedica" class="img-fluid">
+      </a>
+    </div>
+    <nav id="navbar" class="navbar navbar-dark flex-row shadow-0">
+      <ul id="_navigationPrimary" class="_pkp_navigation_primary navbar-nav ml-auto">
+        <li class="nav-item"><a href="/" class="nav-link">Home</a></li>
+        <li class="nav-item"><a href="/about" class="nav-link">About</a></li>
+        <li class="nav-item"><a href="/archives" class="nav-link">Archives</a></li>
+        <li class="nav-item"><a href="/editorial-board" class="nav-link">Editorial Board</a></li>
+        <li class="nav-item"><a href="/announcements" class="nav-link">Announcements</a></li>
+        <li class="nav-item"><a href="/contact" class="nav-link">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<div class="mainWrapper">
+<main role="main">
+  <section class="hero-section inner-page">
+    <div class="wave">
+      <svg width="1920px" height="90px" viewBox="0 0 1920 90" version="1.1" xmlns="http://www.w3.org/2000/svg">
+        <g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+          <g transform="translate(0.000000, -402.000000)" fill="#FFFFFF">
+            <path d="M0,439.134243 C175.04074,464.89273 327.944386,477.771974 458.710937,477.771974 C654.860765,477.771974 870.645295,442.632362 1205.9828,410.192501 C1429.54114,388.565926 1667.54687,411.092417 1920,477.771974 L1920,667 L1017.15166,667 L0,667 L0,439.134243 Z"></path>
+          </g>
+        </g>
+      </svg>
+    </div>
+    <div class="container">
+      <div class="row align-items-center">
+        <div class="col-12 text-center hero-text">
+          <h1 id="articleHeroSection">Article</h1>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="container py-4">
+    <nav class="cmp_breadcrumbs mb-4" role="navigation" aria-label="You are here:">
+      <ol>
+        <li><a href="/">Home</a> <span class="separator">/</span></li>
+        <li><a href="/archives">Archives</a> <span class="separator">/</span></li>
+        <li id="breadcrumbIssueWrap" class="d-none"><a id="breadcrumbIssueLink" href="/archives">Issue</a> <span class="separator">/</span></li>
+        <li class="current" aria-current="page"><span id="articleBreadcrumb">Article</span></li>
+      </ol>
+    </nav>
+
+    <div id="articleContent"><!--SSR_ARTICLE_CONTENT--></div>
+  </div>
+</main>
+</div>
+
+<footer class="footer" role="contentinfo">
+  <div class="container text-center py-3">
+    <p class="mb-0">&copy; 2026 Acta Biomedica Atenei Parmensis &bull; Mattioli 1885 srl</p>
+  </div>
+</footer>
+
+<script src="/js/jquery.min.js"></script>
+<script src="/js/mdb.min.js"></script>
+<script src="/js/site.js"></script>
+<script>
+  function copyArticleLink(url) {
+    navigator.clipboard.writeText(url).then(function () {
+      var btn = document.getElementById('copyLinkBtn');
+      if (btn) { btn.textContent = 'Copied!'; setTimeout(function () { btn.textContent = 'Copy Link'; }, 2000); }
+    });
+  }
+</script>
+</body>
+</html>

@@ -227,6 +227,65 @@
             <label class="form-label fw-semibold">PDF URL (auto-filled on upload, or paste external PDF link)</label>
             <input type="text" id="archArtPdfUrl" class="form-control" placeholder="/uploads/... or https://..." />
           </div>
+
+          <div class="col-12 mt-3">
+            <div class="border rounded p-3 bg-light">
+              <h6 class="fw-bold mb-3">SEO &amp; Social Sharing Settings</h6>
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <label class="form-label fw-semibold">URL Slug</label>
+                  <div class="input-group">
+                    <input type="text" id="archArtSlug" class="form-control" placeholder="auto-generated-from-title" />
+                    <button type="button" class="btn btn-outline-secondary" id="copyPublicUrlBtn">Copy URL</button>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label fw-semibold">SEO Keywords (optional)</label>
+                  <input type="text" id="archArtSeoKeywords" class="form-control" placeholder="comma, separated, keywords" />
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label fw-semibold">SEO Title <small class="text-muted" id="seoTitleCount">(0/60)</small></label>
+                  <input type="text" id="archArtSeoTitle" class="form-control" placeholder="Defaults to Article Title" />
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label fw-semibold">Social Sharing Title (og:title)</label>
+                  <input type="text" id="archArtOgTitle" class="form-control" placeholder="Defaults to Article Title" />
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label fw-semibold">SEO Description <small class="text-muted" id="seoDescCount">(0/160)</small></label>
+                  <textarea id="archArtSeoDesc" class="form-control" rows="2" placeholder="Short summary for Google"></textarea>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label fw-semibold">Social Sharing Description (og:description)</label>
+                  <textarea id="archArtOgDesc" class="form-control" rows="2" placeholder="Short summary for WhatsApp / Facebook"></textarea>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label fw-semibold">Social Sharing Image Upload (JPG/PNG/WEBP, max 5MB)</label>
+                  <input type="file" id="archArtOgImageFile" accept="image/jpeg,image/png,image/webp" class="form-control" />
+                  <input type="hidden" id="archArtOgImage" />
+                </div>
+                <div class="col-md-6 d-flex align-items-center">
+                  <img id="archArtOgPreviewImg" src="../assets/images/og-banner.png" alt="OG Preview" style="max-height:70px;border-radius:6px;border:1px solid #ddd;" />
+                </div>
+                <div class="col-md-6">
+                  <div class="p-2 bg-white border rounded">
+                    <div class="small text-muted fw-bold mb-1">Google Search Preview</div>
+                    <div id="googlePrevTitle" style="color:#1a0dab;font-size:0.95rem;font-weight:600;">Article Title | Acta Biomedica</div>
+                    <div id="googlePrevUrl" style="color:#006621;font-size:0.78rem;">https://mattiolihealths.com/article/slug</div>
+                    <div id="googlePrevDesc" style="color:#545454;font-size:0.8rem;">Article description preview...</div>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="p-2 bg-white border rounded">
+                    <div class="small text-muted fw-bold mb-1">WhatsApp Sharing Preview</div>
+                    <div id="waPrevTitle" class="fw-bold" style="font-size:0.9rem;">Article Title</div>
+                    <div id="waPrevDesc" class="text-muted" style="font-size:0.78rem;">Short description...</div>
+                    <div class="text-success" style="font-size:0.75rem;">mattiolihealths.com</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
           <div class="col-12">
             <button type="submit" class="btn btn-brand">+ Add Article to Issue</button>
           </div>
@@ -735,6 +794,60 @@
       }
     });
 
+    function toSlug(s) {
+      return String(s || '').toLowerCase().replace(/[^a-z0-9\s-]/g, '').trim().replace(/\s+/g, '-').replace(/-+/g, '-').slice(0, 90);
+    }
+    function updateSeoPreviews() {
+      const title = document.getElementById('archArtTitle').value.trim();
+      const slug = document.getElementById('archArtSlug').value.trim() || toSlug(title) || 'article-slug';
+      const seoTitle = document.getElementById('archArtSeoTitle').value.trim() || title || 'Article Title';
+      const seoDesc = document.getElementById('archArtSeoDesc').value.trim() || document.getElementById('archArtAuthors').value.trim() || 'Article description...';
+      const ogTitle = document.getElementById('archArtOgTitle').value.trim() || title || 'Article Title';
+      const ogDesc = document.getElementById('archArtOgDesc').value.trim() || seoDesc;
+
+      document.getElementById('seoTitleCount').textContent = `(${seoTitle.length}/60)`;
+      document.getElementById('seoDescCount').textContent = `(${seoDesc.length}/160)`;
+      document.getElementById('googlePrevTitle').textContent = seoTitle;
+      document.getElementById('googlePrevUrl').textContent = `https://mattiolihealths.com/article/${slug}`;
+      document.getElementById('googlePrevDesc').textContent = seoDesc.slice(0, 160);
+      document.getElementById('waPrevTitle').textContent = ogTitle;
+      document.getElementById('waPrevDesc').textContent = ogDesc.slice(0, 140);
+    }
+    ['archArtTitle', 'archArtSlug', 'archArtSeoTitle', 'archArtSeoDesc', 'archArtOgTitle', 'archArtOgDesc', 'archArtAuthors'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.addEventListener('input', () => {
+        if (id === 'archArtTitle' && !document.getElementById('archArtSlug').dataset.manual) {
+          document.getElementById('archArtSlug').value = toSlug(el.value);
+        }
+        if (id === 'archArtSlug') el.dataset.manual = '1';
+        updateSeoPreviews();
+      });
+    });
+    document.getElementById('copyPublicUrlBtn').addEventListener('click', () => {
+      const slug = document.getElementById('archArtSlug').value.trim() || 'article-slug';
+      navigator.clipboard.writeText(`https://mattiolihealths.com/article/${slug}`);
+      showToast('Public URL copied!');
+    });
+    document.getElementById('archArtOgImageFile').addEventListener('change', async (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const fd = new FormData();
+      fd.append('image', file);
+      const res = await fetch(API_BASE + '/api/upload-image', {
+        method: 'POST',
+        headers: { 'Authorization': 'Bearer ' + token },
+        body: fd
+      });
+      if (res.ok) {
+        const data = await res.json();
+        document.getElementById('archArtOgImage').value = data.url;
+        document.getElementById('archArtOgPreviewImg').src = API_BASE + data.url;
+        showToast('OG image uploaded!');
+      } else {
+        showToast('Invalid image (JPG/PNG/WEBP, max 5MB)', 'danger');
+      }
+    });
+
     document.getElementById('archiveArticleForm').addEventListener('submit', async (e) => {
       e.preventDefault();
       const issueId = document.getElementById('archSelectIssue').value;
@@ -745,9 +858,16 @@
         body: JSON.stringify({
           section: document.getElementById('archArtSection').value,
           title: document.getElementById('archArtTitle').value.trim(),
+          slug: document.getElementById('archArtSlug').value.trim(),
           doi: document.getElementById('archArtDoi').value.trim(),
           authors: document.getElementById('archArtAuthors').value.trim(),
-          pdfUrl: document.getElementById('archArtPdfUrl').value.trim()
+          pdfUrl: document.getElementById('archArtPdfUrl').value.trim(),
+          seoTitle: document.getElementById('archArtSeoTitle').value.trim(),
+          seoDescription: document.getElementById('archArtSeoDesc').value.trim(),
+          seoKeywords: document.getElementById('archArtSeoKeywords').value.trim(),
+          ogTitle: document.getElementById('archArtOgTitle').value.trim(),
+          ogDescription: document.getElementById('archArtOgDesc').value.trim(),
+          ogImage: document.getElementById('archArtOgImage').value.trim()
         })
       });
       if (res.ok) {

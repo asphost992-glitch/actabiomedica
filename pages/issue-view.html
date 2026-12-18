@@ -208,11 +208,20 @@ $(function (){
   var API_BASE = (location.hostname === 'localhost' || location.hostname === '127.0.0.1') ? '' : 'https://actabiomedica.onrender.com';
   var params = new URLSearchParams(location.search);
   var id = params.get('id');
-  if (!id) return;
+  var slugMatch = location.pathname.match(/\/issue\/([^\/]+)/);
+  var slug = slugMatch ? decodeURIComponent(slugMatch[1]) : null;
+  if (!id && !slug) return;
 
-  fetch(API_BASE + '/api/archives/' + id)
+  var fetchUrl = slug
+    ? (API_BASE + '/api/archives')
+    : (API_BASE + '/api/archives/' + id);
+
+  fetch(fetchUrl)
     .then(function (r) { return r.ok ? r.json() : null; })
-    .then(function (issue) {
+    .then(function (data) {
+      var issue = Array.isArray(data)
+        ? data.find(function (x) { return x.slug === slug; })
+        : data;
       if (!issue) {
         $('#issueHeader').html('<p class="text-danger">Issue not found.</p>');
         return;
@@ -253,8 +262,9 @@ $(function (){
           var pdfHtml = pdfHref
             ? '<ul class="galleys_links"><li><a class="obj_galley_link btn btn-primary pdf" href="' + pdfHref + '" target="_blank" rel="noopener">PDF</a></li></ul>'
             : '';
+          var artHref = a.slug ? ('/article/' + encodeURIComponent(a.slug)) : (pdfHref || a.doi);
           return '<li><div class="obj_article_summary">' +
-            '<h3 class="title"><a href="' + (pdfHref || a.doi) + '" target="_blank" rel="noopener">' + a.title + '</a></h3>' +
+            '<h3 class="title"><a href="' + artHref + '">' + a.title + '</a></h3>' +
             '<div class="doiInSummary"><strong>DOI: </strong><a href="' + a.doi + '" target="_blank" rel="noopener">' + a.doi + '</a></div>' +
             '<div class="meta"><div class="authors">' + a.authors + '</div></div>' +
             pdfHtml +

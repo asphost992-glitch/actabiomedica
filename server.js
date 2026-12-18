@@ -12,6 +12,8 @@ const Article = require('./models/Article');
 const JournalInfo = require('./models/JournalInfo');
 const Admin = require('./models/Admin');
 const ArchiveIssue = require('./models/ArchiveIssue');
+const { makeUniqueSlug } = require('./utils/slugify');
+const createSeoRouter = require('./routes/seoRoutes');
 
 const app = express();
 const PORT = process.env.PORT || 8080;
@@ -77,6 +79,27 @@ const storage = multer.diskStorage({
   }
 });
 const upload = multer({ storage });
+const imageUpload = multer({
+  storage,
+  limits: { fileSize: 5 * 1024 * 1024 },
+  fileFilter: (req, file, cb) => {
+    const allowed = ['image/jpeg', 'image/png', 'image/webp'];
+    cb(null, allowed.includes(file.mimetype));
+  }
+});
+
+// Prevent indexing of admin routes
+app.use('/admin', (req, res, next) => {
+  res.setHeader('X-Robots-Tag', 'noindex, nofollow');
+  next();
+});
+
+// Mount SEO routes (SSR /issue/:slug, /article/:slug, 301 redirects, /sitemap.xml)
+app.use(createSeoRouter({
+  getDbConnected: () => dbConnected,
+  getMemoryArchives: () => memoryArchives,
+  getMemoryArticles: () => memoryArticles
+}));
 
 let dbConnected = false;
 
@@ -164,12 +187,14 @@ let memoryArchives = [
   {
     _id: 'arch-1',
     title: 'Vol. 97 No. 6 (2026)',
+    slug: 'vol-97-no-6-2026',
     publishedDate: '15-12-2026',
     coverPdfUrl: '',
     articles: [
       {
         _id: 'arch-art-1',
         title: 'Inflamed blood, indifferent clot: systemic inflammatory indices do not track thrombus density on non-contrast CT in cerebral venous sinus thrombosis',
+        slug: 'inflamed-blood-indifferent-clot-systemic-inflammatory-indices-do-not-track-thrombus',
         doi: 'https://doi.org/10.23750/abm.2026.20131',
         authors: 'Ishmah Khairina, Muhammad Yunus Amran, Andi Kurnia Bintang, Isra Wahid, Muhammad Akbar, Mimi Lotisna',
         section: 'ORIGINAL RESEARCH ARTICLE',
@@ -409,6 +434,12 @@ app.post('/api/upload-pdf', authMiddleware, upload.single('pdf'), (req, res) => 
   res.json({ url: '/uploads/' + req.file.filename });
 });
 
+// Image Upload (OG / Social Preview)
+app.post('/api/upload-image', authMiddleware, imageUpload.single('image'), (req, res) => {
+  if (!req.file) return res.status(400).json({ error: 'Invalid image file (JPG, PNG, WEBP up to 5MB)' });
+  res.json({ url: '/uploads/' + req.file.filename });
+});
+
 // Archive Issues & Issue Articles
 app.get('/api/archives', async (req, res) => {
   if (dbConnected) {
@@ -430,18 +461,31 @@ app.get('/api/archives/:id', async (req, res) => {
 });
 
 app.post('/api/archives', authMiddleware, async (req, res) => {
-  const { title, publishedDate, coverPdfUrl } = req.body || {};
+  const { title, slug, publishedDate, coverPdfUrl, seoTitle, seoDescription, seoKeywords, ogTitle, ogDescription, ogImage, canonicalUrl } = req.body || {};
   if (!title) return res.status(400).json({ error: 'Issue title is required' });
   if (dbConnected) {
+    const existing = await ArchiveIssue.find().select('slug').lean();
+    const used = new Set(existing.map((i) => i.slug).filter(Boolean));
+    const finalSlug = makeUniqueSlug(slug || title, used);
     const created = await ArchiveIssue.create({
       title,
+      slug: finalSlug,
       publishedDate: publishedDate || '15-12-2026',
       coverPdfUrl: coverPdfUrl || '',
+      seoTitle: seoTitle || '',
+      seoDescription: seoDescription || '',
+      seoKeywords: seoKeywords || '',
+      ogTitle: ogTitle || '',
+      ogDescription: ogDescription || '',
+      ogImage: ogImage || '',
+      canonicalUrl: canonicalUrl || '',
       articles: []
     });
     return res.status(201).json(created);
   }
-  const created = { _id: 'arch-' + Date.now(), title, publishedDate: publishedDate || '15-12-2026', coverPdfUrl: coverPdfUrl || '', articles: [] };
+  const used = new Set(memoryArchives.map((i) => i.slug).filter(Boolean));
+  const finalSlug = makeUniqueSlug(slug || title, used);
+  const created = { _id: 'arch-' + Date.now(), title, slug: finalSlug, publishedDate: publishedDate || '15-12-2026', coverPdfUrl: coverPdfUrl || '', seoTitle, seoDescription, seoKeywords, ogTitle, ogDescription, ogImage, canonicalUrl, articles: [] };
   memoryArchives.unshift(created);
   res.status(201).json(created);
 });
@@ -469,20 +513,42 @@ app.delete('/api/archives/:id', authMiddleware, async (req, res) => {
 });
 
 app.post('/api/archives/:id/articles', authMiddleware, async (req, res) => {
-  const { title, doi, authors, section, pdfUrl } = req.body || {};
+  const { title, slug, doi, authors, section, pdfUrl, abstract, seoTitle, seoDescription, seoKeywords, ogTitle, ogDescription, ogImage, canonicalUrl } = req.body || {};
   if (!title || !doi || !authors) {
     return res.status(400).json({ error: 'Title, DOI, and Authors are required' });
   }
   if (dbConnected) {
     const issue = await ArchiveIssue.findById(req.params.id);
     if (!issue) return res.status(404).json({ error: 'Issue not found' });
-    issue.articles.push({ title, doi, authors, section: section || 'ORIGINAL RESEARCH ARTICLE', pdfUrl: pdfUrl || '' });
+    const allIssues = await ArchiveIssue.find().select('articles.slug').lean();
+    const used = new Set();
+    allIssues.forEach((i) => (i.articles || []).forEach((a) => { if (a.slug) used.add(a.slug); }));
+    const finalSlug = makeUniqueSlug(slug || title, used);
+    issue.articles.push({
+      title,
+      slug: finalSlug,
+      doi,
+      authors,
+      section: section || 'ORIGINAL RESEARCH ARTICLE',
+      pdfUrl: pdfUrl || '',
+      abstract: abstract || '',
+      seoTitle: seoTitle || '',
+      seoDescription: seoDescription || '',
+      seoKeywords: seoKeywords || '',
+      ogTitle: ogTitle || '',
+      ogDescription: ogDescription || '',
+      ogImage: ogImage || '',
+      canonicalUrl: canonicalUrl || ''
+    });
     await issue.save();
     return res.status(201).json(issue);
   }
   const issue = memoryArchives.find((i) => i._id === req.params.id);
   if (!issue) return res.status(404).json({ error: 'Issue not found' });
-  issue.articles.push({ _id: 'arch-art-' + Date.now(), title, doi, authors, section: section || 'ORIGINAL RESEARCH ARTICLE', pdfUrl: pdfUrl || '' });
+  const used = new Set();
+  memoryArchives.forEach((i) => (i.articles || []).forEach((a) => { if (a.slug) used.add(a.slug); }));
+  const finalSlug = makeUniqueSlug(slug || title, used);
+  issue.articles.push({ _id: 'arch-art-' + Date.now(), title, slug: finalSlug, doi, authors, section: section || 'ORIGINAL RESEARCH ARTICLE', pdfUrl: pdfUrl || '', abstract: abstract || '', seoTitle, seoDescription, seoKeywords, ogTitle, ogDescription, ogImage, canonicalUrl });
   res.status(201).json(issue);
 });
 
