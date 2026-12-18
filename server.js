@@ -163,22 +163,32 @@ async function seedDatabase() {
     await Article.insertMany(memoryArticles.map(({ _id, ...rest }) => rest));
   }
 
-  const archiveCount = await ArchiveIssue.countDocuments();
-  if (archiveCount === 0) {
-    await ArchiveIssue.create({
-      title: 'Vol. 97 No. 6 (2026)',
-      publishedDate: '15-12-2026',
-      coverPdfUrl: '',
-      articles: [
-        {
-          title: 'Inflamed blood, indifferent clot: systemic inflammatory indices do not track thrombus density on non-contrast CT in cerebral venous sinus thrombosis',
-          doi: 'https://doi.org/10.23750/abm.2026.20131',
-          authors: 'Ishmah Khairina, Muhammad Yunus Amran, Andi Kurnia Bintang, Isra Wahid, Muhammad Akbar, Mimi Lotisna',
-          section: 'ORIGINAL RESEARCH ARTICLE',
-          pdfUrl: ''
-        }
-      ]
-    });
+  const defaultArchiveVolumes = [
+    { title: 'Vol. 97 No. 6 (2026)', publishedDate: '15-12-2026', coverPdfUrl: '' },
+    { title: 'Vol. 97 No. 5 (2026)', publishedDate: '30-10-2026', coverPdfUrl: 'https://mattiolihealth.com/wp-content/uploads/2026/10/00-COVER-ACTA-5-26.pdf' },
+    { title: 'Vol. 97 No. 4 (2026)', publishedDate: '30-08-2026', coverPdfUrl: 'https://mattiolihealth.com/wp-content/uploads/2026/08/00-COVER-ACTA-4-26.pdf' },
+    { title: 'Vol. 97 No. 3 (2026)', publishedDate: '30-06-2026', coverPdfUrl: 'https://mattiolihealth.com/wp-content/uploads/2026/06/00-COVER-ACTA-3-26.pdf' },
+    { title: 'Vol. 97 No. 2 (2026)', publishedDate: '30-04-2026', coverPdfUrl: 'https://mattiolihealth.com/wp-content/uploads/2026/04/00-COVER-ACTA-2-26.pdf' },
+    { title: 'Vol. 97 No. 1 (2026)', publishedDate: '28-02-2026', coverPdfUrl: 'https://mattiolihealth.com/wp-content/uploads/2026/02/00-COVER-ACTA-1-26.pdf' },
+    { title: 'Vol. 96 No. 6 (2025)', publishedDate: '15-12-2025', coverPdfUrl: 'https://mattiolihealth.com/wp-content/uploads/2025/12/00-COVER-ACTA-6-25.pdf' },
+    { title: 'Vol. 96 No. 5 (2025)', publishedDate: '30-10-2025', coverPdfUrl: 'https://mattiolihealth.com/wp-content/uploads/2025/10/00-COVER-ACTA-5-25.pdf' },
+    { title: 'Vol. 96 No. 4 (2025)', publishedDate: '30-08-2025', coverPdfUrl: 'https://mattiolihealth.com/wp-content/uploads/2025/08/00-COVER-ACTA-4-25.pdf' },
+    { title: 'Vol. 96 No. 3 (2025)', publishedDate: '30-06-2025', coverPdfUrl: 'https://mattiolihealth.com/wp-content/uploads/2025/06/00-COVER-ACTA-3-25.pdf' },
+    { title: 'Vol. 96 No. 2 (2025)', publishedDate: '30-04-2025', coverPdfUrl: 'https://mattiolihealth.com/wp-content/uploads/2025/04/00-COVER-ACTA-2-25.pdf' },
+    { title: 'Vol. 96 No. 1 (2025)', publishedDate: '01-03-2025', coverPdfUrl: 'https://mattiolihealth.com/wp-content/uploads/2025/03/00-COVER-ACTA-1-25.pdf' },
+    { title: 'Vol. 95 No. 6 (2024)', publishedDate: '15-12-2024', coverPdfUrl: 'https://mattiolihealth.com/wp-content/uploads/2024/12/00-cover-ABM-6-24.pdf' },
+    { title: 'Vol. 95 No. 5 (2024)', publishedDate: '30-10-2024', coverPdfUrl: 'https://mattiolihealth.com/wp-content/uploads/2024/10/00-cover-ABM-5-24.pdf' },
+    { title: 'Vol. 95 No. 4 (2024)', publishedDate: '30-08-2024', coverPdfUrl: 'https://mattiolihealth.com/wp-content/uploads/2024/08/cover-ABM-4-24.pdf' },
+    { title: 'Vol. 95 No. 3 (2024)', publishedDate: '30-06-2024', coverPdfUrl: 'http://mattiolihealth.com/wp-content/uploads/2024/06/00-cover-ABM-3-24.pdf' },
+    { title: 'Vol. 95 No. 2 (2024)', publishedDate: '30-04-2024', coverPdfUrl: 'https://mattiolihealth.com/wp-content/uploads/2024/04/00-cover-ABM-2-24.pdf' },
+    { title: 'Vol. 95 No. 1 (2024)', publishedDate: '28-02-2024', coverPdfUrl: '' }
+  ];
+
+  for (const vol of defaultArchiveVolumes) {
+    const exists = await ArchiveIssue.findOne({ title: vol.title });
+    if (!exists) {
+      await ArchiveIssue.create({ ...vol, articles: [] });
+    }
   }
 }
 
