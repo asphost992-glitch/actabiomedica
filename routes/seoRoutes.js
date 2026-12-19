@@ -214,8 +214,13 @@ function createSeoRouter({ getDbConnected, getMemoryArchives, getMemoryArticles 
 
     const encodedUrl = encodeURIComponent(canonical);
     const encodedTitle = encodeURIComponent(article.title);
-    const authorsListHtml = String(article.authors || '').split(',').map((a) => a.trim()).filter(Boolean)
-      .map((name) => `<li><span class="name">${escapeHtml(name)}</span></li>`).join('');
+    const authorsListHtml = article.authorDetails
+      ? String(article.authorDetails).split('\n').map((line) => line.trim()).filter(Boolean).map((line) => {
+          const [name, aff, orcid] = line.split('|').map((s) => s.trim());
+          return `<li>${name ? `<span class="name">${escapeHtml(name)}</span>` : ''}${aff ? `<span class="affiliation">${escapeHtml(aff)}</span>` : ''}${orcid ? `<span class="orcid"><a href="${escapeHtml(orcid)}" target="_blank" rel="noopener">${escapeHtml(orcid)}</a></span>` : ''}</li>`;
+        }).join('')
+      : String(article.authors || '').split(',').map((a) => a.trim()).filter(Boolean)
+          .map((name) => `<li><span class="name">${escapeHtml(name)}</span></li>`).join('');
     const articleHtml = `
       <article class="obj_article_details">
         <div class="d-md-flex">

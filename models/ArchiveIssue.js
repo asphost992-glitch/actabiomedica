@@ -5,6 +5,7 @@ const issueArticleSchema = new mongoose.Schema({
   slug: { type: String, trim: true, lowercase: true, index: true },
   doi: { type: String, default: '', trim: true },
   authors: { type: String, required: true, trim: true },
+  authorDetails: { type: String, default: '', trim: true },
   section: { type: String, default: 'ORIGINAL RESEARCH ARTICLE', trim: true },
   pdfUrl: { type: String, default: '', trim: true },
   abstract: { type: String, default: '', trim: true },

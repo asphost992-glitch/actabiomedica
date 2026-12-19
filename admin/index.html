@@ -226,6 +226,10 @@
             <input type="text" id="archArtAuthors" class="form-control" required placeholder="e.g. Ishmah Khairina, Muhammad Yunus Amran..." />
           </div>
           <div class="col-12">
+            <label class="form-label fw-semibold">Author Affiliations &amp; ORCID (optional, one per line: Name | Affiliation | ORCID URL)</label>
+            <textarea id="archArtAuthorDetails" class="form-control" rows="4" placeholder="Ishmah Khairina | Department of Neurology, Hasanuddin University | https://orcid.org/0000-0001-5079-7490"></textarea>
+          </div>
+          <div class="col-12">
             <label class="form-label fw-semibold">PDF URL (auto-filled on upload, or paste external PDF link)</label>
             <input type="text" id="archArtPdfUrl" class="form-control" placeholder="/uploads/... or https://..." />
           </div>
@@ -804,6 +808,7 @@
       document.getElementById('archArtSlug').dataset.manual = '1';
       document.getElementById('archArtDoi').value = art.doi || '';
       document.getElementById('archArtAuthors').value = art.authors || '';
+      document.getElementById('archArtAuthorDetails').value = art.authorDetails || '';
       document.getElementById('archArtPdfUrl').value = art.pdfUrl || '';
       document.getElementById('archArtKeywords').value = art.keywords || '';
       document.getElementById('archArtAbstract').value = art.abstract || '';
@@ -958,6 +963,7 @@
           slug: document.getElementById('archArtSlug').value.trim(),
           doi: document.getElementById('archArtDoi').value.trim(),
           authors: document.getElementById('archArtAuthors').value.trim(),
+          authorDetails: document.getElementById('archArtAuthorDetails').value.trim(),
           pdfUrl: document.getElementById('archArtPdfUrl').value.trim(),
           keywords: document.getElementById('archArtKeywords').value.trim(),
           abstract: document.getElementById('archArtAbstract').value.trim(),
