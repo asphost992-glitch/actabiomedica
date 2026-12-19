@@ -258,7 +258,7 @@ $(function (){
         var sec = entry[0];
         var list = entry[1];
         var itemsHtml = list.map(function (a) {
-          var pdfHref = a.pdfUrl ? (a.pdfUrl.indexOf('/uploads/') === 0 ? API_BASE + a.pdfUrl : a.pdfUrl) : '';
+          var pdfHref = a.pdfUrl ? ((a.pdfUrl.indexOf('/uploads/') === 0 || a.pdfUrl.indexOf('/api/files/') === 0) ? API_BASE + a.pdfUrl : a.pdfUrl) : '';
           var pdfHtml = pdfHref
             ? '<ul class="galleys_links"><li><a class="obj_galley_link btn btn-primary pdf" href="' + pdfHref + '" target="_blank" rel="noopener">PDF</a></li></ul>'
             : '';

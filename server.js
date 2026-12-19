@@ -12,6 +12,7 @@ const Article = require('./models/Article');
 const JournalInfo = require('./models/JournalInfo');
 const Admin = require('./models/Admin');
 const ArchiveIssue = require('./models/ArchiveIssue');
+const UploadedFile = require('./models/UploadedFile');
 const { makeUniqueSlug } = require('./utils/slugify');
 const createSeoRouter = require('./routes/seoRoutes');
 
@@ -79,14 +80,7 @@ const uploadsDir = path.join(__dirname, 'uploads');
 if (!fs.existsSync(uploadsDir)) fs.mkdirSync(uploadsDir, { recursive: true });
 app.use('/uploads', express.static(uploadsDir));
 
-const storage = multer.diskStorage({
-  destination: (req, file, cb) => cb(null, uploadsDir),
-  filename: (req, file, cb) => {
-    const safeName = file.originalname.replace(/[^a-zA-Z0-9._-]/g, '_');
-    cb(null, Date.now() + '-' + safeName);
-  }
-});
-const upload = multer({ storage });
+const upload = multer({ storage: multer.memoryStorage(), limits: { fileSize: 25 * 1024 * 1024 } });
 const imageUpload = multer({
   storage,
   limits: { fileSize: 5 * 1024 * 1024 },
@@ -436,10 +430,30 @@ app.put('/api/keywords', authMiddleware, (req, res) => {
   res.json(memoryKeywords);
 });
 
-// PDF Upload
-app.post('/api/upload-pdf', authMiddleware, upload.single('pdf'), (req, res) => {
-  if (!req.file) return res.status(400).json({ error: 'No PDF file uploaded' });
-  res.json({ url: '/uploads/' + req.file.filename });
+// PDF Upload (stored in MongoDB so files persist across Render restarts)
+app.post('/api/upload-pdf', authMiddleware, upload.single('pdf'), async (req, res) => {
+  if (!req.file) return res.status(400).json({ error: 'No file uploaded' });
+  if (dbConnected) {
+    const saved = await UploadedFile.create({
+      filename: req.file.originalname,
+      contentType: req.file.mimetype || 'application/pdf',
+      data: req.file.buffer
+    });
+    return res.json({ url: '/api/files/' + saved._id });
+  }
+  const safeName = req.file.originalname.replace(/[^a-zA-Z0-9._-]/g, '_');
+  const fname = Date.now() + '-' + safeName;
+  fs.writeFileSync(path.join(uploadsDir, fname), req.file.buffer);
+  res.json({ url: '/uploads/' + fname });
+});
+
+app.get('/api/files/:id', async (req, res) => {
+  if (!dbConnected) return res.status(404).send('File not found');
+  const file = await UploadedFile.findById(req.params.id);
+  if (!file) return res.status(404).send('File not found');
+  res.setHeader('Content-Type', file.contentType || 'application/pdf');
+  res.setHeader('Content-Disposition', 'inline; filename="' + encodeURIComponent(file.filename) + '"');
+  res.send(file.data);
 });
 
 // Image Upload (OG / Social Preview)
