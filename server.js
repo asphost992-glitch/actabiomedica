@@ -57,6 +57,10 @@ app.get(['/pages/issue-view', '/pages/issue-view.html'], async (req, res, next) 
   }
 });
 
+app.get('/issue/:slug', (req, res) => {
+  res.sendFile(path.join(__dirname, 'pages', 'issue-view.html'));
+});
+
 app.use((req, res, next) => {
   if (req.method === 'GET' && req.path.endsWith('.html')) {
     const cleanPath = req.path === '/index.html' ? '/' : req.path.slice(0, -5);
