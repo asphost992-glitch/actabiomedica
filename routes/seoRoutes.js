@@ -214,21 +214,39 @@ function createSeoRouter({ getDbConnected, getMemoryArchives, getMemoryArticles 
 
     const encodedUrl = encodeURIComponent(canonical);
     const encodedTitle = encodeURIComponent(article.title);
+    const authorsListHtml = String(article.authors || '').split(',').map((a) => a.trim()).filter(Boolean)
+      .map((name) => `<li><span class="name">${escapeHtml(name)}</span></li>`).join('');
     const articleHtml = `
       <article class="obj_article_details">
-        <h2 class="fw-bold mb-2" style="color:#b1401a;font-size:1.5rem;">${escapeHtml(article.title)}</h2>
-        ${article.doi ? `<p class="mb-2"><strong>DOI:</strong> <a href="${escapeHtml(article.doi)}" target="_blank" rel="noopener" style="color:#b1401a;">${escapeHtml(article.doi)}</a></p>` : ''}
-        <p class="text-muted mb-3"><strong>Authors:</strong> ${escapeHtml(article.authors)}</p>
-        ${article.abstract ? `<div class="mb-4"><h3 class="h6 fw-bold text-uppercase text-muted">Abstract</h3><p>${escapeHtml(article.abstract)}</p></div>` : ''}
-        ${pdfFullUrl ? `<p class="mb-4"><a href="${escapeHtml(pdfFullUrl)}" target="_blank" rel="noopener" class="btn btn-primary" style="background:#b1401a;border-color:#b1401a;"><i class="far fa-file-pdf me-1"></i> Download PDF</a></p>` : ''}
-        <div class="border-top pt-3 mt-4">
-          <h3 class="h6 fw-bold text-uppercase text-muted mb-2">Share This Article</h3>
-          <div class="share-box">
-            <a class="share-btn share-wa" href="https://wa.me/?text=${encodedTitle}%20${encodedUrl}" target="_blank" rel="noopener">WhatsApp</a>
-            <a class="share-btn share-fb" href="https://www.facebook.com/sharer/sharer.php?u=${encodedUrl}" target="_blank" rel="noopener">Facebook</a>
-            <a class="share-btn share-li" href="https://www.linkedin.com/sharing/share-offsite/?url=${encodedUrl}" target="_blank" rel="noopener">LinkedIn</a>
-            <a class="share-btn share-tg" href="https://t.me/share/url?url=${encodedUrl}&text=${encodedTitle}" target="_blank" rel="noopener">Telegram</a>
-            <button type="button" id="copyLinkBtn" class="share-btn share-cp" onclick="copyArticleLink('${escapeHtml(canonical)}')">Copy Link</button>
+        <div class="d-md-flex">
+          <div class="main_entry">
+            <section class="item">
+              <h3 class="page_title">${escapeHtml(article.title)}</h3>
+            </section>
+            <section class="item authors">
+              <h2 class="pkp_screen_reader">Authors</h2>
+              <ul class="authors">${authorsListHtml}</ul>
+            </section>
+            ${article.abstract ? `<section class="item abstract"><h4 class="_label">Abstract</h4><p>${escapeHtml(article.abstract)}</p></section>` : ''}
+            ${article.doi ? `<section class="item abstract"><h4 class="_label">DOI</h4><p><a href="${escapeHtml(article.doi)}" target="_blank" rel="noopener">${escapeHtml(article.doi)}</a></p></section>` : ''}
+          </div>
+          <div class="entry_details">
+            ${pdfFullUrl ? `<div class="item galleys"><h2 class="pkp_screen_reader">Downloads</h2><ul class="value galleys_links"><li><a class="obj_galley_link btn btn-primary pdf" href="${escapeHtml(pdfFullUrl)}" target="_blank" rel="noopener">PDF</a></li></ul></div>` : ''}
+            ${issue ? `<div class="item published"><section class="sub_item"><h2 class="label">Published</h2><div class="value"><span>${escapeHtml(issue.publishedDate || '')}</span></div></section></div>` : ''}
+            ${issue ? `<div class="item issue"><section class="sub_item"><h2 class="label">Issue</h2><div class="value"><a class="title" href="/issue/${encodeURIComponent(issue.slug)}">${escapeHtml(issue.title)}</a></div></section><section class="sub_item"><h2 class="label">Section</h2><div class="value">${escapeHtml(article.section || 'ORIGINAL RESEARCH ARTICLE')}</div></section></div>` : ''}
+            <div class="item copyright">
+              <h2 class="label">License</h2>
+              <p>This work is licensed under a <a rel="license" href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener">Creative Commons Attribution-NonCommercial 4.0 International License</a>.</p>
+            </div>
+            <div class="item">
+              <h2 class="label">Share</h2>
+              <div class="share-box">
+                <a class="share-btn share-wa" href="https://wa.me/?text=${encodedTitle}%20${encodedUrl}" target="_blank" rel="noopener">WhatsApp</a>
+                <a class="share-btn share-fb" href="https://www.facebook.com/sharer/sharer.php?u=${encodedUrl}" target="_blank" rel="noopener">Facebook</a>
+                <a class="share-btn share-li" href="https://www.linkedin.com/sharing/share-offsite/?url=${encodedUrl}" target="_blank" rel="noopener">LinkedIn</a>
+                <button type="button" id="copyLinkBtn" class="share-btn share-cp" onclick="copyArticleLink('${escapeHtml(canonical)}')">Copy Link</button>
+              </div>
+            </div>
           </div>
         </div>
       </article>`;
