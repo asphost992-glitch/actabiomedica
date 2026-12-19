@@ -277,8 +277,9 @@ function createSeoRouter({ getDbConnected, getMemoryArchives, getMemoryArticles 
 
   router.get('/api/public/article/:slug', async (req, res) => {
     try {
-      const { article, issue } = await findArticleBySlugOrId(req.params.slug);
-      if (!article) return res.status(404).json({ error: 'Article not found' });
+      const found = await findArticleBySlug(req.params.slug);
+      if (!found || !found.article) return res.status(404).json({ error: 'Article not found' });
+      const { article, issue } = found;
       return res.json({ article, issue: issue ? { title: issue.title, slug: issue.slug, publishedDate: issue.publishedDate } : null });
     } catch (e) {
       return res.status(500).json({ error: 'Failed to load article' });
