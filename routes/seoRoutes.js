@@ -227,13 +227,17 @@ function createSeoRouter({ getDbConnected, getMemoryArchives, getMemoryArticles 
               <h2 class="pkp_screen_reader">Authors</h2>
               <ul class="authors">${authorsListHtml}</ul>
             </section>
-            ${article.abstract ? `<section class="item abstract"><h4 class="_label">Abstract</h4><p>${escapeHtml(article.abstract)}</p></section>` : ''}
+            ${article.keywords ? `<section class="item keywords"><h4 class="_label">Keywords</h4><p class="value">${escapeHtml(article.keywords)}</p></section>` : ''}
+            ${article.abstract ? `<section class="item abstract"><h4 class="_label">Abstract</h4><p>${escapeHtml(article.abstract).replace(/\n/g, '<br>')}</p></section>` : ''}
+            ${article.authorBios ? `<section class="item author_bios"><h4 class="_label">Author Biographies</h4><p>${escapeHtml(article.authorBios).replace(/\n/g, '<br>')}</p></section>` : ''}
+            ${article.references ? `<section class="item references"><h4 class="_label">References</h4><div class="value">${escapeHtml(article.references).replace(/\n/g, '<br>')}</div></section>` : ''}
             ${article.doi ? `<section class="item abstract"><h4 class="_label">DOI</h4><p><a href="${escapeHtml(article.doi)}" target="_blank" rel="noopener">${escapeHtml(article.doi)}</a></p></section>` : ''}
           </div>
           <div class="entry_details">
             ${pdfFullUrl ? `<div class="item galleys"><h2 class="pkp_screen_reader">Downloads</h2><ul class="value galleys_links"><li><a class="obj_galley_link btn btn-primary pdf" href="${escapeHtml(pdfFullUrl)}" target="_blank" rel="noopener">PDF</a></li></ul></div>` : ''}
             ${issue ? `<div class="item published"><section class="sub_item"><h2 class="label">Published</h2><div class="value"><span>${escapeHtml(issue.publishedDate || '')}</span></div></section></div>` : ''}
             ${issue ? `<div class="item issue"><section class="sub_item"><h2 class="label">Issue</h2><div class="value"><a class="title" href="/issue/${encodeURIComponent(issue.slug)}">${escapeHtml(issue.title)}</a></div></section><section class="sub_item"><h2 class="label">Section</h2><div class="value">${escapeHtml(article.section || 'ORIGINAL RESEARCH ARTICLE')}</div></section></div>` : ''}
+            ${article.citationText ? `<div class="item citation"><section class="sub_item citation_display"><h2 class="label">How to Cite</h2><div class="value">${escapeHtml(article.citationText)}</div></section></div>` : ''}
             <div class="item copyright">
               <h2 class="label">License</h2>
               <p>This work is licensed under a <a rel="license" href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener">Creative Commons Attribution-NonCommercial 4.0 International License</a>.</p>
