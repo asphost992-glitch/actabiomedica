@@ -231,7 +231,6 @@ function createSeoRouter({ getDbConnected, getMemoryArchives, getMemoryArticles 
             ${article.abstract ? `<section class="item abstract"><h4 class="_label">Abstract</h4><p>${escapeHtml(article.abstract).replace(/\n/g, '<br>')}</p></section>` : ''}
             ${article.authorBios ? `<section class="item author_bios"><h4 class="_label">Author Biographies</h4><p>${escapeHtml(article.authorBios).replace(/\n/g, '<br>')}</p></section>` : ''}
             ${article.references ? `<section class="item references"><h4 class="_label">References</h4><div class="value">${escapeHtml(article.references).replace(/\n/g, '<br>')}</div></section>` : ''}
-            ${article.doi ? `<section class="item abstract"><h4 class="_label">DOI</h4><p><a href="${escapeHtml(article.doi)}" target="_blank" rel="noopener">${escapeHtml(article.doi)}</a></p></section>` : ''}
           </div>
           <div class="entry_details">
             ${pdfFullUrl ? `<div class="item galleys"><h2 class="pkp_screen_reader">Downloads</h2><ul class="value galleys_links"><li><a class="obj_galley_link btn btn-primary pdf" href="${escapeHtml(pdfFullUrl)}" target="_blank" rel="noopener">PDF</a></li></ul></div>` : ''}
