@@ -57,6 +57,10 @@ app.get(['/pages/issue-view', '/pages/issue-view.html'], async (req, res, next) 
   }
 });
 
+app.get(['/issue/archives', '/issue/archives.html'], (req, res) => {
+  return res.redirect(301, '/pages/archives');
+});
+
 app.get('/issue/:slug', (req, res) => {
   res.sendFile(path.join(__dirname, 'pages', 'issue-view.html'));
 });
