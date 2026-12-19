@@ -251,16 +251,16 @@ function createSeoRouter({ getDbConnected, getMemoryArchives, getMemoryArticles 
         </div>
       </article>`;
 
-    let html = fs.readFileSync(path.join(__dirname, '..', 'pages', 'article-detail.html'), 'utf8');
+    let html = fs.readFileSync(path.join(__dirname, '..', 'pages', 'article-view.html'), 'utf8');
     html = injectHeadMetadata(html, metaBlock)
-      .replace('<h1 id="articleHeroSection">Article</h1>', `<h1 id="articleHeroSection">${escapeHtml(article.section || 'Article')}</h1>`)
-      .replace('<span id="articleBreadcrumb">Article</span>', `<span id="articleBreadcrumb">${escapeHtml(article.title)}</span>`)
-      .replace('<!--SSR_ARTICLE_CONTENT-->', articleHtml);
+      .replace('<h1 id="heroArticleTitle" data-aos="fade-up" data-aos-delay="">Loading...</h1>', `<h1 id="heroArticleTitle" data-aos="fade-up" data-aos-delay="">${escapeHtml(article.title)}</h1>`)
+      .replace('<span id="bcSection">ARTICLE</span>', `<span id="bcSection">${escapeHtml(article.section || 'ORIGINAL RESEARCH ARTICLE')}</span>`)
+      .replace(/<article class="obj_article_details">[\s\S]*?<\/article>/, articleHtml);
 
     if (issue) {
       html = html.replace(
-        '<li id="breadcrumbIssueWrap" class="d-none"><a id="breadcrumbIssueLink" href="/archives">Issue</a> <span class="separator">/</span></li>',
-        `<li id="breadcrumbIssueWrap"><a id="breadcrumbIssueLink" href="/issue/${encodeURIComponent(issue.slug)}">${escapeHtml(issue.title)}</a> <span class="separator">/</span></li>`
+        '<a id="bcIssueLink" href="archives.html">Issue</a>',
+        `<a id="bcIssueLink" href="/issue/${encodeURIComponent(issue.slug)}">${escapeHtml(issue.title)}</a>`
       );
     }
 
