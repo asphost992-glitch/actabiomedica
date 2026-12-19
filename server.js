@@ -535,7 +535,7 @@ app.delete('/api/archives/:id', authMiddleware, async (req, res) => {
 });
 
 app.post('/api/archives/:id/articles', authMiddleware, async (req, res) => {
-  const { title, slug, doi, authors, section, pdfUrl, abstract, seoTitle, seoDescription, seoKeywords, ogTitle, ogDescription, ogImage, canonicalUrl } = req.body || {};
+  const { title, slug, doi, authors, section, pdfUrl, abstract, keywords, authorBios, references, seoTitle, seoDescription, seoKeywords, ogTitle, ogDescription, ogImage, canonicalUrl } = req.body || {};
   if (!title || !authors) {
     return res.status(400).json({ error: 'Title and Authors are required' });
   }
@@ -554,6 +554,9 @@ app.post('/api/archives/:id/articles', authMiddleware, async (req, res) => {
       section: section || 'ORIGINAL RESEARCH ARTICLE',
       pdfUrl: pdfUrl || '',
       abstract: abstract || '',
+      keywords: keywords || '',
+      authorBios: authorBios || '',
+      references: references || '',
       seoTitle: seoTitle || '',
       seoDescription: seoDescription || '',
       seoKeywords: seoKeywords || '',
@@ -575,7 +578,7 @@ app.post('/api/archives/:id/articles', authMiddleware, async (req, res) => {
 });
 
 app.put('/api/archives/:id/articles/:articleId', authMiddleware, async (req, res) => {
-  const { title, slug, doi, authors, section, pdfUrl, abstract, seoTitle, seoDescription, seoKeywords, ogTitle, ogDescription, ogImage, canonicalUrl } = req.body || {};
+  const { title, slug, doi, authors, section, pdfUrl, abstract, keywords, authorBios, references, seoTitle, seoDescription, seoKeywords, ogTitle, ogDescription, ogImage, canonicalUrl } = req.body || {};
   if (dbConnected) {
     const issue = await ArchiveIssue.findById(req.params.id);
     if (!issue) return res.status(404).json({ error: 'Issue not found' });
@@ -588,6 +591,9 @@ app.put('/api/archives/:id/articles/:articleId', authMiddleware, async (req, res
     if (section !== undefined) art.section = section;
     if (pdfUrl !== undefined) art.pdfUrl = pdfUrl;
     if (abstract !== undefined) art.abstract = abstract;
+    if (keywords !== undefined) art.keywords = keywords;
+    if (authorBios !== undefined) art.authorBios = authorBios;
+    if (references !== undefined) art.references = references;
     if (seoTitle !== undefined) art.seoTitle = seoTitle;
     if (seoDescription !== undefined) art.seoDescription = seoDescription;
     if (seoKeywords !== undefined) art.seoKeywords = seoKeywords;

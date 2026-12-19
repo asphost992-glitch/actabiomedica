@@ -229,6 +229,22 @@
             <label class="form-label fw-semibold">PDF URL (auto-filled on upload, or paste external PDF link)</label>
             <input type="text" id="archArtPdfUrl" class="form-control" placeholder="/uploads/... or https://..." />
           </div>
+          <div class="col-12">
+            <label class="form-label fw-semibold">Keywords (optional)</label>
+            <input type="text" id="archArtKeywords" class="form-control" placeholder="e.g. cerebral venous sinus thrombosis, neutrophil-to-lymphocyte ratio..." />
+          </div>
+          <div class="col-12">
+            <label class="form-label fw-semibold">Abstract (optional)</label>
+            <textarea id="archArtAbstract" class="form-control" rows="4" placeholder="Enter article abstract..."></textarea>
+          </div>
+          <div class="col-12">
+            <label class="form-label fw-semibold">Author Biographies (optional)</label>
+            <textarea id="archArtAuthorBios" class="form-control" rows="3" placeholder="Enter author biographies..."></textarea>
+          </div>
+          <div class="col-12">
+            <label class="form-label fw-semibold">References (optional)</label>
+            <textarea id="archArtReferences" class="form-control" rows="4" placeholder="Enter references (one per line)..."></textarea>
+          </div>
 
           <div class="col-12 mt-3">
             <div class="border rounded p-3 bg-light">
@@ -789,6 +805,10 @@
       document.getElementById('archArtDoi').value = art.doi || '';
       document.getElementById('archArtAuthors').value = art.authors || '';
       document.getElementById('archArtPdfUrl').value = art.pdfUrl || '';
+      document.getElementById('archArtKeywords').value = art.keywords || '';
+      document.getElementById('archArtAbstract').value = art.abstract || '';
+      document.getElementById('archArtAuthorBios').value = art.authorBios || '';
+      document.getElementById('archArtReferences').value = art.references || '';
       document.getElementById('archArtSeoTitle').value = art.seoTitle || '';
       document.getElementById('archArtSeoDesc').value = art.seoDescription || '';
       document.getElementById('archArtSeoKeywords').value = art.seoKeywords || '';
@@ -939,6 +959,10 @@
           doi: document.getElementById('archArtDoi').value.trim(),
           authors: document.getElementById('archArtAuthors').value.trim(),
           pdfUrl: document.getElementById('archArtPdfUrl').value.trim(),
+          keywords: document.getElementById('archArtKeywords').value.trim(),
+          abstract: document.getElementById('archArtAbstract').value.trim(),
+          authorBios: document.getElementById('archArtAuthorBios').value.trim(),
+          references: document.getElementById('archArtReferences').value.trim(),
           seoTitle: document.getElementById('archArtSeoTitle').value.trim(),
           seoDescription: document.getElementById('archArtSeoDesc').value.trim(),
           seoKeywords: document.getElementById('archArtSeoKeywords').value.trim(),
