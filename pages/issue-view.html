@@ -262,7 +262,7 @@ $(function (){
           var pdfHtml = pdfHref
             ? '<ul class="galleys_links"><li><a class="obj_galley_link btn btn-primary pdf" href="' + pdfHref + '" target="_blank" rel="noopener">PDF</a></li></ul>'
             : '';
-          var artHref = a.slug ? ('/article/' + encodeURIComponent(a.slug)) : (pdfHref || a.doi);
+          var artHref = a.slug ? ('/article/' + encodeURIComponent(a.slug)) : ('article-view.html?issueId=' + encodeURIComponent(issue._id) + '&articleId=' + encodeURIComponent(a._id));
           return '<li><div class="obj_article_summary">' +
             '<h3 class="title"><a href="' + artHref + '">' + a.title + '</a></h3>' +
             '<div class="doiInSummary"><strong>DOI: </strong><a href="' + a.doi + '" target="_blank" rel="noopener">' + a.doi + '</a></div>' +
