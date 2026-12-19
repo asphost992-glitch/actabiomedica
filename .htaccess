@@ -3,6 +3,9 @@ RewriteEngine On
 # Clean /issue/<slug> URLs -> /pages/issue-view.html
 RewriteRule ^issue/([^/]+)/?$ /pages/issue-view.html?slug=$1 [NC,L,QSA]
 
+# Clean /article/<slug> URLs -> /pages/article-view.html
+RewriteRule ^article/([^/]+)/?$ /pages/article-view.html?slug=$1 [NC,L,QSA]
+
 # Redirect .html URLs to clean URLs without .html
 RewriteCond %{THE_REQUEST} \s/+(.+?)\.html[\s?] [NC]
 RewriteRule ^ /%1 [R=301,L,NE]
