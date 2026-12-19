@@ -432,6 +432,68 @@
     $('.mainContainer').append(sidebar);
     $('.page_index_site').closest('body').addClass('indexSiteWrapper');
     $('.indexSiteWrapper #sidebar').remove();
+
+    // Client-side fetch for static hosting (Hostinger)
+    (function loadArticleFromApi() {
+      var params = new URLSearchParams(window.location.search);
+      var pathParts = window.location.pathname.split('/').filter(Boolean);
+      var slug = params.get('slug') || (pathParts[0] === 'article' && pathParts[1] ? pathParts[1] : '');
+      if (!slug) return;
+      var apiBase = (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') ? '' : 'https://actabiomedica.onrender.com';
+      fetch(apiBase + '/api/public/article/' + encodeURIComponent(slug))
+        .then(function(r) { return r.ok ? r.json() : null; })
+        .then(function(data) {
+          if (!data || !data.article) return;
+          var a = data.article;
+          var iss = data.issue;
+          document.title = a.title + ' | Acta Biomedica Atenei Parmensis';
+          var hero = document.getElementById('heroArticleTitle');
+          if (hero) hero.textContent = a.title;
+          var pt = document.querySelector('.main_entry .page_title');
+          if (pt) pt.textContent = a.title;
+          var bcSec = document.getElementById('bcSection');
+          if (bcSec) bcSec.textContent = a.section || 'ORIGINAL RESEARCH ARTICLE';
+          if (iss) {
+            var bcIss = document.getElementById('bcIssueLink');
+            if (bcIss) { bcIss.textContent = iss.title; bcIss.href = '/issue/' + encodeURIComponent(iss.slug); }
+            var pubEl = document.querySelector('.entry_details .published .value span');
+            if (pubEl && iss.publishedDate) pubEl.textContent = iss.publishedDate;
+            var issLink = document.querySelector('.entry_details .issue .title');
+            if (issLink) { issLink.textContent = iss.title; issLink.href = '/issue/' + encodeURIComponent(iss.slug); }
+          }
+          var authUl = document.querySelector('.main_entry ul.authors');
+          if (authUl) {
+            if (a.authorDetails) {
+              authUl.innerHTML = a.authorDetails.split('\n').map(function(l) { return l.trim(); }).filter(Boolean).map(function(l) {
+                var p = l.split('|').map(function(s) { return s.trim(); });
+                return '<li>' + (p[0] ? '<span class="name">' + p[0] + '</span>' : '') + (p[1] ? '<span class="affiliation">' + p[1] + '</span>' : '') + (p[2] ? '<span class="orcid"><a href="' + p[2] + '" target="_blank" rel="noopener">' + p[2] + '</a></span>' : '') + '</li>';
+              }).join('');
+            } else if (a.authors) {
+              authUl.innerHTML = a.authors.split(',').map(function(s) { return s.trim(); }).filter(Boolean).map(function(n) {
+                return '<li><span class="name">' + n + '</span></li>';
+              }).join('');
+            }
+          }
+          var kwSec = document.querySelector('.main_entry .keywords');
+          if (kwSec) { if (a.keywords) { kwSec.querySelector('.value').textContent = a.keywords; kwSec.style.display = ''; } else { kwSec.style.display = 'none'; } }
+          var absSec = document.querySelector('.main_entry .abstract');
+          if (absSec) { if (a.abstract) { absSec.innerHTML = '<h4 class="_label">Abstract</h4><p>' + a.abstract.replace(/\n/g, '<br>') + '</p>'; absSec.style.display = ''; } else { absSec.style.display = 'none'; } }
+          var bioSec = document.querySelector('.main_entry .author_bios');
+          if (bioSec) { if (a.authorBios) { bioSec.innerHTML = '<h4 class="_label">Author Biographies</h4><p>' + a.authorBios.replace(/\n/g, '<br>') + '</p>'; bioSec.style.display = ''; } else { bioSec.style.display = 'none'; } }
+          var refSec = document.querySelector('.main_entry .references');
+          if (refSec) { if (a.references) { refSec.innerHTML = '<h2 class="label">References</h2><div class="value">' + a.references.replace(/\n/g, '<br>') + '</div>'; refSec.style.display = ''; } else { refSec.style.display = 'none'; } }
+          var pdfBtn = document.querySelector('.entry_details .obj_galley_link.pdf');
+          if (pdfBtn) {
+            if (a.pdfUrl) {
+              pdfBtn.href = a.pdfUrl.startsWith('/') ? (apiBase + a.pdfUrl) : a.pdfUrl;
+              pdfBtn.parentElement.style.display = '';
+            } else {
+              pdfBtn.parentElement.style.display = 'none';
+            }
+          }
+        })
+        .catch(function() {});
+    })();
   });
 </script>
 </body>
