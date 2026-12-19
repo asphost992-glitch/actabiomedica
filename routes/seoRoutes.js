@@ -259,6 +259,9 @@ function createSeoRouter({ getDbConnected, getMemoryArchives, getMemoryArticles 
     html = injectHeadMetadata(html, metaBlock)
       .replace('<h1 id="heroArticleTitle" data-aos="fade-up" data-aos-delay="">Inflamed blood, indifferent clot: systemic inflammatory indices do not track thrombus density on non-contrast CT in cerebral venous sinus thrombosis</h1>', `<h1 id="heroArticleTitle" data-aos="fade-up" data-aos-delay="">${escapeHtml(article.title)}</h1>`)
       .replace('<h3 class="page_title">Inflamed blood, indifferent clot: systemic inflammatory indices do not track thrombus density on non-contrast CT in cerebral venous sinus thrombosis</h3>', `<h3 class="page_title">${escapeHtml(article.title)}</h3>`);
+    if (pdfFullUrl) {
+      html = html.replace('https://mattioli1885journals.com/index.php/actabiomedica/article/view/20131/13698', escapeHtml(pdfFullUrl));
+    }
     if (article.slug !== 'test' && (article.abstract || article.keywords || article.authorBios || article.references)) {
       html = html
         .replace('<span id="bcSection" aria-current="page">ORIGINAL RESEARCH ARTICLE</span>', `<span id="bcSection" aria-current="page">${escapeHtml(article.section || 'ORIGINAL RESEARCH ARTICLE')}</span>`)
