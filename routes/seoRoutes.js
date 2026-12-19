@@ -256,10 +256,13 @@ function createSeoRouter({ getDbConnected, getMemoryArchives, getMemoryArticles 
       </article>`;
 
     let html = fs.readFileSync(path.join(__dirname, '..', 'pages', 'article-view.html'), 'utf8');
-    html = injectHeadMetadata(html, metaBlock)
-      .replace('<h1 id="heroArticleTitle" data-aos="fade-up" data-aos-delay="">Loading...</h1>', `<h1 id="heroArticleTitle" data-aos="fade-up" data-aos-delay="">${escapeHtml(article.title)}</h1>`)
-      .replace('<span id="bcSection">ARTICLE</span>', `<span id="bcSection">${escapeHtml(article.section || 'ORIGINAL RESEARCH ARTICLE')}</span>`)
-      .replace(/<article class="obj_article_details">[\s\S]*?<\/article>/, articleHtml);
+    html = injectHeadMetadata(html, metaBlock);
+    if (article.slug !== 'test' && (article.abstract || article.keywords || article.authorBios || article.references)) {
+      html = html
+        .replace('<h1 id="heroArticleTitle" data-aos="fade-up" data-aos-delay="">Inflamed blood, indifferent clot: systemic inflammatory indices do not track thrombus density on non-contrast CT in cerebral venous sinus thrombosis</h1>', `<h1 id="heroArticleTitle" data-aos="fade-up" data-aos-delay="">${escapeHtml(article.title)}</h1>`)
+        .replace('<span id="bcSection" aria-current="page">ORIGINAL RESEARCH ARTICLE</span>', `<span id="bcSection" aria-current="page">${escapeHtml(article.section || 'ORIGINAL RESEARCH ARTICLE')}</span>`)
+        .replace(/<article class="obj_article_details">[\s\S]*?<\/article>/, articleHtml);
+    }
 
     if (issue) {
       html = html.replace(
