@@ -3,7 +3,7 @@ const mongoose = require('mongoose');
 const issueArticleSchema = new mongoose.Schema({
   title: { type: String, required: true, trim: true },
   slug: { type: String, trim: true, lowercase: true, index: true },
-  doi: { type: String, required: true, trim: true },
+  doi: { type: String, default: '', trim: true },
   authors: { type: String, required: true, trim: true },
   section: { type: String, default: 'ORIGINAL RESEARCH ARTICLE', trim: true },
   pdfUrl: { type: String, default: '', trim: true },

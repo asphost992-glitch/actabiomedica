@@ -518,8 +518,8 @@ app.delete('/api/archives/:id', authMiddleware, async (req, res) => {
 
 app.post('/api/archives/:id/articles', authMiddleware, async (req, res) => {
   const { title, slug, doi, authors, section, pdfUrl, abstract, seoTitle, seoDescription, seoKeywords, ogTitle, ogDescription, ogImage, canonicalUrl } = req.body || {};
-  if (!title || !doi || !authors) {
-    return res.status(400).json({ error: 'Title, DOI, and Authors are required' });
+  if (!title || !authors) {
+    return res.status(400).json({ error: 'Title and Authors are required' });
   }
   if (dbConnected) {
     const issue = await ArchiveIssue.findById(req.params.id);
