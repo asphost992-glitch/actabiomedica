@@ -978,9 +978,17 @@
         })
       });
       if (res.ok) {
+        document.getElementById('editArchIssueId').value = '';
+        document.getElementById('editArchArtId').value = '';
         e.target.reset();
-        showToast('Article added to archive issue');
+        delete document.getElementById('archArtSlug').dataset.manual;
+        document.getElementById('archArtSubmitBtn').textContent = '+ Add Article to Issue';
+        document.getElementById('cancelEditArchArtBtn').classList.add('d-none');
+        showToast(editArtId ? 'Article updated!' : 'Article added to archive issue');
         loadArchives();
+      } else {
+        const err = await res.json().catch(() => ({}));
+        showToast(err.error || 'Failed to save article', 'danger');
       }
     });
 
