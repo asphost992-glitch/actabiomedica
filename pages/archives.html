@@ -222,6 +222,20 @@ $(function (){
     .then(function (r) { return r.ok ? r.json() : []; })
     .then(function (issues) {
       if (!Array.isArray(issues) || !issues.length) return;
+      function parseVol(title) {
+        var m = String(title || '').match(/Vol\.\s*(\d+)\s*No\.\s*(\d+)\s*\((\d{4})\)/i);
+        if (m) return { year: parseInt(m[3], 10), vol: parseInt(m[1], 10), no: parseInt(m[2], 10) };
+        var y = String(title || '').match(/\((\d{4})\)/);
+        return { year: y ? parseInt(y[1], 10) : 9999, vol: 9999, no: 9999 };
+      }
+      issues.sort(function (a, b) {
+        var pa = parseVol(a.title);
+        var pb = parseVol(b.title);
+        if (pb.year !== pa.year) return pb.year - pa.year;
+        if (pb.vol !== pa.vol) return pb.vol - pa.vol;
+        if (pb.no !== pa.no) return pb.no - pa.no;
+        return new Date(b.createdAt || 0) - new Date(a.createdAt || 0);
+      });
       var html = issues.map(function (issue) {
         var cover = issue.coverPdfUrl
           ? '<a href="' + issue.coverPdfUrl + '" target="_blank" rel="noopener">Click for printable Cover</a>'
