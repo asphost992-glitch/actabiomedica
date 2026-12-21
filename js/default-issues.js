@@ -1378,5 +1378,279 @@ window.DEFAULT_ISSUE_ARTICLES = {
       pdfUrl: "#",
       externalUrl: "#"
     }
+  ],
+  "vol-96-no-3-2025": [
+    {
+      section: "ORIGINAL RESEARCH ARTICLE",
+      title: "Comparative analysis of serum lipid profiles in ischemic and hemorrhagic stroke: A retrospective cross-sectional study",
+      authors: "Muhammad Yunus Amran, Muhammad Mario Punala Putra N, Andini Rezky Muhlizah Nurhikmah S., Dwi Santa Helariani Panti, Siti Giranti Ardilia Gunadi",
+      doi: "https://doi.org/10.23750/abm.v96i3.17156",
+      pdfUrl: "#",
+      externalUrl: "#"
+    },
+    {
+      section: "ORIGINAL RESEARCH ARTICLE",
+      title: "The role of serum lactate dehydrogenase / pleural fluid adenosine deaminase ratio and cancer ratio plus in the diagnosis of malignant pleural effusion: A retrospective study",
+      authors: "Nam Vu-Hoai, Hoa Nguyen-Huu, Khoa Nguyen-Dang, Quoc-Khanh Tran-Le, Ngoc Duong-Minh, Nguyen Tran-Ngoc, Vu Le-Thuong",
+      doi: "https://doi.org/10.23750/abm.v96i3.17133",
+      pdfUrl: "#",
+      externalUrl: "#"
+    },
+    {
+      section: "ORIGINAL RESEARCH ARTICLE",
+      title: "Impact of Covid-19 on maximal oxygen uptake, physical activity, and fatigue in Saudi recreational athletes: A cross-sectional study",
+      authors: "Hind Aldossari, Mohammed Alsubaiei, Alsayed Shanb, Shoug Al Humoud, Hail Aldossari",
+      doi: "https://doi.org/10.23750/abm.v96i3.17107",
+      pdfUrl: "#",
+      externalUrl: "#"
+    },
+    {
+      section: "ORIGINAL RESEARCH ARTICLE",
+      title: "Latent tuberculosis infection in healthcare trainees: the need for structured occupational health surveillance in low-incidence countries",
+      authors: "Maria Emilia Paladino, Michele Augusto Riva, Michael Belingheri, Antonio Soriano, Claudio Perconte, Federico Mattei, Marco Italo D'Orso",
+      doi: "https://doi.org/10.23750/abm.v96i3.17024",
+      pdfUrl: "#",
+      externalUrl: "#"
+    },
+    {
+      section: "ORIGINAL RESEARCH ARTICLE",
+      title: "Tracking enterovirus and poliovirus circulation in Parma: Environmental surveillance from 2019 to 2024",
+      authors: "Roberta Zoni, Lucia Palandri, Sandra Mezzetta, Stefano Fontana, Maria Eugenia Colucci, Paola Affanni, Mariateresa Bracchi, Roberto Albertini, Cesira Pasquarella, Elena Righi, Licia Veronesi",
+      doi: "https://doi.org/10.23750/abm.v96i3.17076",
+      pdfUrl: "#",
+      externalUrl: "#"
+    },
+    {
+      section: "ORIGINAL RESEARCH ARTICLE",
+      title: "Adherence to dietary recommendations of Italian pregnant women and sociodemographic characteristics and lifestyles: results of a cross-sectional study",
+      authors: "Lisa De Pasquale, Caterina Garuti, Lucia Palandri, Laura Lucaccioni, Viola Trevisani, Marta Anna Casalucci, Umberto Cattini, Fabio Facchinetti, Lorenzo Iughetti, Tommaso Filippini, Antonio La Marca, Annalisa Bargellini, Elena Righi",
+      doi: "https://doi.org/10.23750/abm.v96i3.17052",
+      pdfUrl: "#",
+      externalUrl: "#"
+    },
+    {
+      section: "ORIGINAL RESEARCH ARTICLE",
+      title: "Gestational age-dependent changes in human ductus arteriosus: A cadaveric histomorphometric and developmental analysis",
+      authors: "Purnima Adhikari, Rohini Punja, Sneha Guruprasad Kalthur",
+      doi: "https://doi.org/10.23750/abm.v96i3.16622",
+      pdfUrl: "#",
+      externalUrl: "#"
+    },
+    {
+      section: "ORIGINAL RESEARCH ARTICLE",
+      title: "Translation, development, and validation of the Arabic version of the SLEEP-50 questionnaire",
+      authors: "Nada F. AlAhmady, Abdullah A. AlMojaibel , Tunny S. Purayidathil , Yousef D. AlQurashi",
+      doi: "https://doi.org/10.23750/abm.v96i3.16584",
+      pdfUrl: "#",
+      externalUrl: "#"
+    },
+    {
+      section: "ORIGINAL RESEARCH ARTICLE",
+      title: "Comparison of obesity based on various obesity indices in metabolic dysfunction-associated fatty liver disease (MAFLD) subjects: A comparative analysis of anthropometric and bioimpedance indices",
+      authors: "Widya Inarah Nadhilah Hamid, Andi Makbul Aman, Haerani Rasyid, Syakib Bakri, Nu'man As Daud, Arifin Seweng",
+      doi: "https://doi.org/10.23750/abm.v96i3.16578",
+      pdfUrl: "#",
+      externalUrl: "#"
+    },
+    {
+      section: "ORIGINAL RESEARCH ARTICLE",
+      title: "Comparison of SpO2/FiO2 ratio and PAO2/FIO2 ratio as initial assessment in patients at risk of respiratory failure",
+      authors: "Mohammad Gilang Fajriansyah Nohu, Satriawan Abadi, Harun Iskandar, Syakib Bakri, Hasyim Kasim, Andi Alfian Zainuddin",
+      doi: "https://doi.org/10.23750/abm.v96i3.16567",
+      pdfUrl: "#",
+      externalUrl: "#"
+    },
+    {
+      section: "ORIGINAL RESEARCH ARTICLE",
+      title: "Metabolic syndrome severity scoring using confirmatory factor analysis in Jordanian adults",
+      authors: "Ala'a Abu-Shaweesh, Buthaina Alkhatib, Lana M. Agraib",
+      doi: "https://doi.org/10.23750/abm.v96i3.16256",
+      pdfUrl: "#",
+      externalUrl: "#"
+    },
+    {
+      section: "ORIGINAL RESEARCH ARTICLE - HEALTH PROFESSIONS",
+      title: "Early physiotherapy care in the frail hospitalised elders: prospective cohort study",
+      authors: "Emanuela Ricci, Maria Marchini, Gianfranco Lamberti, Luca Zanlari, Vittorio Casati, Camilla Freghieri, Angela Rusitano, Gianluca Ciardi",
+      doi: "https://doi.org/10.23750/abm.v96i3.16642",
+      pdfUrl: "#",
+      externalUrl: "#"
+    },
+    {
+      section: "ORIGINAL RESEARCH ARTICLE - HEALTH PROFESSIONS",
+      title: "Primary school healthy lifestyle promotion: preventing childhood obesity and overweight through a participatory action research project",
+      authors: "Enrico De Luca, Lorena Menta, Angela Carrieri, Marianella Bonetti, Martina Papa, Giancarlo Vetri, Giovanna Artioli",
+      doi: "https://doi.org/10.23750/abm.v96i3.16791",
+      pdfUrl: "#",
+      externalUrl: "#"
+    },
+    {
+      section: "ORIGINAL RESEARCH ARTICLE - HEALTH PROFESSIONS",
+      title: "Moral distress in nursing students: Recognizing and addressing an overlooked challenge",
+      authors: "Luana Conte, Roberto Lupo, Donato Cascio, Giovanna Artioli, Cosimo Caldararo, Marcello Antonazzo, Cosimo Petrelli, Federico Greco, Alessia Lezzi, Simone Zacchino, Elsa Vitale, Giorgio De Nunzio",
+      doi: "https://doi.org/10.23750/abm.v96i3.16597",
+      pdfUrl: "#",
+      externalUrl: "#"
+    },
+    {
+      section: "ORIGINAL RESEARCH ARTICLE - HEALTH PROFESSIONS",
+      title: "Proactive nursing interventions on side effects during the treatment of acute promyelocytic leukemia with arsenic trioxide: A mixed-methods study in Piacenza",
+      authors: "Massimo Guasconi, Martina Maserati, Nadia Fargione; Gloria Bisotti, Alessia Biella; Vincenzo Matteo Quitadamo, Giovanna Casella",
+      doi: "https://doi.org/10.23750/abm.v96i3.16434",
+      pdfUrl: "#",
+      externalUrl: "#"
+    },
+    {
+      section: "ORIGINAL RESEARCH ARTICLE - HEALTH PROFESSIONS",
+      title: "Frontline nursing leadership and safety culture in psychiatric care: Evidence from Aceh Mental Health Hospital",
+      authors: "Ardia Putra, Hajjul Kamil, Yuswardi Yuswardi, Darmawati Darmawati",
+      doi: "https://doi.org/10.23750/abm.v96i3.16852",
+      pdfUrl: "#",
+      externalUrl: "#"
+    },
+    {
+      section: "ORIGINAL RESEARCH ARTICLE - PEDIATRICS AND ADOLESCENT MEDICINE",
+      title: "Meta-analysis of Interleukin-6 association with glycated hemoglobin (HbA1c) in pediatric type 1 diabetes mellitus",
+      authors: "Sally Rizkita Lestari, Anang Endaryanto, Nur Rochmah, Citrawati Dyah Kencono Wungu",
+      doi: "https://doi.org/10.23750/abm.v96i3.16666",
+      pdfUrl: "#",
+      externalUrl: "#"
+    },
+    {
+      section: "ORIGINAL RESEARCH ARTICLE - PEDIATRICS AND ADOLESCENT MEDICINE",
+      title: "Prevalence and predictors of fetal macrosomia in southern Vietnam: A cross-sectional study",
+      authors: "Thu Hang Ho Thi, Kim Quyen Nguyen Thi, Hong Ha Nguyen, Ngoc Nga Pham Thi",
+      doi: "https://doi.org/10.23750/abm.v96i3.16956",
+      pdfUrl: "#",
+      externalUrl: "#"
+    },
+    {
+      section: "ORIGINAL RESEARCH ARTICLE - PEDIATRICS AND ADOLESCENT MEDICINE",
+      title: "Elevated fecal calprotectin as a biomarker of sepsis in preterm neonates: A cross-sectional study",
+      authors: "Lory Iswanto Latif, Andi Dwi Bahagia Febriani, Ema Alasiry, Aidah Juliaty A Baso, Hadia Angriani Machmoed, Jusli",
+      doi: "https://doi.org/10.23750/abm.v96i3.16725",
+      pdfUrl: "#",
+      externalUrl: "#"
+    },
+    {
+      section: "ORIGINAL RESEARCH ARTICLE - PEDIATRICS AND ADOLESCENT MEDICINE",
+      title: "Impact of glutathione peroxidase and F2-isoprostane on mortality in anemic pediatric septic shock",
+      authors: "Arina Setyaningtyas, Soetjipto, Anang Endaryanto, Antonius Hocky Pudjiadi, Retno Handajani, Neurinda Permata Kusumastuti, Dwi Putri Lestari",
+      doi: "https://doi.org/10.23750/abm.v96i3.16575",
+      pdfUrl: "#",
+      externalUrl: "#"
+    },
+    {
+      section: "ORIGINAL RESEARCH ARTICLE - PEDIATRICS AND ADOLESCENT MEDICINE",
+      title: "Factors associated with failed extubation in extremely low birth premature newborn: A retrospective observation study",
+      authors: "Linda Ibrahim , Husam Eldin Mokhtar Salama, Wendy Gonzales Baldovino, Laveena Dias , Maricar Nito Yogore",
+      doi: "https://doi.org/10.23750/abm.v96i3.16585",
+      pdfUrl: "#",
+      externalUrl: "#"
+    },
+    {
+      section: "ORIGINAL RESEARCH ARTICLE - PEDIATRICS AND ADOLESCENT MEDICINE",
+      title: "Diagnostic utility and sensitivity of the IGF-1 generation test in children and adolescents with growth disorders: A comparative review with GH stimulation tests — Utility and sensitivity of IGF-1 generation test",
+      authors: "Ashraf T Soliman, Fawzia Alyafei, Shayma Ahmed, Noora AlHumaidi , Noor Hamed, Ahmed Elawwa, Nada Alaaraj, Ahmed Khalil, Vincenzo De Sanctis",
+      doi: "https://doi.org/10.23750/abm.v96i3.16563",
+      pdfUrl: "#",
+      externalUrl: "#"
+    },
+    {
+      section: "ORIGINAL RESEARCH ARTICLE - PEDIATRICS AND ADOLESCENT MEDICINE",
+      title: "High prevalence of metabolic syndrome and insulin resistance in adolescents receiving chemotherapy for acute lymphoblastic leukemia",
+      authors: "Dian Hadi Purnamasari, Nur Aisiyah Widjaja, Mia Ratwita Andarsini",
+      doi: "https://doi.org/10.23750/abm.v96i3.16496",
+      pdfUrl: "#",
+      externalUrl: "#"
+    },
+    {
+      section: "ORIGINAL RESEARCH ARTICLE - PEDIATRICS AND ADOLESCENT MEDICINE",
+      title: "Impact of the COVID-19 pandemic on pediatric bacterial infection rates: a population-based study",
+      authors: "Chiara Pilotto, Giada Piccinin, Giorgia Tanzi, Giorgia Martini, Paola Cogo, Ilaria Liguoro",
+      doi: "https://doi.org/10.23750/abm.v96i3.16454",
+      pdfUrl: "#",
+      externalUrl: "#"
+    },
+    {
+      section: "ORIGINAL RESEARCH ARTICLE - ORTHOPAEDICS AND SURGERY",
+      title: "No additive effect of fibrin sealants to tranexamic acid in perioperative blood conservation in total knee arthroplasty",
+      authors: "Remo Goderecci, Giuseppe Aloisi, Giovanni Giorgio Caschera, Alessandro Paglia, Giuseppe Petralia, Luca Gagliardi, Michela Saracco, Stefano Necozione, Giandomenico Logroscino",
+      doi: "https://doi.org/10.23750/abm.v96i3.16199",
+      pdfUrl: "#",
+      externalUrl: "#"
+    },
+    {
+      section: "REVIEWS",
+      title: "A bibliometric analysis of the impact of COVID-19 vaccines on the immune system (2020-2024)",
+      authors: "Saulesh S. Kurmangaliyeva , Akzhan M. Madenbayeva, Saltanat T. Urazayeva , Kairat B. Kurmangaliyev, Yerlan Sh. Bazargaliyev , Khatimya I. Kudabayeva, Kristina V. Baktikulova",
+      doi: "https://doi.org/10.23750/abm.v96i3.17035",
+      pdfUrl: "#",
+      externalUrl: "#"
+    },
+    {
+      section: "REVIEWS",
+      title: "Ovarian microbiota and ovarian cancer: An overview and update meta-analysis",
+      authors: "Mariano Catello Di Donna, Giuseppe Cucinella, Maria Cristina Solazzo, Vito Andrea Capozzi, Isabella Rotondella, Andrea Etrusco, Antonio Simone Laganà, Carlo Ronsini , Elisa Scarpelli, Paola Romeo, Vittorio Palmara, Stefano Cianci, Roberto Berretta, Vito Chiantera",
+      doi: "https://doi.org/10.23750/abm.v96i3.16592",
+      pdfUrl: "#",
+      externalUrl: "#"
+    },
+    {
+      section: "REVIEWS",
+      title: "Landmark publications in onychology: a bibliometric analysis",
+      authors: "Nouf F. Bin Rubaian , Haider Kashif , Haya A. AlHemli , Nadeem Siddique , Abu Waris, Muhammad Ajmal Khan , Alok Atreya, Khwaja Moizuddin , Shamim Shaikh Mohiuddin , Ritesh G. Menezes",
+      doi: "https://doi.org/10.23750/abm.v96i3.16468",
+      pdfUrl: "#",
+      externalUrl: "#"
+    },
+    {
+      section: "FOCUS ON",
+      title: "Preoperative planning of gluteoplasty and Brazilian Butt Lift (BBL): Some considerations on the aesthetics of female buttocks",
+      authors: "Edoardo Raposio, Ilaria Baldelli",
+      doi: "https://doi.org/10.23750/abm.v96i3.16916",
+      pdfUrl: "#",
+      externalUrl: "#"
+    },
+    {
+      section: "CASE REPORTS",
+      title: "Pediatric bronchiolitis obliterans after Stevens-Johnson syndrome: A multidisciplinary case report",
+      authors: "Birgitta Suparman Supa Atmaja, Retno Asih Setyoningrum, Arda Pratama Putra Chafid, Rika Hapsari, Lenny Violetta",
+      doi: "https://doi.org/10.23750/abm.v96i3.16801",
+      pdfUrl: "#",
+      externalUrl: "#"
+    },
+    {
+      section: "CASE REPORTS",
+      title: "Hydrops fetalis associated with SARS-CoV-2 placentitis and de novo CDK13 mutation: an integrated genetic and histological analysis",
+      authors: "Valentina Zanin, Giada Piccinin, Flavio Faletra, Catia Mio, Marta Angelini, Maria Orsaria, Carla Pittini, Lorenza Driul",
+      doi: "https://doi.org/10.23750/abm.v96i3.16128",
+      pdfUrl: "#",
+      externalUrl: "#"
+    },
+    {
+      section: "CASE REPORTS",
+      title: "Proximal tibiofibular joint dislocation with Maisonneuve fracture and syndesmosis injury: A case report",
+      authors: "Marco Ganci, Flora Maria Chiara Panvini, Antonio Kory, Rocco Ortuso, Mirko sicurella, Ignazio Prestianni, Enrica Rosalia Cuffaro, Alessio Ferrara, Gianfranco Longo, Giacomo Papotto",
+      doi: "https://doi.org/10.23750/abm.v96i3.16180",
+      pdfUrl: "#",
+      externalUrl: "#"
+    },
+    {
+      section: "LETTERS TO THE EDITOR AND CORRESPONDENCE",
+      title: "Trends and impact of educational technology in medical education post-COVID-19 in Indonesia",
+      authors: "Sungkono Sungkono, Annisa Fairuz Nur Azizah, Firdiawan Ekaputra, Firdian Makrufardi",
+      doi: "https://doi.org/10.23750/abm.v96i3.16912",
+      pdfUrl: "#",
+      externalUrl: "#"
+    },
+    {
+      section: "LETTERS TO THE EDITOR AND CORRESPONDENCE",
+      title: "Advertising medical procedures on social media platforms: dangers and ethical considerations",
+      authors: "Michele Venosa",
+      doi: "https://doi.org/10.23750/abm.v96i3.16690",
+      pdfUrl: "#",
+      externalUrl: "#"
+    }
   ]
 };
