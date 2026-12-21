@@ -535,7 +535,7 @@ app.delete('/api/archives/:id', authMiddleware, async (req, res) => {
 });
 
 app.post('/api/archives/:id/articles', authMiddleware, async (req, res) => {
-  const { title, slug, doi, authors, authorDetails, section, pdfUrl, abstract, keywords, authorBios, references, seoTitle, seoDescription, seoKeywords, ogTitle, ogDescription, ogImage, canonicalUrl } = req.body || {};
+  const { title, slug, doi, authors, publishedDate, authorDetails, section, pdfUrl, abstract, keywords, authorBios, references, seoTitle, seoDescription, seoKeywords, ogTitle, ogDescription, ogImage, canonicalUrl } = req.body || {};
   if (!title || !authors) {
     return res.status(400).json({ error: 'Title and Authors are required' });
   }
@@ -551,6 +551,7 @@ app.post('/api/archives/:id/articles', authMiddleware, async (req, res) => {
       slug: finalSlug,
       doi,
       authors,
+      publishedDate: publishedDate || '',
       authorDetails: authorDetails || '',
       section: section || 'ORIGINAL RESEARCH ARTICLE',
       pdfUrl: pdfUrl || '',
@@ -579,7 +580,7 @@ app.post('/api/archives/:id/articles', authMiddleware, async (req, res) => {
 });
 
 app.put('/api/archives/:id/articles/:articleId', authMiddleware, async (req, res) => {
-  const { title, slug, doi, authors, authorDetails, section, pdfUrl, abstract, keywords, authorBios, references, seoTitle, seoDescription, seoKeywords, ogTitle, ogDescription, ogImage, canonicalUrl } = req.body || {};
+  const { title, slug, doi, authors, publishedDate, authorDetails, section, pdfUrl, abstract, keywords, authorBios, references, seoTitle, seoDescription, seoKeywords, ogTitle, ogDescription, ogImage, canonicalUrl } = req.body || {};
   if (dbConnected) {
     const issue = await ArchiveIssue.findById(req.params.id);
     if (!issue) return res.status(404).json({ error: 'Issue not found' });

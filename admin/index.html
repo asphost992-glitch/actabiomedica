@@ -221,9 +221,13 @@
             <label class="form-label fw-semibold">Upload PDF File (or paste URL below)</label>
             <input type="file" id="archArtPdfFile" accept="application/pdf" class="form-control" />
           </div>
-          <div class="col-12">
+          <div class="col-md-6">
             <label class="form-label fw-semibold">Authors / Short Content *</label>
             <input type="text" id="archArtAuthors" class="form-control" required placeholder="e.g. Ishmah Khairina, Muhammad Yunus Amran..." />
+          </div>
+          <div class="col-md-6">
+            <label class="form-label fw-semibold">Article Published Date (optional)</label>
+            <input type="text" id="archArtDate" class="form-control" placeholder="e.g. 21-12-2026" />
           </div>
           <div class="col-12">
             <label class="form-label fw-semibold">Author Affiliations &amp; ORCID (optional, one per line: Name | Affiliation | ORCID URL)</label>
@@ -804,6 +808,7 @@
       document.getElementById('archSelectIssue').value = issueId;
       document.getElementById('archArtSection').value = art.section || 'ORIGINAL RESEARCH ARTICLE';
       document.getElementById('archArtTitle').value = art.title || '';
+      document.getElementById('archArtDate').value = art.publishedDate || '';
       document.getElementById('archArtSlug').value = art.slug || '';
       document.getElementById('archArtSlug').dataset.manual = '1';
       document.getElementById('archArtDoi').value = art.doi || '';
@@ -960,6 +965,7 @@
         body: JSON.stringify({
           section: document.getElementById('archArtSection').value,
           title: document.getElementById('archArtTitle').value.trim(),
+          publishedDate: document.getElementById('archArtDate').value.trim(),
           slug: document.getElementById('archArtSlug').value.trim(),
           doi: document.getElementById('archArtDoi').value.trim(),
           authors: document.getElementById('archArtAuthors').value.trim(),

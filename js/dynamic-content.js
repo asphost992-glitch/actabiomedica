@@ -40,7 +40,8 @@
                     section: art.section || 'CURRENT ISSUE',
                     slug: art.slug || art._id,
                     articleId: art._id,
-                    pdfUrl: art.pdfUrl
+                    pdfUrl: art.pdfUrl,
+                    publishedDate: art.publishedDate || newestIssue.publishedDate || ''
                   };
                 }
               }
@@ -49,6 +50,8 @@
 
           if (heroH1) heroH1.textContent = latestIssueTitle;
           if (crumb) crumb.textContent = latestIssueTitle;
+          const pubVal = document.querySelector('.obj_issue_toc .published .value');
+          if (pubVal && latest && latest.publishedDate) pubVal.textContent = latest.publishedDate;
 
           const sectionsEl = document.querySelector('.obj_issue_toc .sections');
           if (sectionsEl) {
