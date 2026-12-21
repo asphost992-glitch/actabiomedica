@@ -19,14 +19,40 @@
 
         if (isCurrentIssue) {
           const heroH1 = document.querySelector('.hero-text h1');
-          if (heroH1) heroH1.textContent = 'Current Issue';
           const crumb = document.querySelector('.cmp_breadcrumbs .current span');
-          if (crumb) crumb.textContent = 'Current Issue';
+          let latest = customArticles[0] || null;
+          let latestIssueTitle = 'Current Issue';
+
+          try {
+            const archRes = await fetch(API_BASE + '/api/archives');
+            if (archRes.ok) {
+              const issues = await archRes.json();
+              if (Array.isArray(issues)) {
+                const withArticles = issues.filter((iss) => Array.isArray(iss.articles) && iss.articles.length > 0);
+                if (withArticles.length > 0) {
+                  const newestIssue = withArticles[0];
+                  latestIssueTitle = newestIssue.title || 'Current Issue';
+                  const art = newestIssue.articles[newestIssue.articles.length - 1];
+                  latest = {
+                    title: art.title,
+                    authors: art.authors,
+                    doi: art.doi,
+                    section: art.section || 'CURRENT ISSUE',
+                    slug: art.slug || art._id,
+                    articleId: art._id,
+                    pdfUrl: art.pdfUrl
+                  };
+                }
+              }
+            }
+          } catch {}
+
+          if (heroH1) heroH1.textContent = latestIssueTitle;
+          if (crumb) crumb.textContent = latestIssueTitle;
 
           const sectionsEl = document.querySelector('.obj_issue_toc .sections');
           if (sectionsEl) {
-            if (customArticles.length > 0) {
-              const latest = customArticles[0];
+            if (latest) {
               sectionsEl.innerHTML = `
                 <div class="section">
                   <h2>${latest.section || 'CURRENT ISSUE'}</h2>
