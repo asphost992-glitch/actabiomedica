@@ -1,5 +1,12 @@
 RewriteEngine On
 
+# Social & search crawlers -> Render SSR for dynamic OG/meta tags
+RewriteCond %{HTTP_USER_AGENT} (WhatsApp|facebookexternalhit|Facebot|Twitterbot|TelegramBot|LinkedInBot|Slackbot|Discordbot|Pinterest|Googlebot) [NC]
+RewriteRule ^article/([^/]+)/?$ https://actabiomedica.onrender.com/article/$1 [R=302,L,NE]
+
+RewriteCond %{HTTP_USER_AGENT} (WhatsApp|facebookexternalhit|Facebot|Twitterbot|TelegramBot|LinkedInBot|Slackbot|Discordbot|Pinterest|Googlebot) [NC]
+RewriteRule ^issue/([^/]+)/?$ https://actabiomedica.onrender.com/issue/$1 [R=302,L,NE]
+
 # Clean /issue/<slug> URLs -> /pages/issue-view.html
 RewriteRule ^issue/([^/]+)/?$ /pages/issue-view.html?slug=$1 [NC,L,QSA]
 
