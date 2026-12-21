@@ -1064,5 +1064,319 @@ window.DEFAULT_ISSUE_ARTICLES = {
       pdfUrl: "#",
       externalUrl: "#"
     }
+  ],
+  "vol-96-no-2-2025": [
+    {
+      section: "ORIGINAL RESEARCH ARTICLE",
+      title: "Cross-cultural validation of a questionnaire on food safety and food security in Italy",
+      authors: "Vincenza Gianfredi, Daniele Nucci, Maria Chiara Croci, Roberta Ferranti, Lorenzo Stacchini",
+      doi: "https://doi.org/10.23750/abm.v96i2.16561",
+      pdfUrl: "#",
+      externalUrl: "#"
+    },
+    {
+      section: "ORIGINAL RESEARCH ARTICLE",
+      title: "Prevalence and risk factors of metabolic syndrome in obese and non-obese South Indian adults: A population-based cross-sectional study",
+      authors: "Raju Rana, Shobha U Kamath, B Ananthakrishna Shastri, Shashikiran U, G Arun Maiya, Ullas Kamath, Raghavendra Rao S, Vani Lakshmi R",
+      doi: "https://doi.org/10.23750/abm.v96i2.16898",
+      pdfUrl: "#",
+      externalUrl: "#"
+    },
+    {
+      section: "ORIGINAL RESEARCH ARTICLE",
+      title: "Comparative study of microdebrider-assisted turbinoplasty and partial turbinectomy in hypertrophic rhinitis: Cohort data from Vietnamese patients",
+      authors: "Hoa Chieu Chau, Cong Thanh Pham, Chan Quoc Dang Nguyen, Nghi Huu Duong, Gia Hoang Ngo",
+      doi: "https://doi.org/10.23750/abm.v96i2.16934",
+      pdfUrl: "#",
+      externalUrl: "#"
+    },
+    {
+      section: "ORIGINAL RESEARCH ARTICLE",
+      title: "Study on the stability of PT, aPTT, and fibrinogen in lyophilized plasma for external quality control",
+      authors: "Thi Hong Nguyen, Thanh Tung Tran, Thi Diem Phuc Huynh, Huy Vu",
+      doi: "https://doi.org/10.23750/abm.v96i2.16974",
+      pdfUrl: "#",
+      externalUrl: "#"
+    },
+    {
+      section: "ORIGINAL RESEARCH ARTICLE",
+      title: "Influence of donor-recipient gender mismatch on renal function and on pharmacokinetics of tacrolimus after kidney transplantation: A 1-year single-center analysis",
+      authors: "Fabrizio D'Anselmi, Filippo Montali, Barbara Binda, Francesco Pisani, Davide Chiappori, Gabriella Dobrowolny, Matthew S Garner, Panarese Alessandra",
+      doi: "https://doi.org/10.23750/abm.v96i2.15925",
+      pdfUrl: "#",
+      externalUrl: "#"
+    },
+    {
+      section: "ORIGINAL RESEARCH ARTICLE",
+      title: "Mindfulness-based stress reduction for chronic pain and health-related quality of life after intensive care unit discharge",
+      authors: "Vincenzo Damico, Luca Cossalter, Liana Murano, Roberto Latina",
+      doi: "https://doi.org/10.23750/abm.v96i2.15953",
+      pdfUrl: "#",
+      externalUrl: "#"
+    },
+    {
+      section: "ORIGINAL RESEARCH ARTICLE",
+      title: "Genotypic and phenotypic spectrum of VWF exon 20 variants in type 1 Von Willebrand disease: Insights from Eastern Saudi Arabia",
+      authors: "Faisal M. Alzahrani, Asma A. Al Faris, Saeed Sattar Shaikh, Layla A. Bashawri, Fathelrahman Mahdi Hassan, Maryam A. Aldossary, Osama Al Sultan , Thekra N. Al-Maqati, Elmoeiz A. Elnagi, Faten Abdullah Alqahtani, Ahmed Adlan Mohammed Adam, Omar Alsuhaibani , Mohammed A. Alsahli",
+      doi: "https://doi.org/10.23750/abm.v96i2.16000",
+      pdfUrl: "#",
+      externalUrl: "#"
+    },
+    {
+      section: "ORIGINAL RESEARCH ARTICLE",
+      title: "CDKAL1 gene variants (rs7756992 and rs10946398) and susceptibility to type 2 diabetes: Evidence from a Jordanian case-control study",
+      authors: "Manar Atoum, Ala' Almehsen",
+      doi: "https://doi.org/10.23750/abm.v96i2.16415",
+      pdfUrl: "#",
+      externalUrl: "#"
+    },
+    {
+      section: "ORIGINAL RESEARCH ARTICLE - PEDIATRICS AND ADOLESCENT MEDICINE",
+      title: "Lung ultrasonography score as a predictor of RDS severity in premature infants",
+      authors: "Meddy Romadhan, Risa Etika, Martono Tri Utomo, Dina Angelika, Kartika Darma Handayani, Wurry Ayuningtyas, Lenny Violetta",
+      doi: "https://doi.org/10.23750/abm.v96i2.16456",
+      pdfUrl: "#",
+      externalUrl: "#"
+    },
+    {
+      section: "ORIGINAL RESEARCH ARTICLE - PEDIATRICS AND ADOLESCENT MEDICINE",
+      title: "Identifying risk factors for neonatal hypoglycemia in infants conceived through assisted reproductive technology: A retrospective cohort study",
+      authors: "Zhanar Nurgaliyeva, Sevara Ilmuratova, Vyacheslav Lokshin, Lyazzat Manzhuova, Roza Seisebayeva",
+      doi: "https://doi.org/10.23750/abm.v96i2.16891",
+      pdfUrl: "#",
+      externalUrl: "#"
+    },
+    {
+      section: "ORIGINAL RESEARCH ARTICLE - PEDIATRICS AND ADOLESCENT MEDICINE",
+      title: "Impact of neonatal sepsis calculators on diagnostic accuracy and antimicrobial stewardship: A systematic review and meta-analysis",
+      authors: "Visuddho Visuddho, Fan Maitri Aldian, Jason Oktavian Hartanto, Bendix Samarta Witarto, Mahendra Tri Arif Sampurna, Martono Tri Utomo, Risa Etika, Dina Angelika, Kartika Darma Handayani, Wurry Ayuningtyas, Abyan Irzaldy, Rizalya Dewi, Muhammad Robi, Setya Dewi Lusyati, Adhi Teguh Perma Iskandar",
+      doi: "https://doi.org/10.23750/abm.v96i2.16929",
+      pdfUrl: "#",
+      externalUrl: "#"
+    },
+    {
+      section: "ORIGINAL RESEARCH ARTICLE - PEDIATRICS AND ADOLESCENT MEDICINE",
+      title: "Early predictors of 28-day mortality in children with septic shock: Results from a prospective cohort study",
+      authors: "Phuong Minh Nguyen, Ly Cong Tran, Duy-Truong Khac Le, Viet Trieu Nguyen",
+      doi: "https://doi.org/10.23750/abm.v96i2.16572",
+      pdfUrl: "#",
+      externalUrl: "#"
+    },
+    {
+      section: "ORIGINAL RESEARCH ARTICLE - PEDIATRICS AND ADOLESCENT MEDICINE",
+      title: "Randomized trial of high-dose vitamin D3 supplementation on interleukin-8 modulation in pediatric pneumonia",
+      authors: "Retno Asih Setyoningrum, Wigit Kristianto, Visuddho Visuddho, Arda Pratama Putra Chafid, Rika Hapsari",
+      doi: "https://doi.org/10.23750/abm.v96i2.16419",
+      pdfUrl: "#",
+      externalUrl: "#"
+    },
+    {
+      section: "ORIGINAL RESEARCH ARTICLE - PEDIATRICS AND ADOLESCENT MEDICINE",
+      title: "Impact of community-based programs on anemia and stunting prevention: A multicenter randomized controlled trial",
+      authors: "Darmawati Darmawati, Herlina Dimiati, Sufriani, Mira Rizkia, Aida Fitri, Mariatul Kiftia, Elka Halifah, Fithria, Dara Ardhia",
+      doi: "https://doi.org/10.23750/abm.v96i2.16231",
+      pdfUrl: "#",
+      externalUrl: "#"
+    },
+    {
+      section: "ORIGINAL RESEARCH ARTICLE - PEDIATRICS AND ADOLESCENT MEDICINE",
+      title: "Antiseizure medication effect-dosage on thyroid function in pediatric patients with epilepsy: Data analysis",
+      authors: "Piero Pavone, Alberto Verrotti, Giovanni Battista Dell'Isola, Ottavia Avola, Manuela Lo Bianco, Marco Giaimi, Alessandra Di Nora, Pietro Ferrara, Tiziana Timpanaro",
+      doi: "https://doi.org/10.23750/abm.v96i2.15544",
+      pdfUrl: "#",
+      externalUrl: "#"
+    },
+    {
+      section: "ORIGINAL RESEARCH ARTICLE - HEMOGLOBINOPATHIES",
+      title: "Nomogram-based prediction of growth retardation in pediatric deletional α-thalassemia: Evidence from the Mekong Delta, Vietnam",
+      authors: "Nghia Quang Bui, Ngoc Bich Tran, Tram Van Ta, Linh My Duong, Ngoc-Nga Pham-Thi, Vinh The Nguyen, Ly Cong Tran",
+      doi: "https://doi.org/10.23750/abm.v96i2.16872",
+      pdfUrl: "#",
+      externalUrl: "#"
+    },
+    {
+      section: "ORIGINAL RESEARCH ARTICLE - HEMOGLOBINOPATHIES",
+      title: "Isolated increase of plasma glucose levels at 30 minutes during oral glucose tolerance test (OGTT) in young adult patients with transfusion-dependent β-thalassemia (β-TDT): A possible predictor marker for early development of glucose dysregulation (GD)",
+      authors: "Vincenzo De Sanctis, Ashraf Soliman, Shahina Daar, Ploutarchos Tzoulis, Christos Kattamis",
+      doi: "https://doi.org/10.23750/abm.v96i2.16957",
+      pdfUrl: "#",
+      externalUrl: "#"
+    },
+    {
+      section: "ORIGINAL RESEARCH ARTICLE - HEMOGLOBINOPATHIES",
+      title: "Genetic modifiers of Hb F: The role of regulatory SNPs in β-Thalassemia phenotypic variability",
+      authors: "Duran Canatan, Emel Altunsoy",
+      doi: "https://doi.org/10.23750/abm.v96i2.15960",
+      pdfUrl: "#",
+      externalUrl: "#"
+    },
+    {
+      section: "ORIGINAL RESEARCH ARTICLE - JUNIOR RESEARCHERS SECTION",
+      title: "Short term evaluation of right ventricular function using speckle tracking echocardiography before and after trans-catheter device closure of atrial septal defects in children",
+      authors: "Omar Raafat , Ahmed El-Nawawy, Aly Abdel Mohsen, Hani M. Adel",
+      doi: "https://doi.org/10.23750/abm.v96i2.16736",
+      pdfUrl: "#",
+      externalUrl: "#"
+    },
+    {
+      section: "REVIEWS",
+      title: "Aerobic exercise improve HbA1c levels and sensory outcome in diabetic peripheral neuropathy: A systematic review and meta-analysis",
+      authors: "Asyarotul Jannah, Bambang Purwanto, Citrawati Dyah Kencono Wungu, Indah Binti Mohd Amin, Hafizah Sururul Nur Rakhmawati, Ketut Wahyu Adi Saputra",
+      doi: "https://doi.org/10.23750/abm.v96i2.16893",
+      pdfUrl: "#",
+      externalUrl: "#"
+    },
+    {
+      section: "REVIEWS",
+      title: "Fecal elastase test in diagnosing exocrine pancreatic insufficiency: The Web of Science and Scopus bibliometric analysis (1984–2024)",
+      authors: "Yerlan Bazargaliyev, Mengtay Makashova, Khatimya Kudabayeva, Raikul Kosmuratova, Kairat Kurmangaliyev",
+      doi: "https://doi.org/10.23750/abm.v96i2.16882",
+      pdfUrl: "#",
+      externalUrl: "#"
+    },
+    {
+      section: "REVIEWS",
+      title: "Diagnostic accuracy of urinary PlGF levels for preeclampsia in pregnancy: Systematic review and meta-analysis of case-control studies",
+      authors: "Rashida Bliyeva, Andrey Gaiday, Saule Bermagambetova, Svetlana Sachanova, Bibigul Karimsakova, Akylbek Tussupkaliyev",
+      doi: "https://doi.org/10.23750/abm.v96i2.16902",
+      pdfUrl: "#",
+      externalUrl: "#"
+    },
+    {
+      section: "REVIEWS",
+      title: "Anterior segment configuration and retinal nerve fiber layer analysis post pediatric cataract surgery: A systematic review",
+      authors: "Aulia Giffarinnisa, Marlyanti Nur Rahmah, Ratih Natasha Maharani, Noro Waspodo",
+      doi: "https://doi.org/10.23750/abm.v96i2.16905",
+      pdfUrl: "#",
+      externalUrl: "#"
+    },
+    {
+      section: "REVIEWS",
+      title: "Diagnostic applications of artificial intelligence in chronic rhinosinusitis: A systematic review",
+      authors: "Antonella Loperfido, Rosa Maria Minniti, Eugenia Maiorano, Carlo Cavaliere, Federico Sireci, Stefano Taboni, Jacopo Zocchi, Pasquale D'Alessio",
+      doi: "https://doi.org/10.23750/abm.v96i2.16298",
+      pdfUrl: "#",
+      externalUrl: "#"
+    },
+    {
+      section: "REVIEWS",
+      title: "Association between maternal pre-pregnancy BMI and preeclampsia: An updated systematic review and meta-analysis of cohort studies",
+      authors: "Aigul Mussanova, Balzira Bishekova, Vyacheslav Lokshin, Iryna Zhabchenko, Nurzhamal Dzhardemaliyeva, Tattygul Nurbayeva, Guldana Baimussanova",
+      doi: "https://doi.org/10.23750/abm.v96i2.16409",
+      pdfUrl: "#",
+      externalUrl: "#"
+    },
+    {
+      section: "CASE REPORTS",
+      title: "Successful pulmonary arteriovenous malformation closure using MFO in child",
+      authors: "Shirley Ferlina Lasmono, Mahrus A. Rachman, I Ketut Alit Utamayasa, Taufiq Hidayat",
+      doi: "https://doi.org/10.23750/abm.v96i2.16652",
+      pdfUrl: "#",
+      externalUrl: "#"
+    },
+    {
+      section: "ORIGINAL RESEARCH ARTICLE - HEALTH PROFESSIONS",
+      title: "Nursing education in Albania and global trends: Systematic review of clinical competence and health literacy",
+      authors: "Alketa Dervishi, Alma Imami, Valbona Bezhani, Etleva Kika, Dhurata Ivziku, Ippolito Notarnicola, Flora Zyberaj",
+      doi: "https://doi.org/10.23750/abm.v96i2.16733",
+      pdfUrl: "#",
+      externalUrl: "#"
+    },
+    {
+      section: "ORIGINAL RESEARCH ARTICLE - HEALTH PROFESSIONS",
+      title: "Cultivating collaboration: A scoping review of interprofessional learning readiness among medical and other healthcare students",
+      authors: "Thales Guardia de Barros, João Daniel De Souza Menezes, Matheus Querino da Silva , Emerson Roberto dos Santos , Raquel Sudária da Cruz Marques e Silva , Jessica Rodrigues Roma Uyemura , Isabela Amaral de Almeida Bistafa, Marcos Sanches Rodrigues, Thalissa Catricala, Carlos Dario da Silva Costa , Gustavo Schiavinato, Flávia Cristina Custódio, Janaína Aparecida de Sales Floriano, Stela Regina Pedroso Vilela Torres de Carvalho , Pedro Belchior da Silveira Junior, Gabriela Gouvea Silva, Josimerci Ittavo Lamana Faria, Vânia Maria Sabadoto Brienze, Júlio César André, Patrícia da Silva Fucuta",
+      doi: "https://doi.org/10.23750/abm.v96i2.16813",
+      pdfUrl: "#",
+      externalUrl: "#"
+    },
+    {
+      section: "ORIGINAL RESEARCH ARTICLE - HEALTH PROFESSIONS",
+      title: "Knowledge gaps and predictors of early urinary tract infections detection by nurses in the aged population",
+      authors: "Aline Garbo Marino, João Daniel de Souza Menezes, Matheus Querino da Silva, Daniele Nunes Longhi Aleixo, Emerson Roberto dos Santos, Renato Mendonça Ribeiro, Maria Claudia Parro, Alba Regina de Abreu Lima, Heloisa Cristina Caldas, Vania Maria Sabadoto Brienze, Júlio César André, Rita de Cássia Helu Mendonça Ribeiro",
+      doi: "https://doi.org/10.23750/abm.v96i2.16152",
+      pdfUrl: "#",
+      externalUrl: "#"
+    },
+    {
+      section: "ORIGINAL RESEARCH ARTICLE - HEALTH PROFESSIONS",
+      title: "Long COVID in Brazilian healthcare workers: Case-control study on physical and mental health outcomes in northeastern Brazil",
+      authors: "Danielly Alves Mendes Barbosa, Ewerton Henrique da Conceição, Maria Renata da Silva Santos, Caio Souto Maior, Isis Lins Didier, Alice Valença Araujo, Ana Lisa do Vale Gomes",
+      doi: "https://doi.org/10.23750/abm.v96i2.16204",
+      pdfUrl: "#",
+      externalUrl: "#"
+    },
+    {
+      section: "ORIGINAL RESEARCH ARTICLE - HEALTH PROFESSIONS",
+      title: "Shift work and health behaviors: Cross-sectional analysis of sleep quality, physical activity, and dietary patterns",
+      authors: "Elham H. Othman, Mohammad R. AlOsta, Basema Nofal, Arwa Masadeh, Muhammad Darawad, Mohammad Abu Sabra, Asma Alshareef",
+      doi: "https://doi.org/10.23750/abm.v96i2.16438",
+      pdfUrl: "#",
+      externalUrl: "#"
+    },
+    {
+      section: "ORIGINAL RESEARCH ARTICLE - HEALTH PROFESSIONS",
+      title: "Attitudes of psychiatric nurses toward restraint interventions in Italian mental health care: Implications for clinical practice",
+      authors: "Elsa Vitale, Roberto Lupo, Martina Farì, Marta Fanton, Alessia Lezzi, Antonino Calabrò, Maurizio Ercolani, Maicol Carvello, Giovanna Artioli, Luana Conte, Giorgio De Nunzio",
+      doi: "https://doi.org/10.23750/abm.v96i2.16443",
+      pdfUrl: "#",
+      externalUrl: "#"
+    },
+    {
+      section: "ORIGINAL RESEARCH ARTICLE - HEALTH PROFESSIONS",
+      title: "Tuberculosis treatment-related adverse events and associated risk factors: Insights from a retrospective cohort in Morocco",
+      authors: "Mohamed Belomaria, Mohamed El Bakkali , Said Bouchefra, Ghizlane Bouazza, Mohamed Rektouti, Mohammed Ouhssine",
+      doi: "https://doi.org/10.23750/abm.v96i2.16457",
+      pdfUrl: "#",
+      externalUrl: "#"
+    },
+    {
+      section: "LETTERS TO THE EDITOR AND CORRESPONDENCE",
+      title: "Mortality from acute myocarditis between 2007 to 2022: Insights from a US nationwide registry",
+      authors: "Camilla Mattiuzzi, Giuseppe Lippi",
+      doi: "https://doi.org/10.23750/abm.v96i2.16656",
+      pdfUrl: "#",
+      externalUrl: "#"
+    },
+    {
+      section: "LETTERS TO THE EDITOR AND CORRESPONDENCE",
+      title: "The expanding role of metformin: From COVID-19 outcomes to healthy aging management?",
+      authors: "Giovanni Cangelosi, Fabio Petrelli",
+      doi: "https://doi.org/10.23750/abm.v96i2.16897",
+      pdfUrl: "#",
+      externalUrl: "#"
+    },
+    {
+      section: "LETTERS TO THE EDITOR AND CORRESPONDENCE",
+      title: "The Blue Tent: a pilot experience of the Order of Malta’s Italian Relief Corps (CISOM) to face the family need of caring for young children during public events.",
+      authors: "Stefano Parmigiani, Ilaria Mazzei, Emilio Lalli, Elena Vaudano Lalli, Antonella Pasquali, Simone Bazurro",
+      doi: "https://doi.org/10.23750/abm.v96i2.16348",
+      pdfUrl: "#",
+      externalUrl: "#"
+    },
+    {
+      section: "LETTERS TO THE EDITOR AND CORRESPONDENCE",
+      title: "The study of causal link in a rare case of workplace injury",
+      authors: "Francesco Massoni, Maria Pia Tacconi, Lidia Ricci, Colomba D'Annibale, Alessandra Zaccheo, Mauro Barucca",
+      doi: "https://doi.org/10.23750/abm.v96i2.16339",
+      pdfUrl: "#",
+      externalUrl: "#"
+    },
+    {
+      section: "LETTERS TO THE EDITOR AND CORRESPONDENCE",
+      title: "Implementing decree of Law 193/2023: Current Italian legislation on the oncological oblivion",
+      authors: "Gianpiero D'Antonio, Ginevra Bolino, Gianpietro Volonnino",
+      doi: "https://doi.org/10.23750/abm.v96i2.16383",
+      pdfUrl: "#",
+      externalUrl: "#"
+    },
+    {
+      section: "FOCUS ON",
+      title: "Two necessary (and doable) amendments to Law No. 40/2004: Withdrawal of consent and access to assisted reproduction for single women",
+      authors: "Simona Zaami, Gianluca Montanari Vergallo, Francesco Circosta, Robert Krysiak",
+      doi: "https://doi.org/10.23750/abm.v96i2.16922",
+      pdfUrl: "#",
+      externalUrl: "#"
+    }
   ]
 };
