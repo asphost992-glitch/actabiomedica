@@ -636,5 +636,231 @@ window.DEFAULT_ISSUE_ARTICLES = {
       pdfUrl: "#",
       externalUrl: "#"
     }
+  ],
+  "vol-95-no-2-2024": [
+    {
+      section: "ORIGINAL RESEARCH ARTICLE",
+      title: "Gallstone pancreatitis vs alcohol-induced pancreatitis: does aetiology affect the extent of pancreatic necrosis?",
+      authors: "Davide Di Mauro, Aris Alexiadis, Ikechukwu Njere, Ola Shams, Alex Reece-Smith, Shahjehan Wajed, Nermin Ahmed Osman, Antonio Manzelli",
+      doi: "https://doi.org/10.23750/abm.v95i2.15416",
+      pdfUrl: "#",
+      externalUrl: "#"
+    },
+    {
+      section: "ORIGINAL RESEARCH ARTICLE",
+      title: "A pilot study on School of Medicine students' perception of ethical issues related to human specimens in anatomical museums",
+      authors: "Rosagemma Ciliberti, Francesca Lantieri, Davide Bagnara, Franco Fais",
+      doi: "https://doi.org/10.23750/abm.v95i2.15801",
+      pdfUrl: "#",
+      externalUrl: "#"
+    },
+    {
+      section: "ORIGINAL RESEARCH ARTICLE",
+      title: "Design and implementation of a VR environment aimed at enhancing the Social Anxiety Disorder’s (SAD) treatment. Evaluation of the sense of presence and immersion. — VRET",
+      authors: "Olimpia Pino, Luca Squadroni, Nunzio Alberto Borghese",
+      doi: "https://doi.org/10.23750/abm.v95i2.15683",
+      pdfUrl: "#",
+      externalUrl: "#"
+    },
+    {
+      section: "ORIGINAL RESEARCH ARTICLE",
+      title: "Analysis of L1 gene sequence variations in high-risk and low-risk Human Papillomavirus (HPV) serotypes among indian women: implications for cervical cancer research",
+      authors: "Ganesh Kumar Sarvesan, Krupakar Parthasarathy, Chirayu Padhiar, Vimala Devi Subramaniam",
+      doi: "https://doi.org/10.23750/abm.v95i2.15405",
+      pdfUrl: "#",
+      externalUrl: "#"
+    },
+    {
+      section: "ORIGINAL RESEARCH ARTICLE",
+      title: "The story line of the studies on airborne contamination in museums and historical libraries related to biodeterioration and health of operators and visitors",
+      authors: "Roberto Albertini, Mostafa Mohieldin Mahgoub Ibrahim, Alessia Coluccia, Maria Eugenia Colucci, Paola Affanni , Roberta Zoni , Licia Veronesi, Giovanna Pasquariello, Cesira Pasquarella",
+      doi: "https://doi.org/10.23750/abm.v95i2.15398",
+      pdfUrl: "#",
+      externalUrl: "#"
+    },
+    {
+      section: "ORIGINAL RESEARCH ARTICLE",
+      title: "A current view on the phenotypic antibiotic resistance of leading pathogens in wounded patients during the war in Ukraine",
+      authors: "Valentyn Kovalchuk, Kristian Riesbeck , Oleksandr Nazarchuk, Mariia Faustova, Dmytro Dmytriiev, Halyna Nazarchuk, Roman Chornopyshchuk, Bohdan Levchenko",
+      doi: "https://doi.org/10.23750/abm.v95i2.15395",
+      pdfUrl: "#",
+      externalUrl: "#"
+    },
+    {
+      section: "ORIGINAL RESEARCH ARTICLE",
+      title: "Prevalence and risk factors of hearing loss and otological symptoms among Sickle Cell Disease patients in Saudi Arabia: a single center experience",
+      authors: "Haila Alabssi, Maiadah Alfares, Noura AL Mulhim, Rabia Latif , Nazish Rafique , Nouf Almulhim, Maram Alismail, Samar Algheryafi , Danah Bokhari, Remah Alzayyat, Amal AlShaikh Sulaiman , Abrar J Alwaheed",
+      doi: "https://doi.org/10.23750/abm.v95i2.15345",
+      pdfUrl: "#",
+      externalUrl: "#"
+    },
+    {
+      section: "ORIGINAL RESEARCH ARTICLE",
+      title: "Obesity’s impact on metabolic syndrome clusters andfatty liver incidence in millennial subjects",
+      authors: "Winnie Pratiwi Achmad, Himawan Sanusi, Andi Muhammad Luthfi Parewangi, Syakib Bakri, Harun Iskandar, Arifin Seweng",
+      doi: "https://doi.org/10.23750/abm.v95i2.15323",
+      pdfUrl: "#",
+      externalUrl: "#"
+    },
+    {
+      section: "ORIGINAL RESEARCH ARTICLE - ORTHOPAEDICS AND SURGERY",
+      title: "Meniscal scaffold implantation in post meniscectomy syndrome results in clinical and radiological outcomes comparable to primary subtotal meniscectomy in patients without post meniscectomy syndrome",
+      authors: "Alessio Maione, Martina Ricci, Sofia Perfetti, Francesco Poggioli, Filippo Calanna, Marco Puce, Eva Usellini, Pietro Simone Randelli, Massimo Berruto",
+      doi: "https://doi.org/10.23750/abm.v95i2.15425",
+      pdfUrl: "#",
+      externalUrl: "#"
+    },
+    {
+      section: "ORIGINAL RESEARCH ARTICLE - HEALTH PROFESSIONS",
+      title: "Navigating the barriers: an in-depth exploration of how personal protective equipment influences the relational dynamics between healthcare workers and patients",
+      authors: "Maria Bertuol, Serena Barello, Giovanna Casella, Federico Dibennardo, Marta Acampora, Angelica Buscella, Jessica Mancini, Elena Bertuzzi, Leopoldo Sarli, Antonio Bonacaro, Giovanna Artioli",
+      doi: "https://doi.org/10.23750/abm.v95i2.15671",
+      pdfUrl: "#",
+      externalUrl: "#"
+    },
+    {
+      section: "ORIGINAL RESEARCH ARTICLE - HEALTH PROFESSIONS",
+      title: "High-Fidelity simulation and its impact on non-technical skills development among healthcare professionals: a systematic review and meta-analysis",
+      authors: "Ida Vangone, Rosario Caruso, Arianna Magon, Carmelo Giamblanco, Gianluca Conte, Irene Baroni, Sara Russo, Silvia Belloni, Cristina Arrigoni",
+      doi: "https://doi.org/10.23750/abm.v95i2.15601",
+      pdfUrl: "#",
+      externalUrl: "#"
+    },
+    {
+      section: "ORIGINAL RESEARCH ARTICLE - HEALTH PROFESSIONS",
+      title: "The quality perceived in Emergency departments between patients and caregivers according to waiting time: a cross sectional multicenter study",
+      authors: "Roberto Lupo, Daniele Marchisio, Francesca Busto, Alessia Lezzi, Simone Zacchino, Teresa Rea, Stefano Botti, Ivan Rubbi, Giovanna Artioli, Ornella De Mitri, Antonino Calabrò, Luana Conte, Maicol Carvello, Maria Chiara Carriero, Elsa Vitale",
+      doi: "https://doi.org/10.23750/abm.v95i2.15595",
+      pdfUrl: "#",
+      externalUrl: "#"
+    },
+    {
+      section: "ORIGINAL RESEARCH ARTICLE - HEALTH PROFESSIONS",
+      title: "Nurse managers’ knowledge and practices related to organizational citizenship behavior: cross–sectional survey — Nurses and Organizational Citizenship Behavior",
+      authors: "Amal Diab Ghanem Atalla, Mohamed A. Zoromba, Samia Mohamed Sobhi Mohamed",
+      doi: "https://doi.org/10.23750/abm.v95i2.15215",
+      pdfUrl: "#",
+      externalUrl: "#"
+    },
+    {
+      section: "ORIGINAL RESEARCH ARTICLE - HEALTH PROFESSIONS",
+      title: "An Italian retrospective multicentric audit on the traceability of Vascular Access Devices procedures",
+      authors: "Maria Rosaria Esposito, Ivan Rubbi, Alice Costa, Gianandrea Pasquinelli, Maria Mongardi",
+      doi: "https://doi.org/10.23750/abm.v95i2.15063",
+      pdfUrl: "#",
+      externalUrl: "#"
+    },
+    {
+      section: "ORIGINAL RESEARCH ARTICLE - PEDIATRICS AND ADOLESCENT MEDICINE",
+      title: "Postnatal growth and weight gain in term and near-term infants with severe neonatal hypoglycemia: A comparison between offspring of diabetic and non-diabetic mothers — Growth of infants who have severe neonatal hypoglycemia",
+      authors: "Ashraf T Soliman, Nada Alaaraj, Vincenzo De Sanctis, Fawzia Alyafei , Noor Hamed, shayma Ahmed, Hamdy Ali, Fatima Alnaimi, Maya Itani, Bassant Okab",
+      doi: "https://doi.org/10.23750/abm.v95i2.15555",
+      pdfUrl: "#",
+      externalUrl: "#"
+    },
+    {
+      section: "ORIGINAL RESEARCH ARTICLE - PEDIATRICS AND ADOLESCENT MEDICINE",
+      title: "Diabetic ketoacidosis awareness among caregivers of type 1 diabetic children attending King Fahd Hospital, Khobar, Saudi Arabia",
+      authors: "Abdullah Yousef , Mohammad Al-qahtani, Lama Alfahhad, Zaineb Alhalal, Luluwh Alhadeeb, Dina Alhatlani",
+      doi: "https://doi.org/10.23750/abm.v95i2.15359",
+      pdfUrl: "#",
+      externalUrl: "#"
+    },
+    {
+      section: "ORIGINAL RESEARCH ARTICLE - PEDIATRICS AND ADOLESCENT MEDICINE",
+      title: "The short-term effects of recombinant human growth hormone on children with growth hormone deficiency and idiopathic short stature: a retrospective study",
+      authors: "Mei Li, Jun Feng, Liqin Chen, Dongmei Huang, Xia Wu, Zhang Zhang, Wenmin Wang",
+      doi: "https://doi.org/10.23750/abm.v95i2.15300",
+      pdfUrl: "#",
+      externalUrl: "#"
+    },
+    {
+      section: "ORIGINAL RESEARCH ARTICLE - HEMOGLOBINOPATHIES",
+      title: "Long-term retrospective study on the conversion rate from prediabetes to diabetes in transfusion dependent thalassemia (TDT) patients: the experience of a single tertiary care Center in Iran — Thalassemia and conversion rate of prediabetes to diabetes",
+      authors: "Forough Saki, Mehran Karimi, Vincenzo De Sanctis, Shahina Daar, Ashraf Soliman, Ploutarchos Tzoulis",
+      doi: "https://doi.org/10.23750/abm.v95i2.15616",
+      pdfUrl: "#",
+      externalUrl: "#"
+    },
+    {
+      section: "MEDICAL HUMANITIES",
+      title: "From the treatment of breast cancer to the treatment of the woman with cancer: history of breast surgery and its prejudices",
+      authors: "Francesca Depaoli, Rosagemma Ciliberti",
+      doi: "https://doi.org/10.23750/abm.v95i2.15765",
+      pdfUrl: "#",
+      externalUrl: "#"
+    },
+    {
+      section: "CASE REPORTS",
+      title: "Imaging of a rare case of an ovarian collision tumor between a giant cystadenoma and a fibroma in a postmenopausal woman",
+      authors: "Federica Masino, Rossella Gifuni, Antony Samy Dayala Sundaram , Akash Rajaram, Giuseppe Guglielmi",
+      doi: "https://doi.org/10.23750/abm.v95i2.14403",
+      pdfUrl: "#",
+      externalUrl: "#"
+    },
+    {
+      section: "LETTERS TO THE EDITOR AND CORRESPONDENCE",
+      title: "Consumption of energy drinks by healthcare workers during the night shifts — Energy drinks and healthcare workers",
+      authors: "Alberto Farinetti, Anna Vittoria Mattioli",
+      doi: "https://doi.org/10.23750/abm.v95i2.15651",
+      pdfUrl: "#",
+      externalUrl: "#"
+    },
+    {
+      section: "DEBATE",
+      title: "Dementia: A crazy enigma",
+      authors: "Domenico Cucinotta",
+      doi: "https://doi.org/10.23750/abm.v95i2.15930",
+      pdfUrl: "#",
+      externalUrl: "#"
+    },
+    {
+      section: "REVIEWS CLINICAL ARTICLES, UPDATES, FOCUS ON",
+      title: "Research trends in the application of artificial intelligence in physical therapy rehabilitation: a bibliometric study — Research trends in artificial intelligence in physical therapy rehabilitation.",
+      authors: "Arun Vijay Subbarayalu, Mohamed Idhris, Sivasankar Prabaharan, Ajayan Kamalasanan, Spurgeon Anandraj Samuel, Muhil Sakthivel, Abdurahiman Pattukuthu, Anand Pandiyarajan, Mohammed Barkath Ali, Vinosh Kumar Purushothaman, Palanivel Rubavathi Marimuthu",
+      doi: "https://doi.org/10.23750/abm.v95i2.15710",
+      pdfUrl: "#",
+      externalUrl: "#"
+    },
+    {
+      section: "REVIEWS CLINICAL ARTICLES, UPDATES, FOCUS ON",
+      title: "Early fluoride intake and Molar Incisor Hypomineralisation (MIH) defects: a systematic review and dose-response meta-analysis",
+      authors: "Federica Veneri, Tommaso Filippini, Marta Cecchini, Marco Vinceti, Ugo Consolo, Luigi Generali",
+      doi: "https://doi.org/10.23750/abm.v95i2.15477",
+      pdfUrl: "#",
+      externalUrl: "#"
+    },
+    {
+      section: "REVIEWS CLINICAL ARTICLES, UPDATES, FOCUS ON",
+      title: "Hyponatraemia and head injury: just a coincidence or a case of cerebral salt wasting syndrome?",
+      authors: "Chiara Sciacovelli, Andrea Vercelli, Tommaso Sonnessa, Valentina Tinelli, Elvira Varrato, Erika Poggiali",
+      doi: "https://doi.org/10.23750/abm.v95i2.15308",
+      pdfUrl: "#",
+      externalUrl: "#"
+    },
+    {
+      section: "REVIEWS CLINICAL ARTICLES, UPDATES, FOCUS ON",
+      title: "Effect of melatonin supplementation on tinnitus: systematic literature review and meta-analysis — Melatonin and Tinnitus",
+      authors: "Riccardo Nocini, Brandon Micheal Henry, Giuseppe Lippi, Camilla Mattiuzzi",
+      doi: "https://doi.org/10.23750/abm.v95i2.15021",
+      pdfUrl: "#",
+      externalUrl: "#"
+    },
+    {
+      section: "REVIEWS CLINICAL ARTICLES, UPDATES, FOCUS ON",
+      title: "Hereditary kidney diseases: New perspectives through next-generation sequencing analysis",
+      authors: "Rossella Gaudino, Chiara Tosolini, Sara Picassi, Luca Pecoraro, Olivia Chapin Arnone, Marco Zaffanello, Paolo Cavarzere, Giorgio Piacentini, Milena Brugnara",
+      doi: "https://doi.org/10.23750/abm.v95i2.14907",
+      pdfUrl: "#",
+      externalUrl: "#"
+    },
+    {
+      section: "REVIEWS CLINICAL ARTICLES, UPDATES, FOCUS ON",
+      title: "Covid-19 pandemic: an unconventional social media. A way to solve unresolved health issues?",
+      authors: "Emanuele Armocida, Mariano Martini, Ovidio Bussolati, Omar Simonetti",
+      doi: "https://doi.org/10.23750/abm.v95i2.14980",
+      pdfUrl: "#",
+      externalUrl: "#"
+    }
   ]
 };
