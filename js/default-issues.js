@@ -224,5 +224,223 @@ window.DEFAULT_ISSUE_ARTICLES = {
       pdfUrl: "#",
       externalUrl: "#"
     }
+  ],
+  "vol-94-no-6-2023": [
+    {
+      section: "ORIGINAL RESEARCH ARTICLE",
+      title: "SARS-CoV-2 infection in meat and poultry workers after the “first wave” (Summer 2020): a cross-sectional study on knowledge, attitudes, practices (KAP) of Italian occupational physicians — SARS-CoV-2 infection in meat and poultry workers",
+      authors: "Matteo Riccò, Antonio Baldassarre, Pietro Ferraro, Pietro Melodia, Manuel Stocchi, Nicola Magnavita",
+      doi: "https://doi.org/10.23750/abm.v94i6.14564",
+      pdfUrl: "#",
+      externalUrl: "#"
+    },
+    {
+      section: "ORIGINAL RESEARCH ARTICLE",
+      title: "Assessment of anosmia/hyposmia in post-COVID-19 patients: a cross-sectional study in an eastern province of Saudi Arabia",
+      authors: "Reem Mohamed, Reem Alsuhibani, Heba Almasaoud , Shahad Alsubhi, Lama Alabdulazeem , Nora Alzahrani , Seham Alsaif, Kholoud Al Ghamdi, Lubna Al-Asoom",
+      doi: "https://doi.org/10.23750/abm.v94i6.15130",
+      pdfUrl: "#",
+      externalUrl: "#"
+    },
+    {
+      section: "ORIGINAL RESEARCH ARTICLE",
+      title: "Factors influencing final rendering in areola tattoo reconstruction: a statistical analysis",
+      authors: "Irene Laura Lusetti, Caterina Marra, Lucrezia Pacchioni, Giorgio De Santis",
+      doi: "https://doi.org/10.23750/abm.v94i6.15003",
+      pdfUrl: "#",
+      externalUrl: "#"
+    },
+    {
+      section: "ORIGINAL RESEARCH ARTICLE",
+      title: "Frontal site surgery for chronic migraine therapy",
+      authors: "Giorgio Raposio, Andrea Antonini, Alessandro Gualdi, Edoardo Raposio",
+      doi: "https://doi.org/10.23750/abm.v94i6.14777",
+      pdfUrl: "#",
+      externalUrl: "#"
+    },
+    {
+      section: "ORIGINAL RESEARCH ARTICLE",
+      title: "Association between severity of sepsis and thyroid function profile",
+      authors: "Vindy Nugraha Siampa, Satriawan Abadi, Andi Makbul Aman, Syakib Bakri, Risna Halim, Andi Alfian Zainuddin",
+      doi: "https://doi.org/10.23750/abm.v94i6.15076",
+      pdfUrl: "#",
+      externalUrl: "#"
+    },
+    {
+      section: "ORIGINAL RESEARCH ARTICLE",
+      title: "Predictors of neuropathic dysesthetic pain occurrence and chronification in multiple sclerosis (2-year prospective study)",
+      authors: "Mykhaylo Delva, Kateryna Skoryk, Iryna Delva",
+      doi: "https://doi.org/10.23750/abm.v94i6.14609",
+      pdfUrl: "#",
+      externalUrl: "#"
+    },
+    {
+      section: "ORIGINAL RESEARCH ARTICLE - HEMOGLOBINOPATHIES",
+      title: "A prospective guide for clinical implementation of selected OGTT- derived surrogate indices for the evaluation of β- cell function and insulin sensitivity in patients with transfusion-dependent β- thalassaemia — β-thalassemia and OGTT surrogate indices",
+      authors: "Vincenzo De Sanctis, Ashraf T Soliman, Shahina Daar, Ploutarchos Tzoulis, Mehran Karimi, Forough Saki, Salvatore Di Maio, Christos Kattamis",
+      doi: "https://doi.org/10.23750/abm.v94i6.15329",
+      pdfUrl: "#",
+      externalUrl: "#"
+    },
+    {
+      section: "ORIGINAL RESEARCH ARTICLE - HEMOGLOBINOPATHIES",
+      title: "A retrospective study of glucose homeostasis, insulin secretion, sensitivity/resistance in non- transfusion-dependent β-thalassemia patients (NTD- β Thal): reduced β-cell secretion rather than insulin resistance seems to be the dominant defect for glucose dysregulation (GD)",
+      authors: "Vincenzo De Sanctis, Shahina Daar, Ashraf Soliman, Ploutarchos Tzoulis, Mohamed Yassin, Christos Kattamis",
+      doi: "https://doi.org/10.23750/abm.v94i6.15001",
+      pdfUrl: "#",
+      externalUrl: "#"
+    },
+    {
+      section: "ORIGINAL RESEARCH ARTICLE - PEDIATRICS AND ADOLESCENT MEDICINE",
+      title: "Endocrine and metabolic disorders in adolescent and adult patients born small for gestational age — Long term disorders in patients born SGA",
+      authors: "Valentina Talarico, Angela Nicoletti, Giuseppe Raiola",
+      doi: "https://doi.org/10.23750/abm.v94i6.15428",
+      pdfUrl: "#",
+      externalUrl: "#"
+    },
+    {
+      section: "ORIGINAL RESEARCH ARTICLE - PEDIATRICS AND ADOLESCENT MEDICINE",
+      title: "Long-term health consequences of central precocious/early puberty (CPP) and treatment with Gn-RH analogue: a short update — Long term consequences of precocious puberty",
+      authors: "Ashraf T Soliman, Nada Alaaraj, Vincenzo De Sanctis, Noor Hamed, Fawzia Alyafei , Shayma Ahmed",
+      doi: "https://doi.org/10.23750/abm.v94i6.15316",
+      pdfUrl: "#",
+      externalUrl: "#"
+    },
+    {
+      section: "ORIGINAL RESEARCH ARTICLE - PEDIATRICS AND ADOLESCENT MEDICINE",
+      title: "Long-term outcomes and immune profiling in children with multisystem inflammatory syndrome (MIS-C)",
+      authors: "Indira Jaxybayeva, Riza Boranbayeva, Minira Bulegenova, Nataliya Urazalieva, Valentin Gerein, Lyazat Manzhuova",
+      doi: "https://doi.org/10.23750/abm.v94i6.14788",
+      pdfUrl: "#",
+      externalUrl: "#"
+    },
+    {
+      section: "ORIGINAL RESEARCH ARTICLE - PEDIATRICS AND ADOLESCENT MEDICINE",
+      title: "The impact of pediatric congenital heart disease on primary teeth structure: a histological study — Congenital heart disease effect on Teeth.",
+      authors: "Huda Raad, Omed Shihab",
+      doi: "https://doi.org/10.23750/abm.v94i6.14567",
+      pdfUrl: "#",
+      externalUrl: "#"
+    },
+    {
+      section: "ORIGINAL RESEARCH ARTICLE - HEALTH PROFESSIONS",
+      title: "Strategies implemented by informal caregivers to facilitate self-care in patients with chronic obstructive pulmonary disease (COPD): a scoping review protocol",
+      authors: "Giovanna Casella, Beatrice Salemi, Cosimo Franco, Marta Acampora, Serena Barello, Massimo Guasconi",
+      doi: "https://doi.org/10.23750/abm.v94i6.15162",
+      pdfUrl: "#",
+      externalUrl: "#"
+    },
+    {
+      section: "ORIGINAL RESEARCH ARTICLE - HEALTH PROFESSIONS",
+      title: "Uncovering doctors’ perceived barriers and facilitators of antibiotic prescribing behaviours: a qualitative study using the theoretical domains framework",
+      authors: "Marta Acampora, Massimo Guasconi, Chiara Schiroli, Cristina Coschignano, Nicole Cassinari, Rosalba Cipolla, Giovanna Artioli, Antonio Bonacaro, Leopoldo Sarli, Serena Barello",
+      doi: "https://doi.org/10.23750/abm.v94i6.15232",
+      pdfUrl: "#",
+      externalUrl: "#"
+    },
+    {
+      section: "ORIGINAL RESEARCH ARTICLE - HEALTH PROFESSIONS",
+      title: "Nursing students' evaluation of clinical learning environment and supervision models before and during the COVID-19 pandemic: a comparative study",
+      authors: "Paola Ferri, Serena Stifani, Elena Morotti, Sara Alberti, Valeria Vannini, Rosaria Di Lorenzo, Sergio Rovesti, Alvisa Palese",
+      doi: "https://doi.org/10.23750/abm.v94i6.14750",
+      pdfUrl: "#",
+      externalUrl: "#"
+    },
+    {
+      section: "ORIGINAL RESEARCH ARTICLE - HEALTH PROFESSIONS",
+      title: "The role of the nursing coordinator and the leadership style in the Italian healthcare organizations",
+      authors: "Roberto Lupo, Alessia Lezzi, Luana Conte, Natascia Ingrosso, Giovanna Artioli, Stefano Botti, Cosimo Leone, Ivan Rubbi, Maicol Carvello, Antonino Calabrò, Elsa Vitale",
+      doi: "https://doi.org/10.23750/abm.v94i6.15206",
+      pdfUrl: "#",
+      externalUrl: "#"
+    },
+    {
+      section: "CASE REPORTS",
+      title: "IgA Vasculitis following AstraZeneca/Oxford COVID-19, case report",
+      authors: "Nasser Alzoabi , Jamal Alqahtani, Bader Algamdi, Nada Alghamdi, Ayesha Ahmad, Gaeda Alkaltham, Tala Beidas , Omar Alakloby",
+      doi: "https://doi.org/10.23750/abm.v94i6.12959",
+      pdfUrl: "#",
+      externalUrl: "#"
+    },
+    {
+      section: "CASE REPORTS",
+      title: "Pulmonary nodules and primary Sjögren syndrome: a case report",
+      authors: "Sofia Rigoni, Anna Lanati, Francesco Cirimele, Alfredo Antonio Chetta",
+      doi: "https://doi.org/10.23750/abm.v94i6.15184",
+      pdfUrl: "#",
+      externalUrl: "#"
+    },
+    {
+      section: "CASE REPORTS",
+      title: "Diagnostic imaging of a rare case of incidental adrenal ganglioneuroma",
+      authors: "Gianmichele Muscatella, Alessio Sciacqua, Laura Eusebi, Domenico Mannatrizio, Roberta Mazzucchelli, Giuseppe Guglielmi",
+      doi: "https://doi.org/10.23750/abm.v94i6.14869",
+      pdfUrl: "#",
+      externalUrl: "#"
+    },
+    {
+      section: "CASE REPORTS",
+      title: "Anti-recoverin antibodies in a cerebellar syndrome without retinal involvement",
+      authors: "Matteo Minetti, Giulia Balella, Lucia Zinno",
+      doi: "https://doi.org/10.23750/abm.v94i6.15234",
+      pdfUrl: "#",
+      externalUrl: "#"
+    },
+    {
+      section: "CASE REPORTS",
+      title: "Concomitant hypokalemia and hypocalcemia: a very rare but life-threating combination of reversible causes of cardiac arrest - an unusual first manifestation of coeliac disease — coeliac disease-induced cardiac arrest",
+      authors: "Ivan Silvestri, Giulia Merigo, Claudia Bonetti, Maria B. Guerra, Serena Pignatelli, Giuseppe Stirparo, Giuseppe Ristagno",
+      doi: "https://doi.org/10.23750/abm.v94i6.15014",
+      pdfUrl: "#",
+      externalUrl: "#"
+    },
+    {
+      section: "CASE REPORTS",
+      title: "Acute paraplegia in a patient with eosinophilic granulomatosis and polyangiitis with 20 years of evolution: case report",
+      authors: "Mariana Guerra, Daniela Marado , Jorge Fortuna",
+      doi: "https://doi.org/10.23750/abm.v95i1.14209",
+      pdfUrl: "#",
+      externalUrl: "#"
+    },
+    {
+      section: "LETTERS TO THE EDITOR AND CORRESPONDENCE",
+      title: "The impact of ACLS training in theoretical knowledge",
+      authors: "Giuseppe Stirparo, Luca Gambolò, Lorenzo Bellini, Leopoldo Sarli, Carlo Signorelli, Giuseppe Ristagno",
+      doi: "https://doi.org/10.23750/abm.v94i6.14905",
+      pdfUrl: "#",
+      externalUrl: "#"
+    },
+    {
+      section: "LETTERS TO THE EDITOR AND CORRESPONDENCE",
+      title: "Antibiotic treatment for streptococcal pharyngitis: time for a new approach?",
+      authors: "Lorenzo Di Sarno, Antonietta Curatola, Valeria Pansini, Anya Caroselli, Antonio Gatto, Antonio Chiaretti",
+      doi: "https://doi.org/10.23750/abm.v94i6.14928",
+      pdfUrl: "#",
+      externalUrl: "#"
+    },
+    {
+      section: "LETTERS TO THE EDITOR AND CORRESPONDENCE",
+      title: "Dyspepsia in the middle ages: a reference in Giovanni Boccaccio’s Decameron (14th century AD)?",
+      authors: "Francesco Maria Galassi, Giovanni Spani, Michael Papio, Fabrizio Toscano, Marco Artico, Elena Varotto",
+      doi: "https://doi.org/10.23750/abm.v94i6.15137",
+      pdfUrl: "#",
+      externalUrl: "#"
+    },
+    {
+      section: "LETTERS TO THE EDITOR AND CORRESPONDENCE",
+      title: "Not only enuresis: do not disregard organic disorders",
+      authors: "Pietro Ferrara, Giovanna Magli, Elena Malavolta, Emidio Procaccini, Luca Massimi, Antonio Gatto",
+      doi: "https://doi.org/10.23750/abm.v94i6.14931",
+      pdfUrl: "#",
+      externalUrl: "#"
+    },
+    {
+      section: "REVIEWS CLINICAL ARTICLES, UPDATES, FOCUS ON",
+      title: "Outcome of simultaneous bi-unicompartmental knee arthroplasty: a systematic review",
+      authors: "Ibrahim Akkawi, Maurizio Draghetti, Hassan Zmerly",
+      doi: "https://doi.org/10.23750/abm.v94i6.15006",
+      pdfUrl: "#",
+      externalUrl: "#"
+    }
   ]
 };
