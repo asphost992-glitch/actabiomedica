@@ -2152,5 +2152,231 @@ window.DEFAULT_ISSUE_ARTICLES = {
       pdfUrl: "#",
       externalUrl: "#"
     }
+  ],
+  "vol-95-no-4-2024": [
+    {
+      section: "ORIGINAL RESEARCH ARTICLE",
+      title: "Correlation between carcinoembryonic antigen, cancer antigen 15-3, and neutrophil–lymphocyte ratio on metastasis and progression-free survival of breast cancer",
+      authors: "Muhammad Alim Al Fath Rianse, Salman Ardi Syamsu, John Pieter Jr , Prihantono Prihantono , Firdaus Hamid, Rina Masadah, Muhammad Faruk",
+      doi: "https://doi.org/10.23750/abm.v95i4.15720",
+      pdfUrl: "#"
+      ,externalUrl: "#"
+    },
+    {
+      section: "ORIGINAL RESEARCH ARTICLE",
+      title: "Relationship between neutrophil albumin ratio and SOFA score in sepsis patients at Wahidin Sudirohusodo Hospital",
+      authors: "Aulia Istiqamah Sofyan, Risna Halim , Suriani Alimuddin, Syakib Bakri, Sudirman Katu, Andi Alfian Zainuddin",
+      doi: "https://doi.org/10.23750/abm.v95i4.16055",
+      pdfUrl: "#"
+      ,externalUrl: "#"
+    },
+    {
+      section: "ORIGINAL RESEARCH ARTICLE",
+      title: "Attitudes and behaviors of household food waste among university students in Milan, Italy: the UniFoodWaste study protocol",
+      authors: "Alessandro Catalini, Lorenzo Stacchini, Daniele Nucci, Chiara Passeri, Nicoletta Romano, Roberta Ferranti, Gaia Bonassi, Vincenza Gianfredi",
+      doi: "https://doi.org/10.23750/abm.v95i4.15940",
+      pdfUrl: "#"
+      ,externalUrl: "#"
+    },
+    {
+      section: "ORIGINAL RESEARCH ARTICLE",
+      title: "Minimally Invasive Thyroidectomy and Intraoperative Neuromonitoring (IONM): is MIVAT the better surgical option?",
+      authors: "Elena Bonati, Tommaso Loderer, Lorenzo Viani, Valentina Donato, Flavia De Gennaro, Paolo Del Rio",
+      doi: "https://doi.org/10.23750/abm.v95i4.14711",
+      pdfUrl: "#"
+      ,externalUrl: "#"
+    },
+    {
+      section: "ORIGINAL RESEARCH ARTICLE",
+      title: "Efficacy and Safety of Coblation-Assisted Endoscopic Surgery in the Management of Sinonasal Inverted Papilloma: A Retrospective Study",
+      authors: "Goran Latif Omer, Giulia Marzocchella, Rekawt Hama Rashid Kareem, Beatrice Francavilla, Riccardo Maurizi, Gianluca Velletrani, Othman Hussein Ahmed, Avar Fuad Ahmed, Sahand Soran Ali, Aland Salih Abdullah, Mohammed Ibrahim Mohialdeen Gubari, Stefano Di Girolamo",
+      doi: "https://doi.org/10.23750/abm.95i4.15677",
+      pdfUrl: "#"
+      ,externalUrl: "#"
+    },
+    {
+      section: "ORIGINAL RESEARCH ARTICLE",
+      title: "L-cysteine and zinc L-carnosine in the therapy of chronic atrophic gastritis: clinical efficacy and tolerability",
+      authors: "Maria Piera Panozzo, Stefano Rossi, Marilisa Franceschi, Alessandra Violi, Antonio Ferronato, Kryssia Isabel Rodriguez Castro, Lorenzo Brozzi, Lorella Franzoni, Francesco Di Mario, Pellegrino Crafa",
+      doi: "https://doi.org/10.23750/abm.v95i4.15672",
+      pdfUrl: "#"
+      ,externalUrl: "#"
+    },
+    {
+      section: "ORIGINAL RESEARCH ARTICLE",
+      title: "Diagnosis of tuberculosis in pleural effusion of lung tumor patients using adenosine deaminase test",
+      authors: "Muh. Dinul Fazmar, Muh. Ilyas, Agus Sudarso, Syakib Bakri, Suriani Alimuddin, Andi Alfian Zainuddin",
+      doi: "https://doi.org/10.23750/abm.v95i4.15635",
+      pdfUrl: "#"
+      ,externalUrl: "#"
+    },
+    {
+      section: "ORIGINAL RESEARCH ARTICLE",
+      title: "Napsin a expression across subtypes of thyroid carcinoma: an immunohistochemical diagnostic encounter with prognostic correlates",
+      authors: "Heba Sheta, Maha M. Fawzy, Amal Abd El hafez, Amr Hossam, Sherihan I. Gouda, Ahmad Darwish, Doaa Sh. Alemam, Reham Alghandour, Doaa H. Sakr",
+      doi: "https://doi.org/10.23750/abm.v95i4.15474",
+      pdfUrl: "#"
+      ,externalUrl: "#"
+    },
+    {
+      section: "ORIGINAL RESEARCH ARTICLE",
+      title: "How socioprofessional factors effect serious suicide attempts: a case–control study",
+      authors: "Stephane Saillant, José Paz, Philippe Golay, Louise Ostertag, Alessandra Costanza, Bénédicte Van der Vaeren, Yves Dorogi, Irina Guseva Canu, Laurent Michaud",
+      doi: "https://doi.org/10.23750/abm.v95i4.15309",
+      pdfUrl: "#"
+      ,externalUrl: "#"
+    },
+    {
+      section: "ORIGINAL RESEARCH ARTICLE",
+      title: "Molecular identification of resistant genes in methicillin resistant Staphylococcus aureus among cardiac patients",
+      authors: "Sherdil Khan , Kashif Bashir, Zafar Abbass Shah, Ajaz Ahmad, Faiz ul Amin, Salima Haqqani, Amin Ullah",
+      doi: "https://doi.org/10.23750/abm.v95i4.15128",
+      pdfUrl: "#"
+      ,externalUrl: "#"
+    },
+    {
+      section: "ORIGINAL RESEARCH ARTICLE - ORTHOPAEDICS AND SURGERY",
+      title: "The use of dual mobility cups in primary total hip arthroplasty: a bicentric, retrospective study of 196 implants",
+      authors: "Corrado Ciatti, Pietro Maniscalco, Gianfilippo Caggiari, Ramon Vallenilla Fernandez, Carlos Eduardo Marquez, Shamira Mohtar, Ruben Jaen, Andres Mauricio Monasterios, Edoardo Bori, Fabrizio Quattrini",
+      doi: "https://doi.org/10.23750/abm.v95i4.15541",
+      pdfUrl: "#"
+      ,externalUrl: "#"
+    },
+    {
+      section: "ORIGINAL RESEARCH ARTICLE - HEALTH PROFESSIONS",
+      title: "Online health information and pediatric treatment decisions: a study of generation Y parents",
+      authors: "Danilo Marçal Vieira , João Marcelo Rondina, Luana Ribeiro Altrão Iorino, Emerson Roberto dos Santos , João Daniel De Souza Menezes, Doroteia Rossi da Silva Souza, Heloísa Cristina Caldas, Alba Regina de Abreu Lima, Vânia Maria Sabadoto Brienze , Alexandre Lins Werneck , Patrícia da Silva Fucuta , Júlio César André",
+      doi: "https://doi.org/10.23750/abm.v95i4.16024",
+      pdfUrl: "#"
+      ,externalUrl: "#"
+    },
+    {
+      section: "ORIGINAL RESEARCH ARTICLE - HEALTH PROFESSIONS",
+      title: "The empowering leadership style perceptions according to the emotional and work overload perceptions in Italian nurses: a pilot studyilot study",
+      authors: "Elsa Vitale, Rocco Mea, Alessia Lezzi, Stefano Botti, Ivan Rubbi, Luana Conte, Giovanna Artioli, Roberto Lupo",
+      doi: "https://doi.org/10.23750/abm.v95i4.16018",
+      pdfUrl: "#"
+      ,externalUrl: "#"
+    },
+    {
+      section: "ORIGINAL RESEARCH ARTICLE - HEALTH PROFESSIONS",
+      title: "Nurse-led electrical external cardioversion toward patients with atrial fibrillation: a systematic review update protocol",
+      authors: "Dalia Caleffi, Sergio Rovesti, Domenico Cannizzaro, Paola Ferri",
+      doi: "https://doi.org/10.23750/abm.v95i4.16014",
+      pdfUrl: "#"
+      ,externalUrl: "#"
+    },
+    {
+      section: "ORIGINAL RESEARCH ARTICLE - HEALTH PROFESSIONS",
+      title: "Developing an integrated care pathway to connect home-based palliative care and emergency departments: participatory action research on a quality improvement project.",
+      authors: "Lorenzo Rubrigi",
+      doi: "https://doi.org/10.23750/abm.v95i4.15865",
+      pdfUrl: "#"
+      ,externalUrl: "#"
+    },
+    {
+      section: "ORIGINAL RESEARCH ARTICLE - HEALTH PROFESSIONS",
+      title: "Knowledge, attitudes and good practices concerning SARS-CoV-2 infection and vaccines among Italian nursing students: a cross-sectional study",
+      authors: "Massimo Maurici, Ilaria Simonelli , Matteo Roncari, Stefano Ungaro, Rocco Mazzotta, Lavinia Gentile , Valentina Zeffiro, Alessandra Pancaldi, Rosaria Alvaro, Giampiera Bulfone",
+      doi: "https://doi.org/10.23750/abm.v95i4.15392",
+      pdfUrl: "#"
+      ,externalUrl: "#"
+    },
+    {
+      section: "ORIGINAL RESEARCH ARTICLE - PEDIATRICS AND ADOLESCENT MEDICINE",
+      title: "Genetic spectrum and clinical presentation of congenital adrenal hyperplasia in an Egyptian cohort: Insights from Alexandria University Children's Hospital",
+      authors: "Dina Fawzy, Mohamed A Thabet , Ashraf Soliman , Iman Marzouk, Dalia Elneily , Shaymaa Elsayed",
+      doi: "https://doi.org/10.23750/abm.v95i4.16211",
+      pdfUrl: "#"
+      ,externalUrl: "#"
+    },
+    {
+      section: "ORIGINAL RESEARCH ARTICLE - PEDIATRICS AND ADOLESCENT MEDICINE",
+      title: "A study to assess the impact of maternal psycho-emotional health on childhood morbidity: a comparative study of ART and natural conception",
+      authors: "Aiman Iskakova, Lyazat Manzhuova, Gulnara Iskakova, Nazgul Assulkanova, Kulzhamila Nusipzhanova",
+      doi: "https://doi.org/10.23750/abm.v95i4.15922",
+      pdfUrl: "#"
+      ,externalUrl: "#"
+    },
+    {
+      section: "ORIGINAL RESEARCH ARTICLE - PEDIATRICS AND ADOLESCENT MEDICINE",
+      title: "Managing intrafamilial maltreatment in psychiatric clinical care: insights from an Italian adolescent cohort",
+      authors: "Valerio Zaccaria, Elena Arigliani, Arianna Terrinoni, Miriam Aricò, Nedjma Deha, Carla Sogos, Mauro Ferrara, Francesco Pisani, Maria Romani",
+      doi: "https://doi.org/10.23750/abm.v95i4.15615",
+      pdfUrl: "#"
+      ,externalUrl: "#"
+    },
+    {
+      section: "ORIGINAL RESEARCH ARTICLE - HEMOGLOBINOPATHIES",
+      title: "The credibility of intermediate hyperglycemia (IH) at one hour of OGTT in 30 β-thalassemia patients (β-thal) with persistent low iron overload",
+      authors: "Saveria Campisi, Vincenzo De Sanctis, Ashraf Soliman, Shahina Daar, Christos Kattamis",
+      doi: "https://doi.org/10.23750/abm.v95i4.16137",
+      pdfUrl: "#"
+      ,externalUrl: "#"
+    },
+    {
+      section: "FOCUS ON",
+      title: "New knowledge and operative framework of urban health",
+      authors: "Federico Serra, Stefano Capolongo, Alessandro Cosimi, Roberta Crialesi, Lucio Corsaro, Stefano da Empoli, Francesco Dotta, Antonio Gaudosio, Daniele Gianfrilli, Luciano Grasso, Francesca Romana Lenzi, Eleonora Mazzoni, Antonio Nicolucci, Giuseppe Novelli, Fabio Pagliara, Attilio Parisi, Antonella Polimeni, Andrea Rebecchi, Walter Ricciardi, Marco Ronchi, Carlo Signorelli, Roberta Siliquini, Giulia Sormani, Chiara Spinato, Gianluca Vaccaro, Maria Concetta Vaccaro, Andrea Lenzi",
+      doi: "https://doi.org/10.23750/abm.v95i4.16062",
+      pdfUrl: "#"
+      ,externalUrl: "#"
+    },
+    {
+      section: "CASE REPORTS",
+      title: "Ancient schwannoma of the tongue: a case-report and literature review",
+      authors: "Arianna Soncini, Maria Silvia Lazio, Daria Salsi, Chiara Celaschi, Domenico Cuda",
+      doi: "https://doi.org/10.23750/abm.v95i4.14991",
+      pdfUrl: "#"
+      ,externalUrl: "#"
+    },
+    {
+      section: "CASE REPORTS",
+      title: "Hemophagocytic lymphohistiocytosis and pulmonary embolism caused by bacillus Calmette-Guerin intravesical instillation",
+      authors: "Antonio Fabozzi, Gianluca Paciucci, Emma Repaci, Alessandra Iacovelli, Luigi Panza, Ambra Migliarini, Cristina Santoro, Paolo Palange",
+      doi: "https://doi.org/10.23750/abm.v95i4.15527",
+      pdfUrl: "#"
+      ,externalUrl: "#"
+    },
+    {
+      section: "CASE REPORTS",
+      title: "Meckel’s diverticulum perforation into subumbilical median abdominal wall: a case report",
+      authors: "Dario Oricchio, Giulia Russo, Riccardo Angeloni, Benedetto Battaglia, Andrea Sagnotta, Augusto Belardi, Luigi Solinas, Stefano Mancini",
+      doi: "https://doi.org/10.23750/abm.v95i4.15347",
+      pdfUrl: "#"
+      ,externalUrl: "#"
+    },
+    {
+      section: "CASE REPORTS",
+      title: "A massive transrectal herniation of terminal ileal loops as a complication of a recent STARR procedure",
+      authors: "Manuela Montatore, Gianmichele Muscatella, Federica Masino, Rossella Gifuni, Rossella Carpentiere, Andrea Fares Bucci, Giuseppe Guglielmi",
+      doi: "https://doi.org/10.23750/abm.v95i4.15337",
+      pdfUrl: "#"
+      ,externalUrl: "#"
+    },
+    {
+      section: "REVIEWS CLINICAL ARTICLES, UPDATES, FOCUS ON",
+      title: "Comorbidity between ADHD and epilepsy: a narrative review",
+      authors: "Carlotta Spagnoli, Anna Ioppi, Federica Di Santo, Dolores Rollo, Francesco Pisani",
+      doi: "https://doi.org/10.23750/abm.v95i4.16122",
+      pdfUrl: "#"
+      ,externalUrl: "#"
+    },
+    {
+      section: "REVIEWS CLINICAL ARTICLES, UPDATES, FOCUS ON",
+      title: "COVID-19 and upper limb compression neuropathies: a review",
+      authors: "Caterina Marra, Federico De Maria, Martina Boccaletti, Luca Roncati, Roberto Adani",
+      doi: "https://doi.org/10.23750/abm.95i4.15745",
+      pdfUrl: "#"
+      ,externalUrl: "#"
+    },
+    {
+      section: "REVIEWS CLINICAL ARTICLES, UPDATES, FOCUS ON",
+      title: "Integrative concept of pathogenesis and GBINS personalized multidisciplinary approach to clinical management of children with neuropsychiatric syndromes, associated with genetic deficiency of folate cycle",
+      authors: "Dmytro Maltsev",
+      doi: "https://doi.org/10.23750/abm.v95i4.15230",
+      pdfUrl: "#"
+      ,externalUrl: "#"
+    }
   ]
 };
