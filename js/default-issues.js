@@ -1652,5 +1652,247 @@ window.DEFAULT_ISSUE_ARTICLES = {
       pdfUrl: "#",
       externalUrl: "#"
     }
+  ],
+  "vol-97-no-1-2026": [
+    {
+      section: "ORIGINAL RESEARCH ARTICLE",
+      title: "Asthma hospitalization in Vietnamese children: Prevalence and determinants from a pediatric clinic-based study",
+      authors: "Ly Cong Tran, Duy-Truong Khac Le, Chuong Nguyen-Dinh-Nguyen",
+      doi: "https://doi.org/10.23750/abm.2026.17922",
+      pdfUrl: "#",
+      externalUrl: "#"
+    },
+    {
+      section: "ORIGINAL RESEARCH ARTICLE",
+      title: "Synergistic effects of Zoledronic acid and Quercetin in vitro on breast cancer cells migration, proliferation and viability",
+      authors: "Laila Alsawalha, Rania Al-Groom , Majdolen Rammaha , Diya Hasan , Muhannad I. Masadeh, Sara Abaza",
+      doi: "https://doi.org/10.23750/abm.2026.18367",
+      pdfUrl: "#",
+      externalUrl: "#"
+    },
+    {
+      section: "ORIGINAL RESEARCH ARTICLE",
+      title: "Determinants of overall survival in lung cancer in Kazakhstan: a retrospective cohort study using classical survival analysis",
+      authors: "Zeinep Avizova, Ayan Myssayev, Yerbolat Iztleuov, Nadiar Mussin, Amin Tamadon",
+      doi: "https://doi.org/10.23750/abm.2026.18341",
+      pdfUrl: "#",
+      externalUrl: "#"
+    },
+    {
+      section: "ORIGINAL RESEARCH ARTICLE",
+      title: "Human Papillomavirus infection in pregnancy: Clinical and perinatal outcomes in a regional cohort and modern approaches to management",
+      authors: "Lala Musayeva, Elmira Aliyeva, Sevinj İsmayilova, Saadet Safarova, Sevda Guliyeva",
+      doi: "https://doi.org/10.23750/abm.2026.18185",
+      pdfUrl: "#",
+      externalUrl: "#"
+    },
+    {
+      section: "ORIGINAL RESEARCH ARTICLE",
+      title: "The correlation between ejection fraction values and blood urea nitrogen levels and blood urea nitrogen/creatinine ratios in heart failure",
+      authors: "Daniel Francis Jaury, Idar Mappangara, Haerani Rasyid, Syakib Bakri, Andi Makbul Aman, Andi Alfian Zainuddin",
+      doi: "https://doi.org/10.23750/abm.2026.18138",
+      pdfUrl: "#",
+      externalUrl: "#"
+    },
+    {
+      section: "ORIGINAL RESEARCH ARTICLE",
+      title: "Features of the skin microbiome in patients with chronic eczema during relapse",
+      authors: "Andrii Dashchuk, Maryna Mishyna, Andrii Dashchuk, Yevheniia Dobrzhanska, Alessandra Marchese, Roberta Pisi, Olha Bondarenko, Marina Aiello, Alfredo Chetta",
+      doi: "https://doi.org/10.23750/abm.2026.18050",
+      pdfUrl: "#",
+      externalUrl: "#"
+    },
+    {
+      section: "ORIGINAL RESEARCH ARTICLE",
+      title: "The effect of superoxide dismutase on protein exchange indicators in peritoneal exudate in the terminal phase of peritonitis",
+      authors: "Rana Karimova, Shahzada Polukhova, Gulnara Gasimova , Elnura Musayeva , Leyla Baghirova, Afag Rustamova, Zenfira Bakhshiyeva, Aziza Rustam-Zada, Afag Kazimova , Azada Rustam-Zada, Huseyn Abiyev",
+      doi: "https://doi.org/10.23750/abm.2026.18026",
+      pdfUrl: "#",
+      externalUrl: "#"
+    },
+    {
+      section: "ORIGINAL RESEARCH ARTICLE",
+      title: "Association between placental growth factor levels and maternal hypothyroidism at 11–13 weeks of gestation: A hospital-based cross-sectional study (single center) in Vietnam",
+      authors: "Le Thi Mai Dung, Nguyen Thy Khue, Phan Thi Hang, Pham Nguyen Huu Phuc, Lam Vinh Nien",
+      doi: "https://doi.org/10.23750/abm.2026.18000",
+      pdfUrl: "#",
+      externalUrl: "#"
+    },
+    {
+      section: "ORIGINAL RESEARCH ARTICLE",
+      title: "Gaucher Disease: Clinical phenotypes and GBA1 variants spectrum in Kazakhstani patients",
+      authors: "Aliya Amangeldiyeva, Riza Boranbayeva, Gulnara Abdilova, Indira Jaxybayeva, Dilorom Akhmedova",
+      doi: "https://doi.org/10.23750/abm.2026.17731",
+      pdfUrl: "#",
+      externalUrl: "#"
+    },
+    {
+      section: "ORIGINAL RESEARCH ARTICLE",
+      title: "Impact of a multidisciplinary approach in clinical research on cardiovascular prognosis and patients' quality of life",
+      authors: "Daniela Pais, Tiago Amado, Pedro Monteiro, Paulo Ferreira",
+      doi: "https://doi.org/10.23750/abm.2026.17320",
+      pdfUrl: "#",
+      externalUrl: "#"
+    },
+    {
+      section: "ORIGINAL RESEARCH ARTICLE - HEALTH PROFESSIONS",
+      title: "Concept analysis of nursing leadership: An evolutionary perspective",
+      authors: "Eriola Grosha, Alessandro Stievano, Blerina Duka, Sara Carrodano, Giovanni Gioiello, Gennaro Rocco, Ippolito Notarnicola",
+      doi: "https://doi.org/10.23750/abm.2026.17904",
+      pdfUrl: "#",
+      externalUrl: "#"
+    },
+    {
+      section: "ORIGINAL RESEARCH ARTICLE - HEALTH PROFESSIONS",
+      title: "Lifestyle and cardiovascular risk in asymptomatic individuals in the Kenitra region, Morocco",
+      authors: "Safouane El Ghouddany, Mohamed Lahmam, Rachid Hmimou, Sanae Boumaghzel, Khalid Yamni, Lotfi Zeghari, Btissam Lachhab, Driss Fnesh, Mohammed Ouhssine",
+      doi: "https://doi.org/10.23750/abm.2026.17849",
+      pdfUrl: "#",
+      externalUrl: "#"
+    },
+    {
+      section: "ORIGINAL RESEARCH ARTICLE - HEALTH PROFESSIONS",
+      title: "Fear, anxiety and stress in midwifery students: An integrative review of the literature",
+      authors: "Serena Neri, Francesca Frati, Giuseppe Marletta, Margaret Smith, Sofia Colaceci",
+      doi: "https://doi.org/10.23750/abm.2026.17623",
+      pdfUrl: "#",
+      externalUrl: "#"
+    },
+    {
+      section: "ORIGINAL RESEARCH ARTICLE - HEALTH PROFESSIONS",
+      title: "Investigating body composition and body mass index using oral hypoglycemic agents and insulin therapy in type 2 diabetes mellitus",
+      authors: "Cut Husna, Darmawati Darmawati, Sarah Firdausa, Ahyana Ahyana, Irfanita Nurhidayah",
+      doi: "https://doi.org/10.23750/abm.2026.17217",
+      pdfUrl: "#",
+      externalUrl: "#"
+    },
+    {
+      section: "ORIGINAL RESEARCH ARTICLE - ORTHOPAEDICS AND SURGERY",
+      title: "Outcomes of transvers pinning versus antegrade intramedullary elastic nail in surgical fixation of 5th metacarpal neck fractures",
+      authors: "Mohamed Adel A Ibrahim, Bahaa A. kornah, Mohamed Nasr Akl, Mohamed G Abdelkader, Mohamed I. Abulsoud, Lotfy Mohamed Shwitter, Mohamed A.I. Ismail, Mostafa M. Elgahel",
+      doi: "https://doi.org/10.23750/abm.2026.17812",
+      pdfUrl: "#",
+      externalUrl: "#"
+    },
+    {
+      section: "ORIGINAL RESEARCH ARTICLE - ORTHOPAEDICS AND SURGERY",
+      title: "Changes in the epidemiology and prognosis of Streptococcus pyogenes necrotizing fasciitis after COVID-19: Insights from a university hospital",
+      authors: "Álvaro Guzmán-Sánchez, Sofía de la Villa, Jose María Hernández-Mateo, María Asunción García-Quirós, Antonio Benjumea, Jose Antonio Matas, Mar Sánchez-Somolinos, Javier Vaquero, Pablo Sanz-Ruiz",
+      doi: "https://doi.org/10.23750/abm.2026.17268",
+      pdfUrl: "#",
+      externalUrl: "#"
+    },
+    {
+      section: "ORIGINAL RESEARCH ARTICLE - PROMOTING PhD MEDICAL STUDENTS SCIENTIFIC RESEARCH",
+      title: "Risk factors of early-onset breast cancer: A case-control study in Eastern Morocco",
+      authors: "Nacer Bakloul, Fouzia Elaissaoui, Said Bouchefra, Khalil Hammani, El Hassan Elharchli",
+      doi: "https://doi.org/10.23750/abm.2026.18003",
+      pdfUrl: "#",
+      externalUrl: "#"
+    },
+    {
+      section: "REVIEWS",
+      title: "Metaphylaxis of nephrolithiasis in percutaneous nephrolithotripsy: A narrative review",
+      authors: "Talgat A. Imzharov, Bazylbek S. Zhakiev, Marat N. Sarkulov, Valentin N. Pavlov, Alisher Mukash; Aliya M. Aitbayeva",
+      doi: "https://doi.org/10.23750/abm.2026.18240",
+      pdfUrl: "#",
+      externalUrl: "#"
+    },
+    {
+      section: "REVIEWS",
+      title: "Worldwide prevalence of Helicobacter pylori in patients with Mucosa-Associated Lymphoid Tissue (MALT) lymphomas: A systematic review and meta-analysis",
+      authors: "Ali Abdelfattah, Mutaz Jamal Al-Khreisat , Ola Mohammed Al-Sanabra , Muhammad Farid Johan, Faezahtul Arbaeyah Hussain , AbdelRahman M. Zueter , Omar Abuyaman , Khaldun Jacoub , Samya A. Omoush , Nor Hayati Ismail , Abdul Aziz Mohamed Yusoff , Md Asiful Islam , Alhomidi Almotiri , Neil P. Rodrigues",
+      doi: "https://doi.org/10.23750/abm.2026.17906",
+      pdfUrl: "#",
+      externalUrl: "#"
+    },
+    {
+      section: "REVIEWS",
+      title: "Quality of life among caregivers of children with autism spectrum disorder: A systematic review and meta-analysis",
+      authors: "Maiya Taushanova, Lyudmila Yermukhanova, Marzhan Kuanyshbekova, Zhansaya Sultanbayeva, Aigul Tazhiyeva, Assem Musabayeva, Indira Karibayeva",
+      doi: "https://doi.org/10.23750/abm.2026.17719",
+      pdfUrl: "#",
+      externalUrl: "#"
+    },
+    {
+      section: "REVIEWS",
+      title: "Music therapy in pediatric and neonatal intensive care units: A systematic review and meta-analysis",
+      authors: "Luiza Lorenz Cavalcante, Ricardo César Barbosa, Adília Maria Pires Sciarra, Moacir Fernandes de Godoy",
+      doi: "https://doi.org/10.23750/abm.2026.17172",
+      pdfUrl: "#",
+      externalUrl: "#"
+    },
+    {
+      section: "CASE REPORTS",
+      title: "Platelet, fibrin and leukocyte-rich clot (PFLRC) clot for diabetic foot ulcer healing - Cases report",
+      authors: "Joan Pedraza-La Barrera, Mareth Fiorella Landeo-Solis, Dante Horacio Rodriguez-Alonso, Diego Armando Rosas-Garay, Jorge Rosas-Oliveros, Lizzie Karen Becerra-Gutiérrez, Stalin Tello-Vera",
+      doi: "https://doi.org/10.23750/abm.2026.18346",
+      pdfUrl: "#",
+      externalUrl: "#"
+    },
+    {
+      section: "CASE REPORTS",
+      title: "Rare but revealing: The first report of familial CAPS in Saudi Arabia",
+      authors: "Amnah Almulhim, Serene Almuhaidib, Noor Almousa, Sarah Albabtain",
+      doi: "https://doi.org/10.23750/abm.2026.17970",
+      pdfUrl: "#",
+      externalUrl: "#"
+    },
+    {
+      section: "CASE REPORTS",
+      title: "Management of exposed talar body fracture-dislocation with bone extrusion: A case report",
+      authors: "Filippo Calderazzi, Francesco Pogliacomi, Paolo Bastia, Antonio Carolla, Cristina Galavotti, Francesco Ceccarelli",
+      doi: "https://doi.org/10.23750/abm.2026.14774",
+      pdfUrl: "#",
+      externalUrl: "#"
+    },
+    {
+      section: "CASE REPORTS",
+      title: "Trans-scaphoid perilunate fracture dislocation. Case series: Clinical and radiological follow up at 2 years",
+      authors: "Paolo Pichierri, Marco Filipponi, Andrea Pasquino, Giuseppe Rollo, Luigi Meccariello, Corrado Ciatti, Luigi Valentino",
+      doi: "https://doi.org/10.23750/abm.2026.17375",
+      pdfUrl: "#",
+      externalUrl: "#"
+    },
+    {
+      section: "CASE REPORTS",
+      title: "Endovascular treatment of high-flow priapism using a combination of embolic materials: A case report and a review of the literature",
+      authors: "Nicola Maria Lucarelli, Ilaria Villanova, Giovanni Lorusso, Giorgio Ciccarese, Alesssandra Mirabile, Nicola Maggialetti, Amato Antonio Stabile Ianora",
+      doi: "https://doi.org/10.23750/abm.2026.17155",
+      pdfUrl: "#",
+      externalUrl: "#"
+    },
+    {
+      section: "LETTERS TO THE EDITOR AND CORRESPONDENCE",
+      title: "Effects of individual-level exposure of temperature, fine particulate matter, and relative humidity on inhaled corticosteroids use in asthma patients",
+      authors: "Firdian Makrufardi, Annisa Fairuz Nur Azizah",
+      doi: "https://doi.org/10.23750/abm.2026.18260",
+      pdfUrl: "#",
+      externalUrl: "#"
+    },
+    {
+      section: "LETTERS TO THE EDITOR AND CORRESPONDENCE",
+      title: "Global shifts in transfusion-dependent thalassemia (TDT): Epidemiological trends, regional disparities, and prevention strategies (pre-2010 vs. 2015–2021)",
+      authors: "Ashraf T Soliman, Vincenzo De Sanctis",
+      doi: "https://doi.org/10.23750/abm.2026.17741",
+      pdfUrl: "#",
+      externalUrl: "#"
+    },
+    {
+      section: "PROS AND CONS IN GENERAL MEDICINE",
+      title: "Pros and cons in general internal medicine and geriatrics",
+      authors: "Domenico Cucinotta",
+      doi: "https://doi.org/10.23750/abm.2026.18685",
+      pdfUrl: "#",
+      externalUrl: "#"
+    },
+    {
+      section: "IN MEMORIAM",
+      title: "Professor Domenico Cucinotta, MD",
+      authors: "Maurizio Vanelli",
+      doi: "https://doi.org/10.23750/abm.2026.18744",
+      pdfUrl: "#",
+      externalUrl: "#"
+    }
   ]
 };
