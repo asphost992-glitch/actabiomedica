@@ -14,6 +14,61 @@
           ? articles.filter((a) => !SEED_IDS.has(String(a.articleId)))
           : [];
 
+        const isCurrentIssue = location.pathname.includes('current-issue');
+        const isArchives = location.pathname.includes('archives');
+
+        if (isCurrentIssue) {
+          const listEl = document.querySelector('.online_first_articles ul.articles, .cmp_article_list, .articles');
+          if (listEl && customArticles.length > 0) {
+            const latest = customArticles[0];
+            listEl.innerHTML = `
+              <li>
+                <div class="obj_article_summary">
+                  <div class="title">
+                    <a href="/article/${latest.slug || latest.articleId}" rel="noopener">${latest.title}</a>
+                  </div>
+                  ${latest.doi ? `<div class="doi" style="margin-top:4px;"><strong>DOI:</strong> <a href="${latest.doi}" target="_blank" rel="noopener">${latest.doi}</a></div>` : ''}
+                  <div class="meta" style="display:flex;justify-content:space-between;align-items:center;margin-top:6px;">
+                    <div class="authors">${latest.authors || ''}</div>
+                    <div class="pages">${latest.articleId || ''}</div>
+                  </div>
+                </div>
+              </li>
+            `;
+          }
+          return;
+        }
+
+        if (isArchives) {
+          const archivedArticles = customArticles.slice(1);
+          const container = document.querySelector('#archives-list, .page_issue_archive .issues_list, .page_issue_archive');
+          if (container && archivedArticles.length > 0) {
+            const archHtml = `
+              <div class="archived-articles-section" style="margin-bottom:28px;padding-bottom:18px;border-bottom:1px solid #e0e0e0;">
+                <h3 style="font-size:1.15rem;font-weight:700;color:#b8331a;margin-bottom:12px;">Archived Articles</h3>
+                <ul class="cmp_article_list articles" style="list-style:none;padding:0;margin:0;">
+                  ${archivedArticles.map((a) => `
+                    <li style="margin-bottom:14px;">
+                      <div class="obj_article_summary">
+                        <div class="title">
+                          <a href="/article/${a.slug || a.articleId}" rel="noopener">${a.title}</a>
+                        </div>
+                        ${a.doi ? `<div class="doi" style="margin-top:4px;"><strong>DOI:</strong> <a href="${a.doi}" target="_blank" rel="noopener">${a.doi}</a></div>` : ''}
+                        <div class="meta" style="display:flex;justify-content:space-between;align-items:center;margin-top:6px;">
+                          <div class="authors">${a.authors || ''}</div>
+                          <div class="pages">${a.articleId || ''}</div>
+                        </div>
+                      </div>
+                    </li>
+                  `).join('')}
+                </ul>
+              </div>
+            `;
+            container.insertAdjacentHTML('afterbegin', archHtml);
+          }
+          return;
+        }
+
         const listEl = document.querySelector('.online_first_articles ul.articles, .cmp_article_list, .articles');
         if (listEl && customArticles.length > 0) {
           const customHtml = customArticles.map((a) => `
