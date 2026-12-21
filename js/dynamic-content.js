@@ -18,23 +18,37 @@
         const isArchives = location.pathname.includes('archives');
 
         if (isCurrentIssue) {
-          const listEl = document.querySelector('.online_first_articles ul.articles, .cmp_article_list, .articles');
-          if (listEl && customArticles.length > 0) {
-            const latest = customArticles[0];
-            listEl.innerHTML = `
-              <li>
-                <div class="obj_article_summary">
-                  <div class="title">
-                    <a href="/article/${latest.slug || latest.articleId}" rel="noopener">${latest.title}</a>
-                  </div>
-                  ${latest.doi ? `<div class="doi" style="margin-top:4px;"><strong>DOI:</strong> <a href="${latest.doi}" target="_blank" rel="noopener">${latest.doi}</a></div>` : ''}
-                  <div class="meta" style="display:flex;justify-content:space-between;align-items:center;margin-top:6px;">
-                    <div class="authors">${latest.authors || ''}</div>
-                    <div class="pages">${latest.articleId || ''}</div>
-                  </div>
+          const heroH1 = document.querySelector('.hero-text h1');
+          if (heroH1) heroH1.textContent = 'Current Issue';
+          const crumb = document.querySelector('.cmp_breadcrumbs .current span');
+          if (crumb) crumb.textContent = 'Current Issue';
+
+          const sectionsEl = document.querySelector('.obj_issue_toc .sections');
+          if (sectionsEl) {
+            if (customArticles.length > 0) {
+              const latest = customArticles[0];
+              sectionsEl.innerHTML = `
+                <div class="section">
+                  <h2>${latest.section || 'CURRENT ISSUE'}</h2>
+                  <ul class="cmp_article_list articles">
+                    <li>
+                      <div class="obj_article_summary">
+                        <div class="title">
+                          <a href="/article/${latest.slug || latest.articleId}" rel="noopener">${latest.title}</a>
+                        </div>
+                        ${latest.doi ? `<div class="doi" style="margin-top:4px;"><strong>DOI:</strong> <a href="${latest.doi}" target="_blank" rel="noopener">${latest.doi}</a></div>` : ''}
+                        <div class="meta" style="display:flex;justify-content:space-between;align-items:center;margin-top:6px;">
+                          <div class="authors">${latest.authors || ''}</div>
+                          <div class="pages">${latest.articleId || ''}</div>
+                        </div>
+                      </div>
+                    </li>
+                  </ul>
                 </div>
-              </li>
-            `;
+              `;
+            } else {
+              sectionsEl.innerHTML = '<p style="padding: 20px 0; color: #666;">No articles published in the current issue yet.</p>';
+            }
           }
           return;
         }
