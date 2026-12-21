@@ -7,3 +7,8 @@ body{-webkit-font-smoothing:antialiased}.titleNewDesign span{background:#fff;pad
 .navbar .dropdown-menu li:first-child .dropdown-item{border-radius:8px 8px 0 0}
 .navbar .dropdown-menu li:last-child .dropdown-item{border-radius:0 0 8px 8px}
 .navbar .dropdown-menu .dropdown-item:hover,.navbar .dropdown-menu .dropdown-item:focus{background-color:#f8f9fa;color:#1e2125}
+
+/* Solid hero background color */
+.hero-section {
+  background: #ab2915 !important;
+}
