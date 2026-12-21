@@ -2378,5 +2378,327 @@ window.DEFAULT_ISSUE_ARTICLES = {
       pdfUrl: "#"
       ,externalUrl: "#"
     }
+  ],
+  "vol-95-no-5-2024": [
+    {
+      section: "NOTE FROM THE EDITOR-IN-CHIEF",
+      title: "Expanding the scientific activities and the Editorial Board of Acta Biomedica",
+      authors: "Maurizio Vanelli",
+      doi: "https://doi.org/10.23750/abm.v95i5.16515",
+      pdfUrl: "#"
+      ,externalUrl: "#"
+    },
+    {
+      section: "EDITORIAL",
+      title: "Fostering the future: A dedicated section for junior researchers in Acta Biomedica",
+      authors: "Ashraf T Soliman",
+      doi: "https://doi.org/10.23750/abm.v95i5.16516",
+      pdfUrl: "#"
+      ,externalUrl: "#"
+    },
+    {
+      section: "ORIGINAL RESEARCH ARTICLE",
+      title: "Workplace violence against doctors and dentists and their opinion during the pandemic",
+      authors: "Michael Belingheri, Michele Augusto Riva, Claudio Perconte, Carlo Maria Teruzzi, Maria Emilia Paladino",
+      doi: "https://doi.org/10.23750/abm.v95i5.16296",
+      pdfUrl: "#"
+      ,externalUrl: "#"
+    },
+    {
+      section: "ORIGINAL RESEARCH ARTICLE",
+      title: "Hand Grip Strength (HGS) in children aged 9-10 years based on nutritional status",
+      authors: "Oktaria Safitri, Nur Aisiyah Widjaja, Annis Catur Adi",
+      doi: "https://doi.org/10.23750/abm.v95i5.16178",
+      pdfUrl: "#"
+      ,externalUrl: "#"
+    },
+    {
+      section: "ORIGINAL RESEARCH ARTICLE",
+      title: "Post treatment improvement of laryngopharyngeal reflux diagnosed using a novel algorithm: A cohort study",
+      authors: "Gulnur Nukusbekova, Dinara Toguzbayeva, Haldun Oguz, Ramil Hashemi, Saule Taukeleva, Kaldybayev Daniyar, Indira Karibayeva",
+      doi: "https://doi.org/10.23750/abm.v95i5.16197",
+      pdfUrl: "#"
+      ,externalUrl: "#"
+    },
+    {
+      section: "ORIGINAL RESEARCH ARTICLE",
+      title: "Balancing assessment load and effectiveness in medical education during the pandemic: Students’ insights",
+      authors: "Helena Landim Gonçalves Cristóvão, Paula Helena Gonçalves Cristóvão, André Bavaresco Gonçalves Cristóvão, Nathalia Bavaresco Gonçalves Cristóvão, Júlio César Massonetto, Emerson Roberto dos Santos, João Daniel de Souza Menezes, Matheus Querino da Silva, Denise Cristina Mós Vaz Oliani, Vânia Maria Sabadoto Brienze, Alba Regina de Abreu Lima, Júlio César André",
+      doi: "https://doi.org/10.23750/abm.v95i5.16280",
+      pdfUrl: "#"
+      ,externalUrl: "#"
+    },
+    {
+      section: "ORIGINAL RESEARCH ARTICLE",
+      title: "The interaction between a genetic variant in the NQO1 gene and environmental influences involving coenzyme Q10 has a significant impact on sperm motility",
+      authors: "Osamah Batiha, Dina Hamzeh, Mahmoud A. Alfaqih, Mothanna Nawafleh, Hala Khanjar, Esra’a Al-zoubi",
+      doi: "https://doi.org/10.23750/abm.v95i5.16314",
+      pdfUrl: "#"
+      ,externalUrl: "#"
+    },
+    {
+      section: "ORIGINAL RESEARCH ARTICLE",
+      title: "A robust AI-pipeline for ovarian cancer classification on histopathology images",
+      authors: "Haitham Kussaibi, Elaf Alibrahim , Eman Alamer, Ghadah Al hajji, Shrooq Alshehab , Zahra Shabib, Noor Alsafwani, Ritesh G. Menezes",
+      doi: "https://doi.org/10.23750/abm.v95i5.16407",
+      pdfUrl: "#"
+      ,externalUrl: "#"
+    },
+    {
+      section: "ORIGINAL RESEARCH ARTICLE",
+      title: "Clinical efficacy of peripheral blood mononuclear cell secretome application in patients with repeated implantation failure",
+      authors: "Kseniia V. Obedkova, Julian R. Ryzhov, Kseniia V. Storozheva, Vladislava V. Khalenko, Galina Kh. Safarian, Alevtina M Savicheva, Olga V. Budilovskaya , Anna A. Krysanova, Aleksandr M. Gzgzyan, Olesya N. Bespalova, Natalya I. Tapilskaya",
+      doi: "https://doi.org/10.23750/abm.v95i5.16410",
+      pdfUrl: "#"
+      ,externalUrl: "#"
+    },
+    {
+      section: "ORIGINAL RESEARCH ARTICLE",
+      title: "Complete blood count to evaluate major depressive disorder and/or generalized anxiety disorder: A case-control study",
+      authors: "Abdulelah Almansour , Hussain J. Aljubran , Omar Bamalan , Abdullah Abuzaid , Mohammed AlSharit, Faris Alanazi , Mohammad Holdar , Khalid AlHarkan , Marwa Shafey",
+      doi: "https://doi.org/10.23750/abm.v95i5.15514",
+      pdfUrl: "#"
+      ,externalUrl: "#"
+    },
+    {
+      section: "ORIGINAL RESEARCH ARTICLE",
+      title: "Research on the formation of Pseudomonas aeruginosa biofilms as a factor in the development of antibiotic resistance in fatal pneumonias",
+      authors: "Olha Bondarenko, Maryna Mishyna, Alfredo Chetta, Svitlana Malanchuk, Mykhailo Mishyn, Yuliya Mozgova, Iryna Marchenko, Roberta Pisi, Annalisa Frizzelli, Yurii Kot",
+      doi: "https://doi.org/10.23750/abm.v95i5.15727",
+      pdfUrl: "#"
+      ,externalUrl: "#"
+    },
+    {
+      section: "ORIGINAL RESEARCH ARTICLE",
+      title: "Dialysis-associated pathogens at King Fahad Hospital of the University, Eastern Province, Saudi Arabia",
+      authors: "Ahmed M. Abu Quren, Abdullah A. Alfaraj, Hassan S. Al Wuhayb, Hussain A. Alabdullah, Yousef A. Alowayshir, Abdullah A. Alhaiz, Basavaraja C. Hunasemarada, Ayman A. El-Badry",
+      doi: "https://doi.org/10.23750/abm.v95i5.15777",
+      pdfUrl: "#"
+      ,externalUrl: "#"
+    },
+    {
+      section: "ORIGINAL RESEARCH ARTICLE",
+      title: "Coffee intake and gastroesophageal reflux: Relationship with clinical, endoscopic and functional features",
+      authors: "Lorella Franzoni, Pellegrino Crafa, Marilisa Franceschi, Kryssia Isabel Rodriguez-Castro, Giovanni Brandimarte, Antonio Tursi, Michele Russo, Francesco Di Mario",
+      doi: "https://doi.org/10.23750/abm.v95i5.15901",
+      pdfUrl: "#"
+      ,externalUrl: "#"
+    },
+    {
+      section: "ORIGINAL RESEARCH ARTICLE",
+      title: "Prognostic value of endometrial thickness in predicting pregnancy onset in IVF cycles: Insights from the “Ansagan Sabi” state program in Kazakhstan",
+      authors: "Gaukhar Moshkalova, Almagul Kurmanova , Nagima Mamedalieva, Aliya Aimbetova , Damilya Salimbayeva , Gaukhar Kurmanova , Gaini Anartayeva , Radha Aripova , Indira Karibayeva",
+      doi: "https://doi.org/10.23750/abm.v95i5.15928",
+      pdfUrl: "#"
+      ,externalUrl: "#"
+    },
+    {
+      section: "ORIGINAL RESEARCH ARTICLE",
+      title: "Anxiety and depression in the elderly during COVID-19: The moderating role of social media use",
+      authors: "Cinthya Martins dos Santos Grau, João Daniel de Souza Menezes, Matheus Querino da Silva, Yuri Sacardo, Emerson Roberto dos Santos, Renato Mendonça Ribeiro , Natália Sperli Geraldes Marin dos Santos Sasaki, Vânia Del&#039;Arco Paschoal, Daniele Alcalá Pompeo, Maria Cláudia Parro, Alba Regina de Abreu Lima , Vânia Maria Sabadoto Brienze, Júlio César André, Rita de Cássia Helú Mendonça Ribeiro",
+      doi: "https://doi.org/10.23750/abm.v95i5.16046",
+      pdfUrl: "#"
+      ,externalUrl: "#"
+    },
+    {
+      section: "ORIGINAL RESEARCH ARTICLE - ORTHOPAEDICS AND SURGERY",
+      title: "Cross-cultural adaptation and validation of the Kazakh version of American Orthopaedic Foot and Ankle Society Score (AOFAS) questionnaire",
+      authors: "Meruyert Makhmetova, Kazybek Baktybergen, Yerik Raimagambetov, Bagdat Balbossynov, Dina Saginova",
+      doi: "https://doi.org/10.23750/abm.v95i5.16236",
+      pdfUrl: "#"
+      ,externalUrl: "#"
+    },
+    {
+      section: "ORIGINAL RESEARCH ARTICLE - PEDIATRICS AND ADOLESCENT MEDICINE",
+      title: "Iron metabolism and peripheral eosinophil count in children with asthma",
+      authors: "Amelia Licari, Mara De Amici, Fiorella Barocci, Maria De Filippo, Annalisa De Silvestri, Giorgia Testa, Martina Votto, Giorgio Ciprandi, Gian Luigi Marseglia",
+      doi: "https://doi.org/10.23750/abm.v95i5.15565",
+      pdfUrl: "#"
+      ,externalUrl: "#"
+    },
+    {
+      section: "ORIGINAL RESEARCH ARTICLE - PEDIATRICS AND ADOLESCENT MEDICINE",
+      title: "Focus on diabetic retinopathy in adolescents",
+      authors: "Ahmed Kassem, Collin Asheim",
+      doi: "https://doi.org/10.23750/abm.v95i5.16353",
+      pdfUrl: "#"
+      ,externalUrl: "#"
+    },
+    {
+      section: "ORIGINAL RESEARCH ARTICLE - PEDIATRICS AND ADOLESCENT MEDICINE",
+      title: "Gaming disorder among adolescent in Indonesia: A multi-settings cross-sectional study",
+      authors: "Budi Satria, Mustanir Mustanir, Rina Suryani Oktari, Marthoenis Marthoenis",
+      doi: "https://doi.org/10.23750/abm.v95i5.15826",
+      pdfUrl: "#"
+      ,externalUrl: "#"
+    },
+    {
+      section: "ORIGINAL RESEARCH ARTICLE - HEMOGLOBINOPATHIES",
+      title: "Effects of iron-chelation therapy intensification on glucose homeostasis during 3-h oral glucose tolerance test (OGTT) in transfusion-dependent β-thalassemia patients (β-TDT)",
+      authors: "Vincenzo De Sanctis, Shahina Daar, Ashraf Soliman, Saveria Campisi, Ploutarchos Tzoulis",
+      doi: "https://doi.org/10.23750/abm.v95i5.16013",
+      pdfUrl: "#"
+      ,externalUrl: "#"
+    },
+    {
+      section: "REVIEWS CLINICAL ARTICLES, UPDATES, FOCUS ON",
+      title: "Depression and pain dynamics in lumbar degenerative disk disease: a systematic review and meta-analysis",
+      authors: "Indira Karibayeva, Yerzhan Kuanyshbekov, Malika Idayat, Botagoz Turdaliyeva, Shayakhmet Makhanbetkhan",
+      doi: "https://doi.org/10.23750/abm.v95i5.16392",
+      pdfUrl: "#"
+      ,externalUrl: "#"
+    },
+    {
+      section: "REVIEWS CLINICAL ARTICLES, UPDATES, FOCUS ON",
+      title: "Squamous cell carcinoma of the scalp: Analysis of reconstructive techniques",
+      authors: "Giorgio Raposio, Ilaria Baldelli, Alessandro Gualdi, Andrea Antonini, Edoardo Raposio",
+      doi: "https://doi.org/10.23750/abm.v95i5.15794",
+      pdfUrl: "#"
+      ,externalUrl: "#"
+    },
+    {
+      section: "REVIEWS CLINICAL ARTICLES, UPDATES, FOCUS ON",
+      title: "Upper airway anomalies in children: From diagnosis to treatment",
+      authors: "Paola Serio, Denise Colosimo, Roberto Baggi, Stefano Avenali, Nicole Mussi, Luca Bertelli, Susanna Esposito, Maria Majori, Lorenzo Corbetta, Valentina Fainardi",
+      doi: "https://doi.org/10.23750/abm.vi.15246",
+      pdfUrl: "#"
+      ,externalUrl: "#"
+    },
+    {
+      section: "ACADEMY",
+      title: "Training on evidence-based balneotherapy for medical students: The experience of the University of Parma",
+      authors: "Michele Antonelli, Federica Fasano, Licia Veronesi, Davide Donelli, Marco Vitale, Cesira Pasquarella",
+      doi: "https://doi.org/10.23750/abm.v95i5.16285",
+      pdfUrl: "#"
+      ,externalUrl: "#"
+    },
+    {
+      section: "CASE REPORTS",
+      title: "Extensor digitorum brevis muscle flap and its donor site morbidity: A case report with review of literature",
+      authors: "Caterina Marra, Massimo Pinelli, Filippo Taccioli, Dario Benivegna, Giorgio De Santis",
+      doi: "https://doi.org/10.23750/abm.v95i5.16069",
+      pdfUrl: "#"
+      ,externalUrl: "#"
+    },
+    {
+      section: "CASE REPORTS",
+      title: "A fatal case of hemolytic disease of the fetus and newborn associated with Anti-Jka",
+      authors: "Amani Y Owaidah, Eman Alsulmi",
+      doi: "https://doi.org/10.23750/abm.v95i5.16435",
+      pdfUrl: "#"
+      ,externalUrl: "#"
+    },
+    {
+      section: "CASE REPORTS",
+      title: "Second generation tyrosine kinase inhibitor therapy associated with significant carotid stenosis onset: A clinical case report and literature review.",
+      authors: "Alberto Bramucci, Elisa Peretti, Maria Teresa Corsetti, Gabriele Colò, Alberto Guagliano",
+      doi: "https://doi.org/10.23750/abm.v95i5.15459",
+      pdfUrl: "#"
+      ,externalUrl: "#"
+    },
+    {
+      section: "CASE REPORTS",
+      title: "A pilot study of activity of pembrolizumab and low dose chemotherapy in relapsed/refractory T-cell lymphoma: Jordanian experience",
+      authors: "Salah Abbasi, Haytham Dwaik, Layla Abbasi, Huda Al Hourani",
+      doi: "https://doi.org/10.23750/abm.v95i5.15559",
+      pdfUrl: "#"
+      ,externalUrl: "#"
+    },
+    {
+      section: "CASE REPORTS",
+      title: "Dupilumab-associated facial redness not responsive to antifungal therapy successfully treated with tralokinumab",
+      authors: "Luca Ambrosio, Ersilia Tolino, Ilaria Proietti, Nicoletta Bernardini, Nevena Skroza, Concetta Potenza",
+      doi: "https://doi.org/10.23750/abm.v95i5.15784",
+      pdfUrl: "#"
+      ,externalUrl: "#"
+    },
+    {
+      section: "CASE REPORTS",
+      title: "Treatment and management of 1,5 cm diameter appendiceal neuroendocrine tumors: a gray zone",
+      authors: "Filippo Montali, Filippo D&#039;Agostino, Alfredo Annicchiarico, Alessio Rollo, Edoardo Virgilio, Renato Costi",
+      doi: "https://doi.org/10.23750/abm.v95i5.14937",
+      pdfUrl: "#"
+      ,externalUrl: "#"
+    },
+    {
+      section: "MEDICAL HUMANITIES",
+      title: "The nineteenth century methodological roots of the Western pharmaceutical industry: A historical perspective",
+      authors: "Andrea Alberto Conti",
+      doi: "https://doi.org/10.23750/abm.v95i5.16247",
+      pdfUrl: "#"
+      ,externalUrl: "#"
+    },
+    {
+      section: "ORIGINAL RESEARCH ARTICLE - HEALTH PROFESSIONS",
+      title: "Mental state, prevalence of anxiety and depression, and sociodemographic characteristics of formal and informal caregivers of hospitalized older adults",
+      authors: "Beatriz Orofino Tarosso, João Daniel de Souza Menezes, Matheus Querino da Silva, Yuri Sacardo, Emerson Roberto dos Santos, Renato Mendonça Ribeiro, Loiane Letícia dos Santos, Vânia Del Arco Paschoal, Daniele Alcalá Pompeo, Maria Claudia Parro, Alba Regina de Abreu Lima, Vânia Maria Sabadoto Brienze, Júlio César André, Rita de Cássia Helu Mendonça Ribeiro",
+      doi: "https://doi.org/10.23750/abm.v95i5.16123",
+      pdfUrl: "#"
+      ,externalUrl: "#"
+    },
+    {
+      section: "ORIGINAL RESEARCH ARTICLE - HEALTH PROFESSIONS",
+      title: "Strategies to improve medication adherence in kidney transplant recipients: Addressing education and pill burden",
+      authors: "Ana Carolina Brecher de Souza, João Daniel de Souza Menezes, Matheus Querino da Silva, Camila Borge de Freitas, Luísa Carneiro Single, Bárbara Beraldo de Lima, Emerson Roberto dos Santos, Renato Mendonça Ribeiro, Maria Claudia Parro, Heloisa Cristina Caldas, Alba Regina de Abreu Lima, Luís Cesar Fava Spessoto, Vania Maria Sabadoto Brienze, Júlio César André, Rita de Cassia Helu Mendonça Ribeiro",
+      doi: "https://doi.org/10.23750/abm.vi.16187",
+      pdfUrl: "#"
+      ,externalUrl: "#"
+    },
+    {
+      section: "ORIGINAL RESEARCH ARTICLE - HEALTH PROFESSIONS",
+      title: "Effectiveness of cognitive behavioral therapy (CBT) in reducing burnout among teachers in Morocco",
+      authors: "Fatima Bouizzal, Marouan EL Mourabit, Youssef EL Madhi , Moulay laarbi Ouahidi, Adbelmajid Soulaymani",
+      doi: "https://doi.org/10.23750/abm.v95i5.15663",
+      pdfUrl: "#"
+      ,externalUrl: "#"
+    },
+    {
+      section: "ORIGINAL RESEARCH ARTICLE - HEALTH PROFESSIONS",
+      title: "Academic performance and satisfaction with face-to-face, distance and blended teaching in entry-level physiotherapy programme: a retrospective comparative study",
+      authors: "Andrea Dell&#039;Isola, Jessica Longhini, Andrea Turolla, Antonello Viceconti, Silvia Gianola, Giacomo Beccucci, Alberto Patuzzo, Lia Rodeghiero, Simone Battista, Tommaso Geri, Alvisa Palese, Giacomo Rossettini",
+      doi: "https://doi.org/10.23750/abm.v95i5.15846",
+      pdfUrl: "#"
+      ,externalUrl: "#"
+    },
+    {
+      section: "ORIGINAL RESEARCH ARTICLE - HEALTH PROFESSIONS",
+      title: "The use of a machine learning approach to predict perceived stress and quality of life among caregivers of stroke patients",
+      authors: "Luana Conte, Roberto Lupo, Pierluigi Lezzi, Marta Durante, Alessia Lezzi, Antonio Fasano, Giovanna Artioli, Maicol Carvello, Cristina Torrelles-Nadal, Elsa Vitale, Ivan Rubbi, Giorgio De Nunzio",
+      doi: "https://doi.org/10.23750/abm.v95i5.16036",
+      pdfUrl: "#"
+      ,externalUrl: "#"
+    },
+    {
+      section: "ORIGINAL RESEARCH ARTICLE - HEALTH PROFESSIONS",
+      title: "Clinical and logistical factors in aeromedical dispatch: A retrospective study of helicopters rescues",
+      authors: "Francesca Bottega, Luca Gambolò, Andrea Mina, Luca Filetici, Giovanni Cipolotti, Serena Ruberti, Angelo Giupponi",
+      doi: "https://doi.org/10.23750/abm.v95i5.16045",
+      pdfUrl: "#"
+      ,externalUrl: "#"
+    },
+    {
+      section: "LETTERS TO THE EDITOR AND CORRESPONDENCE",
+      title: "Monitoring the treatment with medical cannabis in patients with chronic pain due to severe osteoarthritis through the analysis of THC, CBD, and metabolites in hair",
+      authors: "Giuseppe Basile, Livio Tronconi, Michela Basile , Vittorio Bolcato",
+      doi: "https://doi.org/10.23750/abm.v95i5.16136",
+      pdfUrl: "#"
+      ,externalUrl: "#"
+    },
+    {
+      section: "LETTERS TO THE EDITOR AND CORRESPONDENCE",
+      title: "When polyabuse of psychoactive drugs becomes a polyuse in drug, sex and training addictions",
+      authors: "Alessandro Di Giorgi, Lina De Paola, Valeria Aquilina",
+      doi: "https://doi.org/10.23750/abm.v95i5.16402",
+      pdfUrl: "#"
+      ,externalUrl: "#"
+    },
+    {
+      section: "LETTERS TO THE EDITOR AND CORRESPONDENCE",
+      title: "Pathfast POCT: Evaluation presepsin as a key biomarker in sepsis",
+      authors: "Antonino Sammartano, Daniele Malavolta, Giulia Testa, Roberto Fiornini, Giovanni Tortorella, Luigi Ippolito",
+      doi: "https://doi.org/10.23750/abm.v95i5.15946",
+      pdfUrl: "#"
+      ,externalUrl: "#"
+    }
   ]
 };
