@@ -193,6 +193,7 @@
 <script src="../js/aos.js" type="text/javascript"></script>
 <script src="../js/swiper-bundle.min.js" type="text/javascript"></script>
 <script src="../js/main.js" type="text/javascript"></script>
+<script src="../js/default-issues.js" type="text/javascript"></script>
 <script src="../js/site.js" type="text/javascript"></script>
 <script type="text/javascript">
 $(function (){
@@ -239,6 +240,9 @@ $(function (){
       );
 
       var articles = issue.articles || [];
+      if (!articles.length && window.DEFAULT_ISSUE_ARTICLES && window.DEFAULT_ISSUE_ARTICLES[issue.slug]) {
+        articles = window.DEFAULT_ISSUE_ARTICLES[issue.slug];
+      }
       if (!articles.length) {
         $('#section_accordion').html('<p class="text-muted mt-3">No articles published in this issue yet.</p>');
         return;
@@ -261,7 +265,7 @@ $(function (){
           var pdfHtml = pdfHref
             ? '<ul class="galleys_links"><li><a class="obj_galley_link btn btn-primary pdf" href="' + pdfHref + '" target="_blank" rel="noopener">PDF</a></li></ul>'
             : '';
-          var artHref = a.slug ? ('/article/' + encodeURIComponent(a.slug)) : ('article-view.html?issueId=' + encodeURIComponent(issue._id) + '&articleId=' + encodeURIComponent(a._id));
+          var artHref = a.externalUrl ? a.externalUrl : (a.slug ? ('/article/' + encodeURIComponent(a.slug)) : ('article-view.html?issueId=' + encodeURIComponent(issue._id) + '&articleId=' + encodeURIComponent(a._id)));
           return '<li><div class="obj_article_summary">' +
             '<h3 class="title"><a href="' + artHref + '">' + a.title + '</a></h3>' +
             '<div class="doiInSummary"><strong>DOI: </strong><a href="' + a.doi + '" target="_blank" rel="noopener">' + a.doi + '</a></div>' +
