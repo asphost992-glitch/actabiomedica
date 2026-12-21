@@ -1894,5 +1894,263 @@ window.DEFAULT_ISSUE_ARTICLES = {
       pdfUrl: "#",
       externalUrl: "#"
     }
+  ],
+  "vol-95-no-6-2024": [
+    {
+      section: "ORIGINAL RESEARCH ARTICLE",
+      title: "Analysis of blood pressure variability in lacunar and non-lacunar types acute ischemic strokes patients as a predictor of clinical outcomes",
+      authors: "Maulida, Muhammad Akbar, Ashari Bahar, Rina Masadah, Jumraini Tammasse, Cahyono Kaelan",
+      doi: "https://doi.org/10.23750/abm.v95i6.16635",
+      pdfUrl: "#",
+      externalUrl: "#"
+    },
+    {
+      section: "ORIGINAL RESEARCH ARTICLE",
+      title: "Relationship between estimated glomerular filtration rate and severity of intracerebral hemorrhage",
+      authors: "Rani Kerinciani, Muhammad Akbar, Andi Weri Sompa, Muhammad Nasrum Massi, Ashari Bahar, Andi Kurnia Bintang",
+      doi: "https://doi.org/10.23750/abm.v95i6.16614",
+      pdfUrl: "#",
+      externalUrl: "#"
+    },
+    {
+      section: "ORIGINAL RESEARCH ARTICLE",
+      title: "Types of Hyperuricemia in Toraja Tribe: a cross-sectional study",
+      authors: "Munaiva Syahrir, Faridin H. Pango, Hasyim Kasim, Wasis Udaya, Syakib Bakri, Andi Alfian Zainuddin",
+      doi: "https://doi.org/10.23750/abm.v95i6.16591",
+      pdfUrl: "#",
+      externalUrl: "#"
+    },
+    {
+      section: "ORIGINAL RESEARCH ARTICLE",
+      title: "Distribution of enteric protozoan infection among school children in rural and urban areas in West Indonesia: A comparative cross-sectional school-based study",
+      authors: "Ika Puspa Sari, Sri Wahdini, Bumi Herman, Saleha Sungkar",
+      doi: "https://doi.org/10.23750/abm.v95i6.16458",
+      pdfUrl: "#",
+      externalUrl: "#"
+    },
+    {
+      section: "ORIGINAL RESEARCH ARTICLE",
+      title: "Impact of verbal abuse on social anxiety among female college students: A cross-sectional study",
+      authors: "Jawaher AlMusailhi, Fajar Aldulaijan, Njood Alabdulqader, Mae Aldossari, Maan Saleh, Mahdi Abumadini, Kholoud Al Ghamdi",
+      doi: "https://doi.org/10.23750/abm.v95i6.15108",
+      pdfUrl: "#",
+      externalUrl: "#"
+    },
+    {
+      section: "ORIGINAL RESEARCH ARTICLE",
+      title: "The efficacy and safety of procedural sedoanalgesia performed by emergency physicians in the emergency department of Piacenza. A single-center retrospective observational study.",
+      authors: "Giorgia Borio, Erika Poggiali, Andrea Vercelli, Enrico Fabrizi",
+      doi: "https://doi.org/10.23750/abm.v95i6.15966",
+      pdfUrl: "#",
+      externalUrl: "#"
+    },
+    {
+      section: "ORIGINAL RESEARCH ARTICLE",
+      title: "Associations between osteoporosis and exposure to air pollution: results from a cross-sectional study on 45,483 adults in Italy",
+      authors: "Alessandro Bianconi, Edoardo Angeletti, Matteo Fiore, Davide Gori, Federica Guaraldi, Jacopo Lenzi, Francesco Sanmarchi",
+      doi: "https://doi.org/10.23750/abm.v95i6.15664",
+      pdfUrl: "#",
+      externalUrl: "#"
+    },
+    {
+      section: "ORIGINAL RESEARCH ARTICLE - PEDIATRICS AND ADOLESCENT MEDICINE",
+      title: "TNF-α and IGF-1 levels in stunting children with chronic infection",
+      authors: "Sufiandika Nuryandari, Nur Aisiyah Widjaja, Dominicus Husada",
+      doi: "https://doi.org/10.23750/abm.v95i6.16382",
+      pdfUrl: "#",
+      externalUrl: "#"
+    },
+    {
+      section: "ORIGINAL RESEARCH ARTICLE - PEDIATRICS AND ADOLESCENT MEDICINE",
+      title: "Language disorders as comorbidity in enuretic children: prevalence and impact on treatment.",
+      authors: "Pietro Ferrara, Rosanna Mastricci, Ignazio Cammisa, Chiara Matarrelli, Antonio Gatto, Giorgia Gallo, Sacco Roberto, Alberto Verrotti",
+      doi: "https://doi.org/10.23750/abm.v95i6.15909",
+      pdfUrl: "#",
+      externalUrl: "#"
+    },
+    {
+      section: "ORIGINAL RESEARCH ARTICLE - PEDIATRICS AND ADOLESCENT MEDICINE",
+      title: "Functional continence in anorectal malformation after posterior sagittal anorectoplasty",
+      authors: "A. Arief Munandar, Ahmadwirawan, Nita Mariana, M. Ihwan Kusuma, Sulmiati , Sachraswaty R. Laidding, Muhammad Faruk",
+      doi: "https://doi.org/10.23750/abm.v95i6.15713",
+      pdfUrl: "#",
+      externalUrl: "#"
+    },
+    {
+      section: "REVIEWS CLINICAL ARTICLES, UPDATES, FOCUS ON",
+      title: "Forever Young: mission impossible?",
+      authors: "Domenico Cucinotta",
+      doi: "https://doi.org/10.23750/abm.v95i6.16343",
+      pdfUrl: "#",
+      externalUrl: "#"
+    },
+    {
+      section: "REVIEWS CLINICAL ARTICLES, UPDATES, FOCUS ON",
+      title: "Sural nerve graft in peripheral nerve injuries: systematic review of the literature and analysis of the donor site complications",
+      authors: "Michela Saracco, Elisabetta Pataia, Giulio Maccauro",
+      doi: "https://doi.org/10.23750/abm.v95i6.15984",
+      pdfUrl: "#",
+      externalUrl: "#"
+    },
+    {
+      section: "REVIEWS CLINICAL ARTICLES, UPDATES, FOCUS ON",
+      title: "The prevalence of diabetes mellitus in Kazakhstan: a systematic review and meta-analysis",
+      authors: "Assem Kazbekova, Zhanay Akanov , Dana Abseitova, Zhanar Buribaeva , Zhanar Rakhymbayeva , Sanjay Kalra, Manzura Baimukhanova",
+      doi: "https://doi.org/10.23750/abm.v95i6.15905",
+      pdfUrl: "#",
+      externalUrl: "#"
+    },
+    {
+      section: "REVIEWS CLINICAL ARTICLES, UPDATES, FOCUS ON",
+      title: "Rates of ever breastfeeding, early initiation, and exclusive breastfeeding in Saudi Arabia: a narrative review",
+      authors: "Mohammed S Aldossary, Bayan A AlAsmari, Afnan M Almuaddi, Shahad M Alhajri, Mervat El Dalatony",
+      doi: "https://doi.org/10.23750/abm.v95i6.15898",
+      pdfUrl: "#",
+      externalUrl: "#"
+    },
+    {
+      section: "CLINICAL IMAGES",
+      title: "Unusual manifestations of emesis",
+      authors: "Muhammad Yatsrib Semme, Prema Hapsari Hidayati",
+      doi: "https://doi.org/10.23750/abm.v95i6.16476",
+      pdfUrl: "#",
+      externalUrl: "#"
+    },
+    {
+      section: "CASE REPORTS",
+      title: "Growth hormone deficiency and hypobetalipoproteinemia in a patient with Kabuki syndrome: a case report",
+      authors: "Simona Filomena Madeo, Antonella Di Caprio, Enrico Tagliafico, Lorenzo Iughetti",
+      doi: "https://doi.org/10.23750/abm.v95i6.16292",
+      pdfUrl: "#",
+      externalUrl: "#"
+    },
+    {
+      section: "CASE REPORTS",
+      title: "A wandering small bowel stromal tumor with a challenging imaging diagnosis",
+      authors: "Federica Masino, Ruggiero Tupputi, Manuela Montatore, Giuseppe Maria Andrea D'Arma, Giuseppe Guglielmi",
+      doi: "https://doi.org/10.23750/abm.v95i6.15656",
+      pdfUrl: "#",
+      externalUrl: "#"
+    },
+    {
+      section: "CASE REPORTS",
+      title: "Acute cholecystitis as a sign of occult metastatic gastric cancer: case report and review of the literature",
+      authors: "Filippo Montali, Luca Grandi, Francesca Rastelli, Sebastiano Giuseppe Impellizzeri, Julieta Lucia Martinez, Annicchiarico Alfredo, Edoardo Virgilio, Renato Costi",
+      doi: "https://doi.org/10.23750/abm.v95i6.16176",
+      pdfUrl: "#",
+      externalUrl: "#"
+    },
+    {
+      section: "CASE REPORTS",
+      title: "Postsurgical cutaneous defect treated with PRP: A case report",
+      authors: "Ioanna Verzoviti, Maria Nathanailidou, Christina Maria Prodromou, Maria Eleni Koulouri, Dimitrios Keramidaris",
+      doi: "https://doi.org/10.23750/abm.v95i6.16068",
+      pdfUrl: "#",
+      externalUrl: "#"
+    },
+    {
+      section: "CASE REPORTS",
+      title: "Severe tricuspid regurgitation and transcatheter bicaval valves system implantation. Importance of the load to indication",
+      authors: "Walter Serra, Alessandro Palumbo, Andrea Agostinelli, Iacopo Tadonio, Stefano Coli, Luigi Vignali",
+      doi: "https://doi.org/10.23750/abm.v95i6.16015",
+      pdfUrl: "#",
+      externalUrl: "#"
+    },
+    {
+      section: "CASE REPORTS",
+      title: "Point-of-care ultrasound for the diagnosis of Swyer-James-MacLeod syndrome in pediatric emergency setting: a case report",
+      authors: "Anna Maria Musolino, Lorenzo Di Sarno, Anya Caroselli, Nicola Ullmann, Paolo Maria Salvatore Schingo, Danilo Buonsenso, Antonio Chiaretti, Alberto Villani",
+      doi: "https://doi.org/10.23750/abm.v95i6.15840",
+      pdfUrl: "#",
+      externalUrl: "#"
+    },
+    {
+      section: "ORIGINAL RESEARCH ARTICLE - ANALYSES OF ETHICAL AND SOCIAL ASPECTS",
+      title: "Advanced directives in capacity-affecting diseases: the medico-legal perspective",
+      authors: "Vittorio Bolcato, Giovanni Fassina, Adelaide Conti, Antonio De Luca, Giuseppe Basile, Livio Tronconi",
+      doi: "https://doi.org/10.23750/abm.v95i6.16232",
+      pdfUrl: "#",
+      externalUrl: "#"
+    },
+    {
+      section: "ORIGINAL RESEARCH ARTICLE - HEALTH PROFESSIONS",
+      title: "Improving quality of end-of-life education: results of a composite educational intervention on nursing students’ attitudes toward care of dying patients",
+      authors: "Paola Ferri, Sara Alberti, Rosaria Di Lorenzo, Dalia Caleffi, Ivan Rubbi, Giovanna Artioli, Sergio Rovesti, Ilaria Saguatti",
+      doi: "https://doi.org/10.23750/abm.v95i6.16238",
+      pdfUrl: "#",
+      externalUrl: "#"
+    },
+    {
+      section: "ORIGINAL RESEARCH ARTICLE - HEALTH PROFESSIONS",
+      title: "Perception of the risk of SARS CoV-2 infection among 1st year Health Professions students: a qualitative study.",
+      authors: "Stefania Bandini, Elena Rossi, Matteo Montalti, Stefano Martinelli, Cleta Sacchetti, Claudio Gaddoni, Deborah Deserri, Orietta Valentini",
+      doi: "https://doi.org/10.23750/abm.v95i6.16130",
+      pdfUrl: "#",
+      externalUrl: "#"
+    },
+    {
+      section: "ORIGINAL RESEARCH ARTICLE - HEALTH PROFESSIONS",
+      title: "Opinions matter: career outcomes and educational preferences of psychiatric rehabilitation graduates",
+      authors: "Chiara Quilici, Sara Catellani , Luca Pingani, Silvia Ferrari, Gian Maria Galeazzi, Giulia Ferrazzi",
+      doi: "https://doi.org/10.23750/abm.v95i6.16079",
+      pdfUrl: "#",
+      externalUrl: "#"
+    },
+    {
+      section: "ORIGINAL RESEARCH ARTICLE - HEALTH PROFESSIONS",
+      title: "Cross-cultural validation of the Arabic version of the Dry Eye Questionnaire-5 (DEQ-5) scale",
+      authors: "Samira Bouazza, Samira Abbouyi, Mohammed El Amine Ragala, Jaouad El Hilaly, Karima El Rhazi, Btissame Zarrouq",
+      doi: "https://doi.org/10.23750/abm.v95i6.16065",
+      pdfUrl: "#",
+      externalUrl: "#"
+    },
+    {
+      section: "ORIGINAL RESEARCH ARTICLE - HEALTH PROFESSIONS",
+      title: "The Parkinson's disease nurse specialist and subcutaneous apomorphine infusion. A Scoping Review of the literature",
+      authors: "Luana Conte, Pierluigi Lezzi, Roberto Lupo, Antonio Fasano, Maicol Carvello, Tania Lezzi, Giovanna Artioli, Elsa Vitale, Ivan Rubbi, Giorgio De Nunzio",
+      doi: "https://doi.org/10.23750/abm.v95i6.15908",
+      pdfUrl: "#",
+      externalUrl: "#"
+    },
+    {
+      section: "LETTERS TO THE EDITOR AND CORRESPONDENCE",
+      title: "Strength and pitfalls of the point of care testing: the central role of the laboratories for a successful goal",
+      authors: "Ruggero Buonocore, Antonino Sammartano, Giulia Testa, Delia Giafusti, Luigi Ippolito, Bruna Brigida Carmela Di Stasi",
+      doi: "https://doi.org/10.23750/abm.v95i6.16121",
+      pdfUrl: "#",
+      externalUrl: "#"
+    },
+    {
+      section: "LETTERS TO THE EDITOR AND CORRESPONDENCE",
+      title: "COVID-19-shaped substance abuse and adulteration dynamics: lasting beyond the pandemic?",
+      authors: "Gabriele Napoletano, Lina De Paola, Raffaella Rinaldi",
+      doi: "https://doi.org/10.23750/abm.v95i6.16577",
+      pdfUrl: "#",
+      externalUrl: "#"
+    },
+    {
+      section: "LETTERS TO THE EDITOR AND CORRESPONDENCE",
+      title: "Rare disease, twin girl with Dopa Responsive Dystonia suspicious Segawa disease in Indonesia",
+      authors: "Nur Hanifah, Prastiya Indra Gunawan, Riza Noviandi, Sunny Mariana Samosir",
+      doi: "https://doi.org/10.23750/abm.v95i6.16345",
+      pdfUrl: "#",
+      externalUrl: "#"
+    },
+    {
+      section: "MEDICAL HUMANITIES",
+      title: "Evolution of the concept of Tumor Marker: a historical overview — History of Tumor Markers",
+      authors: "Andrea Alberto Conti",
+      doi: "https://doi.org/10.23750/abm.v95i6.16154",
+      pdfUrl: "#",
+      externalUrl: "#"
+    },
+    {
+      section: "CORRECTION",
+      title: "Correction",
+      authors: "",
+      doi: "https://doi.org/10.23750/abm.v95i6.16688",
+      pdfUrl: "#",
+      externalUrl: "#"
+    }
   ]
 };
