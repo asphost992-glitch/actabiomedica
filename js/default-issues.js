@@ -442,5 +442,199 @@ window.DEFAULT_ISSUE_ARTICLES = {
       pdfUrl: "#",
       externalUrl: "#"
     }
+  ],
+  "vol-95-no-1-2024": [
+    {
+      section: "ORIGINAL RESEARCH ARTICLE",
+      title: "Characteristics of disinfectants activity against multidrug-resistant clinical isolates — Disinfectants activity against multidrug resistant clinical isolates",
+      authors: "Valentin Kovalchuk, Iryna Vovk, Vyacheslav Kondratyuk, Oleksandr Nazarchuk, Dmytro Palii, Nadiia Fomina",
+      doi: "https://doi.org/10.23750/abm.v95i1.14785",
+      pdfUrl: "#",
+      externalUrl: "#"
+    },
+    {
+      section: "ORIGINAL RESEARCH ARTICLE",
+      title: "Proposing new procedures for the management and prevention of foodborne diseases: an Italian experience — New procedures for foodborne disease prevention",
+      authors: "Silvia Di Federico, Domenico Maione, Silvia Cilloni, Elisa Raschi, Nadia Montanari, Salvatore Di Ruocco, Simona Rizzi, Francesca Pia Lionetti, Eufemia Bisaccia, Antonio Poeta, Daniela De Vita, Emanuela Bedeschi, Marco Vinceti, Tommaso Filippini",
+      doi: "https://doi.org/10.23750/abm.v95i1.15317",
+      pdfUrl: "#",
+      externalUrl: "#"
+    },
+    {
+      section: "ORIGINAL RESEARCH ARTICLE",
+      title: "Comparison of changes in creatinine values in heart failure patients pre and post angiography in the reduced with preserved ejection fraction group",
+      authors: "Fransiska Rosdiana Liling, Idar Mappangara, Haerani Rasyid, Syakib Bakri, Andi Makbul Aman, Andi Alfian Zainuddin",
+      doi: "https://doi.org/10.23750/abm.v95i1.15296",
+      pdfUrl: "#",
+      externalUrl: "#"
+    },
+    {
+      section: "ORIGINAL RESEARCH ARTICLE",
+      title: "Disease free survival and overall survival from Holliday Junction Recognition Protein (HJURP) expression in non-metastatic breast cancer patients",
+      authors: "Wirsma Arif Harahap, Ari Oktavenra, Rony Rustam, Rhandyka Rafli, Hardisman Hardisman",
+      doi: "https://doi.org/10.23750/abm.v95i1.13619",
+      pdfUrl: "#",
+      externalUrl: "#"
+    },
+    {
+      section: "ORIGINAL RESEARCH ARTICLE",
+      title: "Association of miR-122 and miR-21 with the severity of HDV infection",
+      authors: "Elizaveta Joldasova, Nargiz Ibadullaeva, Aziza Khikmatullaeva, Muazzam Abdukadirova, Malika Khodjaeva, Marina Bobkova, Erkin Musabaev",
+      doi: "https://doi.org/10.23750/abm.v95i1.15325",
+      pdfUrl: "#",
+      externalUrl: "#"
+    },
+    {
+      section: "ORIGINAL RESEARCH ARTICLE",
+      title: "Prevalence of oral conditions and feasibility of self-reported oral conditions (SROC) questionnaire for screening voluntary blood donors",
+      authors: "Deepika Chenna, Karthik Acharya, Angela Piplani, Kalyana Pentapati, Shamee Shastry",
+      doi: "https://doi.org/10.23750/abm.v95i1.14530",
+      pdfUrl: "#",
+      externalUrl: "#"
+    },
+    {
+      section: "ORIGINAL RESEARCH ARTICLE",
+      title: "Association between ratio of fibroblast growth factor 23 (FGF-23) to klotho and phosphate level in chronic kidney disease patient",
+      authors: "Irham Khairi, Hasyim Kasim, Syakib Bakri, A.M Luthfi Parewangi, Husaini Umar, Arifin Seweng",
+      doi: "https://doi.org/10.23750/abm.v95i1.15302",
+      pdfUrl: "#",
+      externalUrl: "#"
+    },
+    {
+      section: "ORIGINAL RESEARCH ARTICLE",
+      title: "Synthetic MRI of prostate: correlation of T1 and T2-mapping with PI-RADS v2 scores",
+      authors: "Giuseppe Corrias, Giorgia Sanna, Laura Eusebi, Valentina Testini, Antonello De Lisa, Giuseppe Guglielmi, Luca Saba",
+      doi: "https://doi.org/10.23750/abm.v95i1.14104",
+      pdfUrl: "#",
+      externalUrl: "#"
+    },
+    {
+      section: "ORIGINAL RESEARCH ARTICLE",
+      title: "Reaction severity to oral food challenge to milk is unpredictable: a caveat for clinical practice",
+      authors: "Maria Angela Tosca, Matteo Naso; Chiara Trincianti; Irene Schiavetti, Giorgio Ciprandi",
+      doi: "https://doi.org/10.23750/abm.v95i1.15273",
+      pdfUrl: "#",
+      externalUrl: "#"
+    },
+    {
+      section: "ORIGINAL RESEARCH ARTICLE - PEDIATRICS AND ADOLESCENT MEDICINE",
+      title: "Postnatal growth in preterm infants: a comparative analysis for gestational age of underweight versus normal weight and small versus normal head size — Postnatal growth in LBW infants",
+      authors: "Fawzia Alyafei, Ashraf T Soliman, Vincenzo De Sanctis, Nada Alaaraj, Shayma Ahmed , Noor Hamed , Fatima Alkhori , Hamdy Ali , Doaa Alyousef , Mona Shaat , Maya Itani",
+      doi: "https://doi.org/10.23750/abm.v95i1.15393",
+      pdfUrl: "#",
+      externalUrl: "#"
+    },
+    {
+      section: "ORIGINAL RESEARCH ARTICLE - HEMOGLOBINOPATHIES",
+      title: "Long-term retrospective study on the progression of prediabetes to diabetes mellitus in transfusion-dependent β-thalassemia (β-TDT) patients: The experience in Oman and Italy — From prediabetes to diabetes mellitus in thalassemia",
+      authors: "Vincenzo De Sanctis, Shahina Daar, Ashraf Soliman, Saveria Campisi, Ploutarchos Tzoulis",
+      doi: "https://doi.org/10.23750/abm.v95i1.15525",
+      pdfUrl: "#",
+      externalUrl: "#"
+    },
+    {
+      section: "REVIEWS CLINICAL ARTICLES, UPDATES, FOCUS ON",
+      title: "Minimally Invasive Video-Assisted Thyroidectomy (MIVAT) in western world: a systematic review from 2015 to 2022",
+      authors: "Paolo Del Rio, Flavia De Gennaro, Elena Bonati, Tommaso Loderer, Federico Cozzani",
+      doi: "https://doi.org/10.23750/abm.v95i1.15171",
+      pdfUrl: "#",
+      externalUrl: "#"
+    },
+    {
+      section: "REVIEWS CLINICAL ARTICLES, UPDATES, FOCUS ON",
+      title: "Subchondroplasty in the treatment of subchondral bone marrow edema: a bibliometric analysis",
+      authors: "Michele Venosa, Irene Schettini, Massimo Angelozzi, Emilio Romanini, Gianpiero Cazzato, Vittorio Calvisi",
+      doi: "https://doi.org/10.23750/abm.v95i1.15205",
+      pdfUrl: "#",
+      externalUrl: "#"
+    },
+    {
+      section: "REVIEWS CLINICAL ARTICLES, UPDATES, FOCUS ON",
+      title: "ChatGPT and healthcare: is the future already here? Opportunities, challenges, and ethical concerns. A narrative mini-review",
+      authors: "Michele Venosa, Emilio Romanini, Simone Cerciello, Massimo Angelozzi, Manuel Graziani, Vittorio Calvisi",
+      doi: "https://doi.org/10.23750/abm.v95i1.15057",
+      pdfUrl: "#",
+      externalUrl: "#"
+    },
+    {
+      section: "REVIEWS CLINICAL ARTICLES, UPDATES, FOCUS ON",
+      title: "Burning mouth syndrome and oral microbiota: a review",
+      authors: "Michele Russo, Pellegrino Crafa, Lorella Franzoni, Marilisa Franceschi, Kryssia Isabel Rodriguez-Castro, Antonio Tursi, Giovanni Brandimarte, Francesco Di Mario",
+      doi: "https://doi.org/10.23750/abm.v95i1.14950",
+      pdfUrl: "#",
+      externalUrl: "#"
+    },
+    {
+      section: "ORIGINAL RESEARCH ARTICLE - HEALTH PROFESSIONS",
+      title: "Prevalence of workplace violence in Aceh, Indonesia: a survey study on hospital nurses",
+      authors: "Ardia Putra, Hajjul Kamil, Muhammad Adam, Said Usman",
+      doi: "https://doi.org/10.23750/abm.v95i1.15430",
+      pdfUrl: "#",
+      externalUrl: "#"
+    },
+    {
+      section: "ORIGINAL RESEARCH ARTICLE - HEALTH PROFESSIONS",
+      title: "Caregiving during the COVID-19 pandemic: the new challenge in oncology assistance?",
+      authors: "Sonia Crocetti, Zelmira Ballatore, Laura Scortichini, Enrica Giglio, Filippo Merloni, Nicoletta Ranallo, Michela Del Prete, Vincenzo Catalano, Mobin Safi, Nicola Battelli, Lorenzo Mariotti, Claudia Catani, Alessandra Lucarelli, Michela Burattini, Marco Bruno Luigi Rocchi, Rossana Berardi",
+      doi: "https://doi.org/10.23750/abm.v95i1.14453",
+      pdfUrl: "#",
+      externalUrl: "#"
+    },
+    {
+      section: "ORIGINAL RESEARCH ARTICLE - HEALTH PROFESSIONS",
+      title: "Relationship of obesity and physical activity with academic performance among Indian dental students",
+      authors: "Jaya-Snehitha Kuntamukkala, Kalyana Pentapati, Abhinav N Tadikonda, Vidya S Muliya, Nanditha K Mysore, Gautham K Tadikonda",
+      doi: "https://doi.org/10.23750/abm.v95i1.15422",
+      pdfUrl: "#",
+      externalUrl: "#"
+    },
+    {
+      section: "ORIGINAL RESEARCH ARTICLE - HEALTH PROFESSIONS",
+      title: "Parenting infants at the times of COVID-19: a cross-sectional study on parental stress in the province of Modena (Northern Italy)",
+      authors: "Elena Righi, Eleonora Ferrari, Laura Lucaccioni, Marco Fasano, Beatrice Righi, Viola Trevisani, Lucia Palandri",
+      doi: "https://doi.org/10.23750/abm.v95i1.15344",
+      pdfUrl: "#",
+      externalUrl: "#"
+    },
+    {
+      section: "ORIGINAL RESEARCH ARTICLE - HEALTH PROFESSIONS",
+      title: "Be a physiotherapist during Covid-19: a grounded theory study — Covid-19 experience: qualitative study among physiotherapists",
+      authors: "Emanuela Ricci, Lorena Menta, Filomena Simeone, Gianfranco Lamberti, Vittorio Casati, Gianluca Ciardi",
+      doi: "https://doi.org/10.23750/abm.v95i1.15627",
+      pdfUrl: "#",
+      externalUrl: "#"
+    },
+    {
+      section: "LETTERS TO THE EDITOR AND CORRESPONDENCE",
+      title: "Keypoint lasting colorectal visit. A report on 819 consecutive outpatients",
+      authors: "Roberto Zinicola, Pellegrino Crafa, Anna Rita Totaro, Elena Bonati, Paolo Del Rio, Francesco Di Mario",
+      doi: "https://doi.org/10.23750/abm.v95i1.15031",
+      pdfUrl: "#",
+      externalUrl: "#"
+    },
+    {
+      section: "LETTERS TO THE EDITOR AND CORRESPONDENCE",
+      title: "Oral food challenge in children affected by egg allergy: why complicate pediatric allergist's life?",
+      authors: "Luca Pecoraro, Giovanni Chiaffoni, Kurt Widhalm, Olivia Chapin Arnone, Giorgio Piacentini, Angelo Pietrobelli",
+      doi: "https://doi.org/10.23750/abm.v95i1.14807",
+      pdfUrl: "#",
+      externalUrl: "#"
+    },
+    {
+      section: "PROS AND CONS IN GENERAL MEDICINE",
+      title: "2023 - Pros and Cons in General Internal Medicine and Geriatrics",
+      authors: "Domenico Cucinotta",
+      doi: "https://doi.org/10.23750/abm.v95i1.15699",
+      pdfUrl: "#",
+      externalUrl: "#"
+    },
+    {
+      section: "IN MEMORIAM",
+      title: "Professor Almerico Novarini",
+      authors: "Maurizio Vanelli",
+      doi: "https://doi.org/10.23750/abm.v95i1.15700",
+      pdfUrl: "#",
+      externalUrl: "#"
+    }
   ]
 };
