@@ -862,5 +862,207 @@ window.DEFAULT_ISSUE_ARTICLES = {
       pdfUrl: "#",
       externalUrl: "#"
     }
+  ],
+  "vol-95-no-3-2024": [
+    {
+      section: "ORIGINAL RESEARCH ARTICLE",
+      title: "Correlation between serum vitamin D levels with severity of community acquired Pneumonia in hospitalized patients over sixty years old in Indonesia",
+      authors: "Marwan Febrian, Agus Sudarso, Muhammad Ilyas, Syakib Bakri, Andi Makbul Aman, Arifin Seweng",
+      doi: "https://doi.org/10.23750/abm.v95i3.15504",
+      pdfUrl: "#",
+      externalUrl: "#"
+    },
+    {
+      section: "ORIGINAL RESEARCH ARTICLE",
+      title: "Association between perceptions of antiretroviral drug use and medication adherence in patients with human immunodeficiency virus",
+      authors: "Muthmainnah, Sudirman Katu, Nur Ahmad Tabri, Saidah Syamsuddin, Syakib Bakri, Arifin Seweng",
+      doi: "https://doi.org/10.23750/abm.v95i3.15619",
+      pdfUrl: "#",
+      externalUrl: "#"
+    },
+    {
+      section: "ORIGINAL RESEARCH ARTICLE",
+      title: "Prevalence of hr‑HPV genotypes among vaccinated and unvaccinated women in central Italy: a retrospective study — hr‑HPV genotypes in women of central Italy",
+      authors: "Angela Serafini, Mauro De Santi, Giuditta Fiorella Schiavano, Michele De Nictolis, Giorgio Brandi",
+      doi: "https://doi.org/10.23750/abm.v95i3.15352",
+      pdfUrl: "#",
+      externalUrl: "#"
+    },
+    {
+      section: "ORIGINAL RESEARCH ARTICLE",
+      title: "Thyroid dysfunction and associated risk factors among type 2 diabetic patients: a cross-sectional study — Thyroid dysfunction and associated risk factors in type 2 diabetics",
+      authors: "Amjad Al Shdaifat, Huda Al Hourani, Manar Atoum, Muwafag Al Hyari, Joseph A. Abulail, Iyad Khalifah Ahmad Aldomi, Dina Hani Haddad, Ahmad Agil",
+      doi: "https://doi.org/10.23750/abm.v95i3.15315",
+      pdfUrl: "#",
+      externalUrl: "#"
+    },
+    {
+      section: "ORIGINAL RESEARCH ARTICLE",
+      title: "Effectiveness of tattoo cream on children’s pain and fear during venipuncture procedure: a randomized controlled trial",
+      authors: "Sherzad Khudeida Suleman, Nizer Yahya, Stefan Nilsson, Karin Enskär",
+      doi: "https://doi.org/10.23750/abm.v95i3.15266",
+      pdfUrl: "#",
+      externalUrl: "#"
+    },
+    {
+      section: "ORIGINAL RESEARCH ARTICLE - PEDIATRICS AND ADOLESCENT MEDICINE",
+      title: "Ethical and legal issues in haematopoietic stem cells (HSC) donation: the controversial and problematic aspects in minors",
+      authors: "Paola Delbon, Federica Attico, Matteo De Nadai, Camillo Almici, Emilio Ferrari, Michele Malagola, Adelaide Conti",
+      doi: "https://doi.org/10.23750/abm.v95i3.15820",
+      pdfUrl: "#",
+      externalUrl: "#"
+    },
+    {
+      section: "ORIGINAL RESEARCH ARTICLE - PEDIATRICS AND ADOLESCENT MEDICINE",
+      title: "Three-year growth trajectories and catch-up patterns in extremely low birth weight infants: a focus on early nutritional interventions",
+      authors: "Ashraf T Soliman, Fawzia Alyafei , Vincenzo De Sanctis, Nada Alaaraj, Noor Hamed, Shayma Ahmed, Hamdy Ali, Mohamed Alkuwari",
+      doi: "https://doi.org/10.23750/abm.v95i3.15510",
+      pdfUrl: "#",
+      externalUrl: "#"
+    },
+    {
+      section: "REVIEWS CLINICAL ARTICLES, UPDATES, FOCUS ON",
+      title: "Children born of a gift: will the widespread availability of genetic testing end anonymity?",
+      authors: "Susanna Marinelli, Stamatios Petousis, Chrysoula Margioula-Siarkou, Alessandra Lopez, Valentina Billone, Gianluca Montanari Vergallo",
+      doi: "https://doi.org/10.23750/abm.v95i3.15987",
+      pdfUrl: "#",
+      externalUrl: "#"
+    },
+    {
+      section: "REVIEWS CLINICAL ARTICLES, UPDATES, FOCUS ON",
+      title: "Right to be forgotten: European instruments to protect the rights of cancer survivors",
+      authors: "Gabriele Napoletano, Lina De Paola, Francesco Circosta, Gianluca Montanari Vergallo",
+      doi: "https://doi.org/10.23750/abm.v95i3.15877",
+      pdfUrl: "#",
+      externalUrl: "#"
+    },
+    {
+      section: "REVIEWS CLINICAL ARTICLES, UPDATES, FOCUS ON",
+      title: "Ulcerative oral lesions: an overview of non-pharmacologic treatment options",
+      authors: "Federica Veneri, Tommaso Filippini, Pierantonio Bellini, Ugo Consolo, Luigi Generali",
+      doi: "https://doi.org/10.23750/abm.v95i3.15694",
+      pdfUrl: "#",
+      externalUrl: "#"
+    },
+    {
+      section: "REVIEWS CLINICAL ARTICLES, UPDATES, FOCUS ON",
+      title: "A quantitative and qualitative analysis of Time-Driven Activity Based Costing: the waste side of joint replacement",
+      authors: "Andrea Fidanza, Irene Schettini, Francesco Di Petrillo, Michela Saracco, Giuseppe Petralia, Giandomenico Logroscino",
+      doi: "https://doi.org/10.23750/abm.v95i3.15387",
+      pdfUrl: "#",
+      externalUrl: "#"
+    },
+    {
+      section: "CASE REPORTS",
+      title: "Where have I lost my appendix? An unusual finding of acute appendicitis within an irreducible umbilical hernia sac. Case report. — Acute appendicitis in an umbilical hernia.",
+      authors: "Tiziana Pilia, Valentina Murzi, Eleonora Locci, Emanuela Gessa, Federico Corronca, Federica Frongia, Mauro Podda, Adolfo Pisanu",
+      doi: "https://doi.org/10.23750/abm.v95i3.14598",
+      pdfUrl: "#",
+      externalUrl: "#"
+    },
+    {
+      section: "CASE REPORTS",
+      title: "Primary pancreatic lymphoma in a young adult male: a challenging diagnosis",
+      authors: "Umberto Tupputi, Valentina Testini, Nicola Minerva, Claudia Suriano, Michela Capuano, Francesco Saverio Guerra, Domenico Mannatrizio, Roberto Bellitti, Tommaso Scarabino, Giuseppe Guglielmi",
+      doi: "https://doi.org/10.23750/abm.v95i3.15381",
+      pdfUrl: "#",
+      externalUrl: "#"
+    },
+    {
+      section: "CASE REPORTS",
+      title: "Discovery of a missing intrauterine system in the peritoneal cavity during cervical cancer surgery: a case report",
+      authors: "Stefano Restaino, Alice Poli, Martina Arcieri, Monica Della Martina, Giovanni Scambia, Lorenza Driul, Giuseppe Vizzielli",
+      doi: "https://doi.org/10.23750/abm.v95i3.15348",
+      pdfUrl: "#",
+      externalUrl: "#"
+    },
+    {
+      section: "CASE REPORTS",
+      title: "Mesalamine-induced myopericarditis in children: a case report and a short revision of the literature",
+      authors: "Marco Lecis, Francesca Stefanelli, Federica Montanari, Anna Rita Di Biase, Laura Lucaccioni, Lorenzo Iughetti",
+      doi: "https://doi.org/10.23750/abm.v95i3.15058",
+      pdfUrl: "#",
+      externalUrl: "#"
+    },
+    {
+      section: "CASE REPORTS",
+      title: "Isolated cryptococcal osteomyelitis as a differential diagnosis of hallux valgus",
+      authors: "Sahar Toumie, Tommaso Matucci, Silvia Fabiani, Marco Falcone, Alessandro Leonildi, Domenico Paolo Parchi",
+      doi: "https://doi.org/10.23750/abm.v95i3.14676",
+      pdfUrl: "#",
+      externalUrl: "#"
+    },
+    {
+      section: "ORIGINAL RESEARCH ARTICLE - HEALTH PROFESSIONS",
+      title: "Readiness for interprofessional learning among medical students: a scoping review protocol",
+      authors: "Thales Guardia de Barros, Fábio Argollo Ferreira, Marcos Sanches Rodrigues, Lucas Antônio Moura Gonzalez, João Daniel de Souza Menezes, Leonila Santos de Almeida Sasso, Loiane Letícia dos Santos, Alba Regina de Abreu Lima, Vânia Maria Sabadoto Brienze, Thaís Santana Gastardello Bizotto, Júlio César André, Patrícia da Silva Fucuta",
+      doi: "https://doi.org/10.23750/abm.v95i3.15729",
+      pdfUrl: "#",
+      externalUrl: "#"
+    },
+    {
+      section: "ORIGINAL RESEARCH ARTICLE - HEALTH PROFESSIONS",
+      title: "Suction-based airway clearance devices for foreign body airway obstruction: protocol for a systematic review",
+      authors: "Natalino Palermo, Miguel Angel Paludi, Francesco Limonti, Daniele Ermanno, Angelica Semeraro, Sandro Ganzino, Nicola Ramacciati",
+      doi: "https://doi.org/10.23750/abm.v95i3.15669",
+      pdfUrl: "#",
+      externalUrl: "#"
+    },
+    {
+      section: "ORIGINAL RESEARCH ARTICLE - HEALTH PROFESSIONS",
+      title: "The e-learning perceptions of nursing students during the COVID-19 pandemic: a mixed-method systematic review — Nursing students and e-learning",
+      authors: "Rocco Mazzotta, Valentina Bressan, Massimo Maurici , Rosaria Alvaro, Giampiera Bulfone",
+      doi: "https://doi.org/10.23750/abm.v95i3.15578",
+      pdfUrl: "#",
+      externalUrl: "#"
+    },
+    {
+      section: "ORIGINAL RESEARCH ARTICLE - HEALTH PROFESSIONS",
+      title: "The correlation between professional competencies and self-efficacy among nursing students and registered nurses. An observational cross-sectional study",
+      authors: "Emanuela Prendi, Alessandro Stievano, Rosario Caruso, Blerina Duka, Florian Spada, Gennaro Rocco, Ippolito Notarnicola",
+      doi: "https://doi.org/10.23750/abm.v95i3.15443",
+      pdfUrl: "#",
+      externalUrl: "#"
+    },
+    {
+      section: "ORIGINAL RESEARCH ARTICLE - HEALTH PROFESSIONS",
+      title: "The association between academic performance and sleep quality and quantity among health sciences college students",
+      authors: "Hussain Aldoraissi, Mustafa Istad, Mohammed Alhakeem, Ahmad Nabzah, Khaled Alsubogh, Hatem A. Alqahtani, Khalid Alharkan, Yousef D. Alqurashi",
+      doi: "https://doi.org/10.23750/abm.v95i3.14958",
+      pdfUrl: "#",
+      externalUrl: "#"
+    },
+    {
+      section: "LETTERS TO THE EDITOR AND CORRESPONDENCE",
+      title: "Taming the impact of obesity on fertility and joints health",
+      authors: "Giuseppe Basile, Luca Bianco Prevot, Livio Pietro Tronconi, Michela Basile, Vittorio Bolcato",
+      doi: "https://doi.org/10.23750/abm.v95i3.15919",
+      pdfUrl: "#",
+      externalUrl: "#"
+    },
+    {
+      section: "LETTERS TO THE EDITOR AND CORRESPONDENCE",
+      title: "Sculpting expertise: shaping the future of aesthetic surgery training and specialty regulations",
+      authors: "Orestis Germanos, Fawz Kazzazi",
+      doi: "https://doi.org/10.23750/abm.v95i3.15593",
+      pdfUrl: "#",
+      externalUrl: "#"
+    },
+    {
+      section: "LETTERS TO THE EDITOR AND CORRESPONDENCE",
+      title: "A survey about knowledge of exhaled nitric oxide use among Southern Italian pulmonologists and trainees",
+      authors: "Alessio Marinelli, Silvano Dragonieri, Andrea Portacci, Leonardo Maselli, Ernesto Lulaj, Giovanna Elisiana Carpagnano",
+      doi: "https://doi.org/10.23750/abm.v95i3.15030",
+      pdfUrl: "#",
+      externalUrl: "#"
+    },
+    {
+      section: "MEDICAL HUMANITIES",
+      title: "Ritual and mourning in the digital era: between virtual technology and ethical controversies",
+      authors: "Roberta Fusco, Rosagemma Ciliberti, Marta Licata, Mario Picozzi",
+      doi: "https://doi.org/10.23750/abm.v95i3.15994",
+      pdfUrl: "#",
+      externalUrl: "#"
+    }
   ]
 };
