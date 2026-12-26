@@ -477,6 +477,16 @@
     const token = localStorage.getItem('acta_admin_token');
     if (!token) window.location.href = 'login.html';
 
+    const _origFetch = window.fetch.bind(window);
+    window.fetch = async function (...args) {
+      const res = await _origFetch(...args);
+      if (res.status === 401) {
+        localStorage.removeItem('acta_admin_token');
+        window.location.href = 'login.html';
+      }
+      return res;
+    };
+
     const headers = {
       'Content-Type': 'application/json',
       'Authorization': 'Bearer ' + token
